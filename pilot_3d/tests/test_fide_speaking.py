@@ -11,7 +11,7 @@ from fide_speaking import STATIC, compose_turn, native_plan
 from long_speaking_preview import caption_pages, caption_words, output_name, output_sizes
 from prepare_audio import atomic_json, sha256_file
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 EPISODE = ROOT / "episodes" / "fide_a2_b1_combined_full_preview.json"
 
 

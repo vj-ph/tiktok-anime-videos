@@ -12,7 +12,7 @@ from pipeline import SOURCES, freeze_delivery
 from prepare_audio import sha256_file
 from scene_dressing import ASSETS, asset_files, validate_dressing
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class DressingTests(unittest.TestCase):

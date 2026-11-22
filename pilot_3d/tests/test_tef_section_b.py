@@ -14,7 +14,7 @@ from produce_v4 import camera_shots
 from scene_direction import performance_plan
 from social_captions import audit_ass, caption_pages, make_ass, validate_layout, write_publication
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 EPISODE = ROOT / "episodes" / "tef_canada_b1_short.json"
 
 

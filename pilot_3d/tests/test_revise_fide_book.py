@@ -11,7 +11,7 @@ from PIL import ImageChops
 from fide_speaking import compose_turn
 from revise_fide_book import join_audio, load_config, overlay, replace_cta, revised_episode
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class SingleBookTests(unittest.TestCase):

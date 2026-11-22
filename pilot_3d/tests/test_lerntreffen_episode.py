@@ -5,9 +5,9 @@ import unittest
 from episode_config import read_episode, task_window, validate_template
 from scene_direction import VERSION
 from social_captions import validate_layout
-from test_episode_config import clock
+from tests.test_episode_config import clock
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 EPISODE = ROOT / "episodes/lerntreffen_dtz.json"
 
 

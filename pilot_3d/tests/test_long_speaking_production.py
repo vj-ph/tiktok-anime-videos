@@ -14,7 +14,7 @@ from long_speaking_preview import (
     native_plan, output_name, output_sizes, load_preview, overlay,
 )
 from prepare_audio import atomic_json, sha256_file
-import test_long_speaking as fixtures
+from tests import test_long_speaking as fixtures
 
 
 class ProductionReuseTests(unittest.TestCase):

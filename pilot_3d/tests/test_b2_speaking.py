@@ -13,7 +13,7 @@ from long_speaking_preview import caption_pages, native_plan, output_sizes, over
 from prepare_audio import content_hash, sha256_file
 from preview_frame_reuse import audio_spec, frame_mapping, opening_bake_timeline, reuse_alignment, reuse_frames
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class B2SpeakingTests(unittest.TestCase):

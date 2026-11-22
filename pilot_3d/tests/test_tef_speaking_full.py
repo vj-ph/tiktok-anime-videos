@@ -11,9 +11,9 @@ from episode_config import check_timeline
 from social_captions import caption_pages
 from tef_speaking_full import compile_episode, extract_dialogues
 from tef_speaking_preview import compose, draw_words, notice_countdown
-from test_tef_section_b import synthetic_timeline
+from tests.test_tef_section_b import synthetic_timeline
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "episodes" / "tef_canada_mock1_full_preview.json"
 
 

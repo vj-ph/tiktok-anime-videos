@@ -1,5 +1,10 @@
 # Reusable 3D exam-practice generator
 
+For a new video, start with [episode-driven production](#episode-driven-production):
+put video-specific content in `episodes/` and run `pipeline.py`. The
+episode-specific commands below document existing workflows and deliveries;
+they are not templates for new Python scripts.
+
 ## TEF Canada speaking: complete YouTube preview
 
 `episodes\tef_canada_mock1_full_preview.json` selects all 20 Section A and
@@ -1533,7 +1538,7 @@ the configured Blender (replace the executable path on Windows):
 
 ```bash
 .tools/blender/blender -b --disable-autoexec builds/v2/studio.blend -t 4 \
-  --python-exit-code 1 --python test_dressing_scene.py -- \
+  --python-exit-code 1 --python checks/test_dressing_scene.py -- \
   builds/austrian_props_review_new --render
 ```
 
@@ -1563,7 +1568,7 @@ directory with `--tilted-fit` (add `--render` only when review stills are needed
 
 ```bash
 .tools/blender/blender -b --disable-autoexec builds/v2/studio.blend -t 4 \
-  --python-exit-code 1 --python test_dressing_scene.py -- \
+  --python-exit-code 1 --python checks/test_dressing_scene.py -- \
   builds/austrian_props_tilted_fit_new --tilted-fit
 ```
 
@@ -1821,6 +1826,18 @@ The project-local `pilot-3d-dev` skill in
 development, testing and build-preservation rules. Record project tasks in
 [`plan/TODO.md`](../plan/TODO.md), not only a session-internal todo list.
 
+For a new video, start from an episode using the same template and change the
+JSON, not the runner. If the existing configuration cannot express a format
+requirement, extend a shared template or pipeline stage, add a focused test,
+and keep the individual video's content in its episode JSON. Keep historical
+entry points and source paths intact for existing deliveries and resume checks.
+
+Run targeted tests from `pilot_3d/`, for example
+`python -m unittest tests.test_audio tests.test_render`. The portable test
+selection is in [portability.yml](../.github/workflows/portability.yml).
+Run standalone Blender diagnostics explicitly from `checks/` using Blender's
+`--python checks/<script>.py` option, as shown below.
+
 ## Project and build layout
 
 Keep Python scripts, episode JSON, assets and tools separate from generated runs:
@@ -1828,6 +1845,8 @@ Keep Python scripts, episode JSON, assets and tools separate from generated runs
 ```text
 pilot_3d/
   episodes/                         Authored episode scripts
+  tests/                            Python unit and integration tests
+  checks/                           Standalone Blender diagnostics
   assets/                           Covers, logo and character sources
   .tools/                           Downloaded Blender and Rhubarb
   builds/                           Generated files; ignored by Git
@@ -2307,7 +2326,7 @@ or Linux/WSL2; the image itself is included with source/hash provenance in
 
 Validate assets with `python pipeline.py validate --episode
 episodes/tef_canada_b1_short.json` and run the portable content/layout checks with
-`python -X utf8 -m unittest test_tef_section_b test_profiles` from this directory,
+`python -X utf8 -m unittest tests.test_tef_section_b tests.test_profiles` from this directory,
 using the configured environment interpreter. Asset validation and synthetic-clock
 checks alone do **not** certify actual speech duration or pronunciation.
 
@@ -2585,16 +2604,16 @@ or a claim that a full examination lasts under 90 seconds. The Section A
 information-seeking framework was checked against the official reference on
 October 24, 2026; its wording and official tasks are not reproduced.
 
-`test_profiles.py` checks French TTS/alignment/ASR API wiring using explicit
+`tests/test_profiles.py` checks French TTS/alignment/ASR API wiring using explicit
 mocks, cache separation, inline references, localization and inactive-cast
-rules. `test_tef_episode.py` checks actual book/voice/cover references, content,
-turn-taking and pacing. `test_interview_scene.py` is a tiny **synthetic native
+rules. `tests/test_tef_episode.py` checks actual book/voice/cover references, content,
+turn-taking and pacing. `checks/test_interview_scene.py` is a tiny **synthetic native
 fixture**, not a preview: it bakes nine frames, checks native controls and
 hidden objects, and never synthesizes speech or renders images:
 
 ```bash
 .tools/blender/blender -b --disable-autoexec builds/v2/studio.blend \
-  -t 1 --python-exit-code 1 --python test_interview_scene.py \
+  -t 1 --python-exit-code 1 --python checks/test_interview_scene.py \
   -- builds/tef_native_fixture_new
 ```
 
@@ -2621,7 +2640,7 @@ The original book and the approved Ausflug video remain unchanged.
 | Plan B | If no library seat is available, use the quiet tables at the neighbouring café |
 
 The `source.coverage` map links each visible task point to dialogue turn IDs.
-`test_lerntreffen_episode.py` checks those links, concrete decisions, source
+`tests/test_lerntreffen_episode.py` checks those links, concrete decisions, source
 identity, shared voices, speaker cameras and preserved pacing. The six task
 points include the five source-book points plus its food/budget role constraint.
 The episode uses V7 acting with the approved entrance, examiner hold, full
@@ -2746,7 +2765,7 @@ up to two. Candidates address the examiner, who selectively acknowledges the
 end of their contribution before speaking again. Existing Teil 3 gesture and
 attention plans are unchanged.
 
-`test_teil1_episode.py` covers both candidate sequences, source coverage,
+`tests/test_teil1_episode.py` covers both candidate sequences, source coverage,
 repeatable section labels, exact header windows, metadata rejection, CTA reset,
 preserved pacing, gesture distribution, attention and publishing credits.
 
@@ -2879,7 +2898,7 @@ to 24 fps before ASS and timed image overlays.
 source at each window's first, middle and final frames, plus both outside
 boundary frames. Wrong images, late changes and pictures that fail to clear
 are errors, not a successful manifest-only check. Native checks verify packed
-image bytes and projected head visibility. `test_teil2_episode.py` also covers
+image bytes and projected head visibility. `tests/test_teil2_episode.py` also covers
 both candidate sequences, preserved pacing, caption holds, image ownership
 references, corrupt/missing assets, immutable asset hashes, frozen copies,
 portrait fitting and real odd-frame image transitions.
@@ -3096,7 +3115,7 @@ Focused regression suite:
 
 ```bash
 /home/ronggong/lang/german/.venvs/qwen-tts-test/bin/python \
-  -m unittest test_build_paths test_episode_config test_teil1_episode test_teil2_episode test_lerntreffen_episode test_entrance test_direction test_social test_audio test_render test_exchange test_profiles test_tef_episode
+  -m unittest tests.test_build_paths tests.test_episode_config tests.test_teil1_episode tests.test_teil2_episode tests.test_lerntreffen_episode tests.test_entrance tests.test_direction tests.test_social tests.test_audio tests.test_render tests.test_exchange tests.test_profiles tests.test_tef_episode
 ```
 
 ## Preserved productions
@@ -3299,7 +3318,7 @@ $QPY render.py mux --episode builds/v4_readable/episode.json --build builds/v4_r
 $QPY produce_v4.py promo --source builds/v4_readable --build builds/v4_readable_promo
 $QPY review_social.py --build builds/v4_readable
 $QPY review_social.py --build builds/v4_readable_promo
-$QPY -m unittest test_social test_audio test_render test_exchange
+$QPY -m unittest tests.test_social tests.test_audio tests.test_render tests.test_exchange
 ```
 
 The earlier baseline-generation commands below are retained for reference.
@@ -3321,7 +3340,7 @@ $QPY render.py mux --episode episode_v4.json --build builds/v4
 $QPY produce_v4.py promo --source builds/v4 --build builds/v4_promo
 $QPY review_social.py --build builds/v4
 $QPY review_social.py --build builds/v4_promo
-$QPY -m unittest test_social test_audio test_render test_exchange
+$QPY -m unittest tests.test_social tests.test_audio tests.test_render tests.test_exchange
 ```
 
 The promo preserves whole turns and all interior speech samples; only silent
@@ -3507,9 +3526,9 @@ template deliberately rather than changing turn order blindly.
 ## Checks and review
 
 ```bash
-python3 -m unittest test_audio test_render -v
+python3 -m unittest tests.test_audio tests.test_render -v
 .tools/blender/blender -b --disable-autoexec builds/v2/studio.blend --python-exit-code 1 \
-  --python test_scene.py -- builds/v2
+  --python checks/test_scene.py -- builds/v2
 ```
 
 ### V3: short character-acting study
@@ -3548,9 +3567,9 @@ python3 render.py frames --build builds/v3_exchange \
   --episode builds/v3_exchange/episode.json --jobs 4
 python3 render.py mux --build builds/v3_exchange \
   --episode builds/v3_exchange/episode.json
-python3 -m unittest test_audio test_render test_exchange -v
+python3 -m unittest tests.test_audio tests.test_render tests.test_exchange -v
 .tools/blender/blender -b --disable-autoexec -t 2 --python-exit-code 1 \
-  --python test_native_loader.py
+  --python checks/test_native_loader.py
 ```
 
 The exports are `builds/v3_exchange/pilot.mp4` (compact German captions) and

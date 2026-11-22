@@ -499,6 +499,7 @@ Leave running production jobs unchanged; keep heavy CPU builds sequential.
 ## Development workflow
 
 - [x] Create the project-local `pilot-3d-dev` skill at `.github/skills/pilot-3d-dev/SKILL.md`, covering implementation entry points, build/audio preservation, focused validation and persistent task tracking in this file rather than only a session-internal list.
+- [x] Organize `pilot_3d` like `listening_2d`: group Python tests and standalone Blender checks in `tests/` and `checks/`, update documented and CI commands, and preserve production source paths. Document the reuse-first workflow: add episode JSON for each new video and extend shared stages instead of creating per-video runners. The portable Linux selection passed (373 passed, 6 skipped).
 
 ## Video generation runtime
 

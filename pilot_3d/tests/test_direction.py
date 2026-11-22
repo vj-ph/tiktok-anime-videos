@@ -3,7 +3,7 @@ import unittest
 
 from scene_direction import (EXAMINER_POV_LOCATION, EXAMINER_POV_SEATED_TARGETS, attention_yaw,
                              blink_at, conversation_turn, envelope, gaze_at, performance_at, performance_plan)
-from test_episode_config import clock, example
+from tests.test_episode_config import clock, example
 
 
 class DirectionTests(unittest.TestCase):

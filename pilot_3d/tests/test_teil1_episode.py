@@ -9,9 +9,9 @@ from render import ass_time
 from scene_direction import VERSION, gaze_at, performance_plan
 from social_captions import (caption_pages, frame_safe_time, make_ass, validate_layout,
                              write_publication)
-from test_episode_config import clock
+from tests.test_episode_config import clock
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class Teil1EpisodeTests(unittest.TestCase):

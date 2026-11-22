@@ -11,9 +11,9 @@ from prepare_audio import sha256_file
 from produce_v4 import camera_shots
 from scene_dressing import ASSETS
 from social_captions import make_ass, validate_layout
-from test_episode_config import clock
+from tests.test_episode_config import clock
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class NationalfeiertagEpisodeTests(unittest.TestCase):

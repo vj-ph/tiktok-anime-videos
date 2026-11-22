@@ -12,9 +12,9 @@ from PIL import Image
 from derive_tef_speaking_social import (audio_chunks, compose, edit_clip, native_frame,
                                       pages_for, read, speech_episode, encode, review)
 from tef_speaking_full import compile_episode
-from test_tef_section_b import synthetic_timeline
+from tests.test_tef_section_b import synthetic_timeline
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class TefSpeakingSocialTests(unittest.TestCase):

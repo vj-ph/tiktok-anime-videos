@@ -17,9 +17,9 @@ from review_social import review_pictures
 from scene_direction import performance_plan
 from social_captions import (SAFE, audit_ass, caption_pages, make_ass, validate_layout,
                              write_publication)
-from test_episode_config import clock
+from tests.test_episode_config import clock
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class TefEpisodeTests(unittest.TestCase):

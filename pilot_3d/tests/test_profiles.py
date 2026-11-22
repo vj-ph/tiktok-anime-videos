@@ -17,9 +17,9 @@ from prepare_audio import (atomic_json, content_hash, make_cache_payload, synthe
 from produce_v4 import camera_shots
 from scene_direction import configure_cast, examiner_pov_target, performance_plan
 from social_captions import caption_pages, make_ass, write_publication
-from test_episode_config import clock, example
+from tests.test_episode_config import clock, example
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def interview():

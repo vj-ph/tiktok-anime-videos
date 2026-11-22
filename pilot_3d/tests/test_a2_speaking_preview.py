@@ -12,7 +12,7 @@ from a2_speaking_preview import compile_turns, load_preview, native_plan, overla
 from episode_config import check_timeline
 from long_speaking_preview import caption_words, display_state
 from prepare_audio import sha256_file
-import test_a2_speaking_contacts as contact_fixtures
+from tests import test_a2_speaking_contacts as contact_fixtures
 from a2_speaking_production import prepare_production_audio, production_reuse_spec, resolve_production
 
 

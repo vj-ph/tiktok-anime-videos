@@ -7,7 +7,7 @@ from align_words import validate_words
 from derive_fide_social import overlay, short_cta, short_edit
 from long_speaking_preview import caption_words
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class FideSocialTests(unittest.TestCase):

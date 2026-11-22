@@ -19,9 +19,9 @@ from social_captions import caption_pages
 from tef_speaking_full import compile_episode
 from tef_speaking_preview import compose, native_settings, review
 from tef_speaking_production import RENDER, REQUIRED, build_production, load_production, production_reuse_spec
-from test_tef_section_b import synthetic_timeline
+from tests.test_tef_section_b import synthetic_timeline
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class TefProductionTests(unittest.TestCase):

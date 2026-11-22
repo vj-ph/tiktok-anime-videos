@@ -8,10 +8,10 @@ from PIL import Image
 
 from episode_config import check_timeline, validate_template
 from tef_speaking_preview import active_on_frame, compose, current_turn, load_preview
-from test_tef_section_b import synthetic_timeline
+from tests.test_tef_section_b import synthetic_timeline
 from social_captions import caption_pages
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 EPISODE = ROOT / "episodes" / "tef_canada_mock1_youtube_preview.json"
 
 

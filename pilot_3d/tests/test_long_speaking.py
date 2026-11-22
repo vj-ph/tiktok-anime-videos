@@ -11,7 +11,7 @@ from long_speaking import (ACCENT, FORMATS, THUMBNAILS, build_contacts, caption_
                            compose, compose_thumbnail, load_episode, panels, text_box)
 from runtime_config import font_path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 EPISODE = ROOT / "episodes" / "oeif_b1_speaking_long.json"
 
 

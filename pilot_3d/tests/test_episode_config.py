@@ -17,7 +17,7 @@ from render import ass_time
 from social_captions import (audit_ass, caption_pages, frame_safe_time, make_ass,
                              validate_layout, write_publication)
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def example():

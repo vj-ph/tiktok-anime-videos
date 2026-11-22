@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from runtime_config import qwen_python
@@ -18,7 +18,7 @@ def main():
     from produce_v4 import scene_build
 
     build = Path(sys.argv[sys.argv.index("--") + 1]).resolve()
-    subprocess.run([str(qwen_python()), str(ROOT / "test_dressing_scene.py"), "--prepare", str(build)],
+    subprocess.run([str(qwen_python()), str(Path(__file__).with_name("test_dressing_scene.py").resolve()), "--prepare", str(build)],
                    cwd=ROOT, check=True)
     episode = json.loads((build / "episode.json").read_text(encoding="utf-8"))
     halloween = json.loads((ROOT / "episodes/dtz_b1_halloween_fest.json").read_text(encoding="utf-8"))

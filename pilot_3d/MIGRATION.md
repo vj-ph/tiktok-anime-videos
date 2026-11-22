@@ -350,19 +350,19 @@ CUDA setup; do not install a Linux display driver inside WSL.
 Install `requirements-test.txt`, restore fonts, then run:
 
 ```powershell
-python -X utf8 -m unittest test_runtime test_audio test_direction test_entrance test_build_paths test_render test_social test_profiles test_episode_config.PipelineCheckpointTests test_tef_episode.TefEpisodeTests.test_real_encoded_task_card_and_reference_change_on_exact_odd_frames
+python -X utf8 -m unittest tests.test_runtime tests.test_audio tests.test_direction tests.test_entrance tests.test_build_paths tests.test_render tests.test_social tests.test_profiles tests.test_episode_config.PipelineCheckpointTests tests.test_tef_episode.TefEpisodeTests.test_real_encoded_task_card_and_reference_change_on_exact_odd_frames
 ```
 
-The same command works in Linux. The existing full test discovery also
-includes production-asset and Blender-scene tests; those need their original
-resources and cannot all pass in a bare clone.
+The same command works in Linux. Full discovery in `tests/` includes tests
+that require production assets and cannot all pass in a bare clone. The
+standalone Blender diagnostics in `checks/` are run separately.
 
 Optional actual Blender frame check, using the local environment on Windows:
 
 ```powershell
 $env:BLENDER_SMOKE_TEST = "1"
 $env:BLENDER_TEST_DEVICE = "HIP"
-.\.venv\Scripts\python.exe -X utf8 -m unittest test_runtime.BlenderSmokeTests
+.\.venv\Scripts\python.exe -X utf8 -m unittest tests.test_runtime.BlenderSmokeTests
 ```
 
 ## Official references

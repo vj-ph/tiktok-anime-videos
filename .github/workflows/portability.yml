@@ -30,14 +30,14 @@ jobs:
       - name: Run portable unit and encoded-video checks
         run: >-
           python -X utf8 -m unittest
-          test_runtime test_generation_runtime test_benchmark_workers test_resume_pipeline
-          test_audio test_direction test_entrance test_build_paths test_cleanup_builds test_dressing
-          test_render test_social test_profiles test_listening_video test_tef_section_b test_long_speaking test_long_speaking_preview test_long_speaking_production test_recover_long_speaking test_b2_speaking test_a2_speaking_contacts test_a2_speaking_preview test_derive_a2_speaking
-          test_episode_config.PipelineCheckpointTests
-          test_episode_config.EpisodeConfigTests.test_authored_duration_limit_is_strict_on_the_encoded_frame_clock
-          test_tef_episode.TefEpisodeTests.test_real_encoded_task_card_and_reference_change_on_exact_odd_frames
-          test_nationalfeiertag_episode.NationalfeiertagEpisodeTests.test_intro_is_welcome_banter_then_one_real_instruction_and_discussion
-          test_nationalfeiertag_episode.NationalfeiertagEpisodeTests.test_comedy_history_is_not_the_discussion_or_an_official_claim
-          test_nationalfeiertag_episode.NationalfeiertagEpisodeTests.test_dialogue_reacts_to_text_shows_experience_and_debates_real_constraints
-          test_nationalfeiertag_episode.NationalfeiertagEpisodeTests.test_headers_learning_card_and_book_ending_are_coherent
-          test_nationalfeiertag_episode.NationalfeiertagEpisodeTests.test_approved_dressing_and_austrian_reference_provenance
+          tests.test_runtime tests.test_generation_runtime tests.test_benchmark_workers tests.test_resume_pipeline
+          tests.test_audio tests.test_direction tests.test_entrance tests.test_build_paths tests.test_cleanup_builds tests.test_dressing
+          tests.test_render tests.test_social tests.test_profiles tests.test_listening_video tests.test_tef_section_b tests.test_long_speaking tests.test_long_speaking_preview tests.test_long_speaking_production tests.test_recover_long_speaking tests.test_b2_speaking tests.test_a2_speaking_contacts tests.test_a2_speaking_preview tests.test_derive_a2_speaking
+          tests.test_episode_config.PipelineCheckpointTests
+          tests.test_episode_config.EpisodeConfigTests.test_authored_duration_limit_is_strict_on_the_encoded_frame_clock
+          tests.test_tef_episode.TefEpisodeTests.test_real_encoded_task_card_and_reference_change_on_exact_odd_frames
+          tests.test_nationalfeiertag_episode.NationalfeiertagEpisodeTests.test_intro_is_welcome_banter_then_one_real_instruction_and_discussion
+          tests.test_nationalfeiertag_episode.NationalfeiertagEpisodeTests.test_comedy_history_is_not_the_discussion_or_an_official_claim
+          tests.test_nationalfeiertag_episode.NationalfeiertagEpisodeTests.test_dialogue_reacts_to_text_shows_experience_and_debates_real_constraints
+          tests.test_nationalfeiertag_episode.NationalfeiertagEpisodeTests.test_headers_learning_card_and_book_ending_are_coherent
+          tests.test_nationalfeiertag_episode.NationalfeiertagEpisodeTests.test_approved_dressing_and_austrian_reference_provenance

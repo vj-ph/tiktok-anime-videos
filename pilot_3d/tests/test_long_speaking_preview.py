@@ -9,12 +9,12 @@ from unittest.mock import patch
 from long_speaking import FORMATS, compose
 from long_speaking_preview import (caption_pages, display_state, encoded_highlight_fraction,
                                    caption_words, load_preview, native_plan, native_sample)
-import test_long_speaking as fixtures
+from tests import test_long_speaking as fixtures
 
 
 class PreviewTimingTests(unittest.TestCase):
     def setUp(self):
-        self.episode = json.loads((Path(__file__).parent / "episodes" /
+        self.episode = json.loads((Path(__file__).resolve().parents[1] / "episodes" /
                                   "oeif_b1_speaking_long_preview.json").read_text(encoding="utf-8"))
         self.turn = {
             **self.episode["turns"][0], "start": 0, "start_frame": 0, "wav_duration": 5,
@@ -160,7 +160,7 @@ class FullPreviewTests(unittest.TestCase):
             pronunciation("Um 17:30.")
 
     def test_short_preview_cannot_inherit_the_long_duration_exception(self):
-        episode = json.loads((Path(__file__).parent / "episodes" /
+        episode = json.loads((Path(__file__).resolve().parents[1] / "episodes" /
                               "oeif_b1_speaking_long_preview.json").read_text(encoding="utf-8"))
         episode["source"].update(duration_limit_seconds=900, duration_exception="Not applicable here.")
         with patch("long_speaking_preview.read_episode", return_value=episode):

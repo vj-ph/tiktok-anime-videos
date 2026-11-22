@@ -99,7 +99,7 @@ def reuse_fixture(root):
 
 class ListeningVideoTest(unittest.TestCase):
     def test_authored_tef_bus_stop_uses_portable_paths_and_four_choices(self):
-        path = Path(__file__).parent / "episodes" / "tef_canada_listening_bus_stop.json"
+        path = Path(__file__).resolve().parents[1] / "episodes" / "tef_canada_listening_bus_stop.json"
         data = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(data["exam"], {"family": "tef_canada", "skill": "listening",
                                         "section": "text_choice"})
@@ -120,7 +120,7 @@ class ListeningVideoTest(unittest.TestCase):
         self.assertTrue(data["book_cover"].endswith("/listening/listening.jpg"))
 
     def test_authored_tef_bus_stop_matches_book_when_available(self):
-        path = Path(__file__).parent / "episodes" / "tef_canada_listening_bus_stop.json"
+        path = Path(__file__).resolve().parents[1] / "episodes" / "tef_canada_listening_bus_stop.json"
         data = json.loads(path.read_text(encoding="utf-8"))
         book = (path.parent / data["source"]["book"]).resolve()
         if not book.is_file():
@@ -136,7 +136,7 @@ class ListeningVideoTest(unittest.TestCase):
         self.assertIn("**Correct answer:** B", solution)
 
     def test_authored_tef_voicemail_matches_book_when_available(self):
-        path = Path(__file__).parent / "episodes" / "tef_canada_listening_voicemail_parcel.json"
+        path = Path(__file__).resolve().parents[1] / "episodes" / "tef_canada_listening_voicemail_parcel.json"
         data = json.loads(path.read_text(encoding="utf-8"))
         book = (path.parent / data["source"]["book"]).resolve()
         if not book.is_file():
@@ -677,7 +677,7 @@ class ListeningVideoTest(unittest.TestCase):
                         self.assertIn("11  B", text)
 
     def test_authored_teil3_reveal_uses_digits_and_does_not_repeat_answers(self):
-        path = Path(__file__).parent / "episodes" / "dtz_b1_listening_teil3_termin.json"
+        path = Path(__file__).resolve().parents[1] / "episodes" / "dtz_b1_listening_teil3_termin.json"
         data = json.loads(path.read_text(encoding="utf-8"))
         with patch.object(listening, "draw_wrapped", wraps=listening.draw_wrapped) as draw:
             listening.make_overlay(data, "reveal", Path("unused"))
@@ -1113,7 +1113,7 @@ class ListeningVideoTest(unittest.TestCase):
         self.assertEqual(reading[-1]["end_frame"], listening_phase["start_frame"])
 
     def test_tef_episodes_use_five_second_reading_and_keep_response_time(self):
-        root = Path(__file__).parent / "episodes"
+        root = Path(__file__).resolve().parents[1] / "episodes"
         audio = {"frames": 24000, "sample_rate": 24000}
         for name in ("tef_canada_listening_bus_stop.json", "tef_canada_listening_voicemail_parcel.json"):
             with self.subTest(episode=name):
@@ -1130,7 +1130,7 @@ class ListeningVideoTest(unittest.TestCase):
                 self.assertEqual(len(response), 7)
 
     def test_dtz_episodes_use_five_second_reading_and_keep_response_time(self):
-        root = Path(__file__).parent / "episodes"
+        root = Path(__file__).resolve().parents[1] / "episodes"
         audio = {"frames": 24000, "sample_rate": 24000}
         names = ("dtz_b1_listening_appointment.json", "dtz_b1_listening_teil2_fahrradkurs.json",
                  "dtz_b1_listening_teil3_termin.json", "dtz_b1_listening_teil4_online_termine.json")

@@ -6,9 +6,9 @@ import unittest
 from episode_config import check_timeline, read_episode, section_windows, validate_template
 from picture_presentation import picture_windows
 from social_captions import caption_pages, make_ass, validate_layout, write_publication
-from test_episode_config import clock
+from tests.test_episode_config import clock
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 class TefShortEpisodeTests(unittest.TestCase):

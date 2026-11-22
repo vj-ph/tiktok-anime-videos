@@ -18,6 +18,11 @@ repository root unless a command explicitly changes directory.
   discussed feature is still missing.
 - Use `pilot_3d/pipeline.py` for new episode-driven work. Preserve standalone
   entry points when changing shared behavior.
+- Keep each new video's content and settings in `pilot_3d/episodes/`; don't
+  create a new Python runner for each video. If configuration is insufficient,
+  extend a shared template or pipeline stage and cover it with a focused test.
+- Put Python tests in `pilot_3d/tests/` and standalone Blender diagnostics in
+  `pilot_3d/checks/`. Keep historical generator paths used by frozen builds.
 
 ## Persistent TODO tracking
 
@@ -210,8 +215,8 @@ Example PowerShell commands from the repository root:
 
 ```powershell
 Set-Location pilot_3d
-.\.venv\Scripts\python.exe -X utf8 -m unittest test_audio test_render
-.\.venv\Scripts\python.exe -X utf8 -m unittest test_runtime test_generation_runtime test_benchmark_workers
+.\.venv\Scripts\python.exe -X utf8 -m unittest tests.test_audio tests.test_render
+.\.venv\Scripts\python.exe -X utf8 -m unittest tests.test_runtime tests.test_generation_runtime tests.test_benchmark_workers
 .\.venv\Scripts\python.exe pipeline.py validate --episode episodes\tef_canada_a1_short.json
 ```
 
