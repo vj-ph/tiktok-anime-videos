@@ -9,6 +9,24 @@
         "file": "my-christmas-prayer",
         "download": "https://assets.mixkit.co/music/912/912.mp3",
         "sha256": "d4e2aa1231f721ae02fe31b7ec57e5413c4e6126542800cac9753efb26df95be"
+      },
+      "stamp": {
+        "title": "Stamp",
+        "creator": "kermite607",
+        "source": "https://freesound.org/people/kermite607/sounds/362622/",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "file": "stamp",
+        "download": "https://cdn.freesound.org/previews/362/362622_3165091-hq.mp3",
+        "sha256": "31583ce19caf4f595b54565343d6267a5a311d736653bc25a9fe32c750305e58"
+      },
+      "section_bells": {
+        "title": "Sleigh bells hit",
+        "creator": "Selector",
+        "source": "https://freesound.org/people/Selector/sounds/369506/",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "file": "sleigh-bells",
+        "download": "https://cdn.freesound.org/previews/369/369506_270868-hq.mp3",
+        "sha256": "19fb3adc9eef002c9bd1684377efead4e7cb02126fc35e0b4f53aded342e89de"
       }
     }
   }

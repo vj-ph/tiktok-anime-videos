@@ -15,13 +15,17 @@ import whisperx
 ROOT = Path(__file__).resolve().parent
 RATE = 48000
 FRAME = RATE // 24
-BETWEEN_PHRASES = 18
-SECTION_LEAD = 18
-SECTION_HOLD = 12
-END_HOLD = 34
+BETWEEN_PHRASES = 9
+SECTION_LEAD = 10
+SECTION_HOLD = 6
+END_HOLD = 20
 CARD_IMPACTS = (18, 32, 50)
 CARD_REVEAL = 20
 FLAGS = {
+    "de": '<svg class="opening-flag" viewBox="0 0 90 60" role="img" aria-label="Deutschland">'
+          '<path fill="#16161a" d="M0 0h90v20H0z"/><path fill="#dd0000" d="M0 20h90v20H0z"/>'
+          '<path fill="#ffce00" d="M0 40h90v20H0z"/>'
+          '<rect x="1" y="1" width="88" height="58" rx="3" fill="none" stroke="#ffe5ad88" stroke-width="2"/></svg>',
     "fr": '<svg class="opening-flag" viewBox="0 0 90 60" role="img" aria-label="France">'
           '<path fill="#002395" d="M0 0h30v60H0z"/><path fill="#fff" d="M30 0h30v60H30z"/>'
           '<path fill="#ed2939" d="M60 0h30v60H60z"/></svg>',
@@ -31,6 +35,51 @@ FLAGS = {
           '<path fill="#fff" d="M0 0h120v60H0z"/><path fill="#d80621" d="M0 0h30v60H0zm90 0h30v60H90z"/>'
           '<path fill="#d80621" d="m60 6 4 9 4-2-2 12 6-5 2 4 7-2-2 8 4 2-12 9 1 4-11-2 1 11h-4l1-11-11 2 1-4-12-9 4-2-2-8 7 2 2-4 6 5-2-12 4 2z"/></svg>',
 }
+
+
+def soft_limit(pcm, ceiling=0.84):
+    peak = float(np.max(np.abs(pcm))) if len(pcm) else 0.0
+    if peak <= ceiling:
+        return pcm
+    knee = ceiling * 0.82
+    over = np.maximum(0.0, np.abs(pcm) - knee)
+    compressed = knee + (ceiling - knee) * np.tanh(over / max(1e-6, ceiling - knee))
+    return np.where(np.abs(pcm) > knee, np.sign(pcm) * compressed, pcm).astype(np.float32)
+
+
+def trim_silence(samples, audio_16k, rate=RATE, pre_sec=0.08, post_sec=0.12):
+    win = max(1, rate // 100)
+    if len(samples) < win * 4:
+        return samples, audio_16k
+    frames = samples[: (len(samples) // win) * win].reshape(-1, win)
+    frms = np.sqrt(np.mean(frames ** 2, axis=1) + 1e-12)
+    thr = max(10 ** (-42 / 20), float(np.max(frms)) * 0.04)
+    active = np.where(frms > thr)[0]
+    if not len(active):
+        return samples, audio_16k
+    start = (max(0, int(active[0] * win - round(pre_sec * rate))) // 3) * 3
+    end = min(len(samples), ((int((active[-1] + 1) * win + round(post_sec * rate)) + 2) // 3) * 3)
+    if end - start >= len(samples) - win * 2:
+        return samples, audio_16k
+    out = samples[start:end].copy()
+    fade = min(rate // 100, len(out) // 8)
+    if fade > 1:
+        out[:fade] *= np.linspace(0.0, 1.0, fade, dtype=np.float32)
+        out[-fade:] *= np.linspace(1.0, 0.0, fade, dtype=np.float32)
+    return out, audio_16k[start // 3 : end // 3]
+
+
+def normalize_samples(pcm, rate=RATE, target_dbfs=-17.5, ceiling=0.84):
+    win = max(1, rate // 50)
+    trimmed = pcm[: (len(pcm) // win) * win].reshape(-1, win) if len(pcm) >= win else pcm.reshape(1, -1)
+    frame_rms = np.sqrt(np.mean(trimmed ** 2, axis=1) + 1e-12)
+    peak_rms = float(np.max(frame_rms))
+    active = frame_rms[frame_rms > max(10 ** (-42 / 20), peak_rms * 0.18)]
+    current_rms = float(np.sqrt(np.mean(active ** 2))) if len(active) else float(np.sqrt(np.mean(pcm ** 2) + 1e-12))
+    if current_rms > 1e-5:
+        gain = min(5.5, (10 ** (target_dbfs / 20)) / current_rms)
+        pcm = pcm * gain
+    return soft_limit(pcm, ceiling=ceiling)
 
 
 def display_words(aligned, spelling, dtz_dates=False):
@@ -98,15 +147,16 @@ def mix_stock(audio, starts, stamp_cues, stock, music_gain=.24):
 
     if "section_bells" in assets:
         for start in starts:
-            place(assets["section_bells"], start, .045)
+            place(assets["section_bells"], start, .042)
     if "stamp" in assets and stamp_cues:
         # Keep the first strike only and align its main transient to the animation.
         stamp = assets["stamp"][round(.04 * RATE):round(.24 * RATE)].copy()
         stamp[-RATE // 50:] *= np.linspace(1, 0, RATE // 50)
         offset = int(np.argmax(np.abs(stamp)))
         for start, peak in stamp_cues:
-            place(stamp, start - offset, peak)
-    return audio * .89 + bed + effects
+            if start - offset >= 0:
+                place(stamp, start - offset, peak)
+    return soft_limit(audio * .90 + bed + effects, ceiling=0.84)
 
 
 def result_cards(reveal):
@@ -169,6 +219,8 @@ def prepare(build, episode):
             if rate != RATE or samples.ndim != 1:
                 raise ValueError(f"Unexpected audio format: {source}")
             audio = whisperx.load_audio(str(source))
+            if visual != "question":
+                samples, audio = trim_silence(samples, audio, rate)
             if not 0.19 * len(text.split()) <= len(audio) / 16000 <= 0.85 * len(text.split()) + 1.5:
                 raise ValueError(f"Unusable delivery length for phrase {index}: {len(audio)/16000:.2f}s")
             result = whisperx.align(
@@ -181,6 +233,7 @@ def prepare(build, episode):
                 raise ValueError(f"Missing measured words in phrase {index}: {result}")
             if result[-1]["end"] - result[0]["start"] < .14 * len(result) or len(audio) / 16000 - result[-1]["end"] > 1.4:
                 raise ValueError(f"Unreliable alignment for phrase {index}")
+            samples = normalize_samples(samples, rate)
             displayed = list(display_words(result, episode.get("spelling", {}), language == "de"))
             words = " ".join(
                 f'<span data-word-start="{sec(elapsed + round(begin*RATE))}" '
@@ -205,9 +258,14 @@ def prepare(build, episode):
                 times = [begin for word, begin, _ in displayed if word == token]
                 if len(times) != 1:
                     raise ValueError(f"Graphic {visual} needs one measured occurrence of {token!r}")
-                return f'data-word-reveal="{sec(elapsed + round(times[0] * RATE))}"'
+                cue_sample = elapsed + round(times[0] * RATE)
+                if "stamp" in episode.get("stock_audio", {}):
+                    stamp_cues.append((cue_sample, .085))
+                return f'data-word-reveal="{sec(cue_sample)}"'
 
             graphic = re.sub(r'data-reveal-word="([^"]+)"', reveal_at_word, graphic)
+            if "payoff-stamp" in graphic and "stamp" in episode.get("stock_audio", {}):
+                stamp_cues.append((art_start + 10 * FRAME, .09))
             impact = ""
             if index == 0 and (stamp_frame := episode.get("opening_stamp_frame")) is not None:
                 stamp_at = art_start + stamp_frame * FRAME

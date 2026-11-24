@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#121636"/>
+      <stop offset=".46" stop-color="#2a2144"/>
+      <stop offset=".80" stop-color="#583244"/>
+      <stop offset="1" stop-color="#281a2c"/>
+    </linearGradient>
+    <radialGradient id="towerHalo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe29c" stop-opacity=".55"/>
+      <stop offset=".45" stop-color="#ffaa5a" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#ffaa5a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lampGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff0be" stop-opacity=".85"/>
+      <stop offset=".35" stop-color="#ffc168" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#ffc168" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="towerGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe6a8"/>
+      <stop offset=".55" stop-color="#d89a5b"/>
+      <stop offset="1" stop-color="#7c5244"/>
+    </linearGradient>
+    <pattern id="parisWin" width="66" height="88" patternUnits="userSpaceOnUse">
+      <rect x="14" y="14" width="32" height="50" rx="6" fill="#ffcf82"/>
+      <path d="M30 14v50M14 38h32" stroke="#533742" stroke-width="4"/>
+      <path d="M10 54h40" stroke="#2c1d2b" stroke-width="4"/>
+    </pattern>
+  </defs>
+
+  <rect width="1080" height="1920" fill="url(#sky)"/>
+
+  <!-- Evening stars and Parisian golden bokeh -->
+  <g fill="#fff1d2" opacity=".68">
+    <circle cx="110" cy="104" r="2.5"/><circle cx="282" cy="138" r="2.2"/><circle cx="446" cy="86" r="3"/>
+    <circle cx="628" cy="126" r="2.4"/><circle cx="774" cy="92" r="2"/><circle cx="962" cy="154" r="2.8"/>
+    <circle cx="172" cy="236" r="2"/><circle cx="386" cy="212" r="2.2"/><circle cx="688" cy="242" r="2"/>
+  </g>
+  <circle cx="212" cy="216" r="150" fill="url(#lampGlow)"/>
+  <circle cx="212" cy="216" r="56" fill="#ffefd0" opacity=".86"/>
+  <circle cx="888" cy="790" r="340" fill="url(#towerHalo)"/>
+  <circle cx="540" cy="1520" r="460" fill="url(#towerHalo)"/>
+
+  <!-- Distant Montmartre / Paris skyline -->
+  <path d="M0 1040h1080v420H0Z" fill="#25223b"/>
+  <path d="M44 1040V928l48-34 52 34v112Zm156 0V896h148v144Zm212 0V918l64-44 64 44v122Zm190 0V936h136v104Z" fill="#2d2744"/>
+
+  <!-- Illuminated Eiffel Tower nestled cleanly on right skyline -->
+  <g transform="translate(46,0)">
+    <path d="M842 404v76" stroke="#ffeab5" stroke-width="6"/>
+    <circle cx="842" cy="398" r="10" fill="#fff4d4"/>
+    <path d="M700 1288c78-168 114-366 134-808h16c20 442 56 640 134 808h-74c-24-74-46-112-68-112s-44 38-68 112Z" fill="url(#towerGold)" opacity=".86"/>
+    <g stroke="#432934" stroke-width="6" fill="none">
+      <path d="M776 916h132M744 1068h196M804 756h76"/>
+      <path d="M784 916 888 1068M898 916 796 1068M752 1068l176 116M932 1068 756 1184"/>
+    </g>
+    <g fill="#fff1c4" opacity=".9">
+      <circle cx="842" cy="542" r="4"/><circle cx="842" cy="642" r="4.5"/><circle cx="842" cy="748" r="5"/>
+      <circle cx="812" cy="842" r="4.5"/><circle cx="872" cy="842" r="4.5"/><circle cx="786" cy="988" r="5"/>
+      <circle cx="898" cy="988" r="5"/><circle cx="748" cy="1148" r="5.5"/><circle cx="936" cy="1148" r="5.5"/>
+    </g>
+  </g>
+
+  <!-- Haussmannian mansard buildings & glowing windows -->
+  <g>
+    <path d="M0 1196 48 1112h252l42 84v336H0Z" fill="#3a2a3f"/>
+    <path d="M0 1196h342v14H0Z" fill="#dcd4df"/>
+    <rect x="20" y="1220" width="298" height="258" fill="url(#parisWin)"/>
+
+    <path d="M366 1252 408 1178h224l42 74v280H366Z" fill="#463148"/>
+    <path d="M366 1252h308v13H366Z" fill="#dcd4df"/>
+    <rect x="386" y="1274" width="264" height="176" fill="url(#parisWin)"/>
+
+    <!-- Warm French bistro awning on ground floor -->
+    <path d="M28 1456h284l14 34H14Z" fill="#9c2f3d"/>
+    <rect x="36" y="1490" width="268" height="62" rx="6" fill="#ffd98e" opacity=".88"/>
+  </g>
+
+  <!-- Festive Champs-Élysées / boulevard string lights -->
+  <path d="M-20 1312Q280 1396 558 1326Q830 1398 1100 1304" fill="none" stroke="#8f6c5d" stroke-width="3"/>
+  <g fill="#ffe49e">
+    <circle cx="84" cy="1338" r="7.5"/><circle cx="192" cy="1356" r="8"/><circle cx="304" cy="1358" r="7.5"/>
+    <circle cx="422" cy="1346" r="8"/><circle cx="558" cy="1327" r="8.5"/><circle cx="684" cy="1350" r="8"/>
+    <circle cx="806" cy="1358" r="7.5"/><circle cx="924" cy="1344" r="8"/><circle cx="1022" cy="1320" r="7"/>
+  </g>
+
+  <!-- Seine bridge arches, ornate streetlamps, and snowy promenade -->
+  <path d="M0 1542h1080v378H0Z" fill="#23293f"/>
+  <path d="M0 1534h1080v32H0Z" fill="#635369"/>
+  <path d="M40 1638a140 78 0 0 1 280 0Zm360 0a140 78 0 0 1 280 0Zm360 0a140 78 0 0 1 280 0Z" fill="#171d30"/>
+
+  <!-- Ornate Parisian streetlamps -->
+  <g>
+    <circle cx="182" cy="1442" r="92" fill="url(#lampGlow)"/>
+    <path d="M182 1458v92m-18 0h36" stroke="#231926" stroke-width="8"/>
+    <circle cx="182" cy="1442" r="16" fill="#fff3cf"/>
+
+    <circle cx="540" cy="1454" r="92" fill="url(#lampGlow)"/>
+    <path d="M540 1470v80m-18 0h36" stroke="#231926" stroke-width="8"/>
+    <circle cx="540" cy="1454" r="16" fill="#fff3cf"/>
+
+    <circle cx="898" cy="1442" r="92" fill="url(#lampGlow)"/>
+    <path d="M898 1458v92m-18 0h36" stroke="#231926" stroke-width="8"/>
+    <circle cx="898" cy="1442" r="16" fill="#fff3cf"/>
+  </g>
+
+  <!-- Golden reflections in the Seine & snowy quay -->
+  <g fill="#ffca74" opacity=".32">
+    <rect x="164" y="1648" width="36" height="110" rx="18"/>
+    <rect x="522" y="1648" width="36" height="110" rx="18"/>
+    <rect x="880" y="1648" width="36" height="110" rx="18"/>
+  </g>
+  <path d="M0 1742q280-68 564 8t516-24v194H0Z" fill="#4f4864" opacity=".76"/>
+  <path d="M0 1814q312-56 618 14t462-22v114H0Z" fill="#7c7391" opacity=".52"/>
+</svg>

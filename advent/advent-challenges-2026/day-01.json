@@ -1,0 +1,49 @@
+{
+  "german": {
+    "label": "DTZ / ÖIF B1",
+    "language": "de",
+    "title": "Advent-Challenge: Hören",
+    "question": "Wann soll Frau Berger in die Praxis kommen?",
+    "options": ["Montag, 10:30 Uhr", "Dienstag, 9:15 Uhr", "Dienstag, 11:45 Uhr"],
+    "answer": 2,
+    "speech": {
+      "title": ["dtz-b1", "Advent-Challenge: Hören."],
+      "message": ["oeif-b1", "Guten Tag, Frau Berger. Hier ist die Praxis am Markt. Ihr Termin am Montag um halb elf muss leider ausfallen. Am Dienstag wäre am frühen Vormittag noch etwas frei, aber da arbeiten Sie ja."],
+      "clue": ["oeif-b1", "Deshalb haben wir Sie für Dienstag um Viertel vor zwölf eingetragen."],
+      "end": ["oeif-b1", "Bitte rufen Sie nur zurück, wenn das nicht klappt."]
+    }
+  },
+  "tcf": {
+    "label": "TCF IRN",
+    "language": "fr",
+    "title": "Défi de l’Avent : parler",
+    "question": "Quelle habitude as-tu en semaine ? Explique pourquoi elle te convient.",
+    "speech": {
+      "title": ["tcf-irn", "Défi de l’Avent : parler."],
+      "question": ["tcf-irn", "Quelle habitude as-tu en semaine ? Explique pourquoi elle te convient."],
+      "model": ["tcf-irn", "En semaine, je prépare mon déjeuner la veille. Comme ça, je gagne du temps le matin et je mange mieux."],
+      "upgrade": ["tcf-irn", "Même si je rentre tard, j’essaie de garder cette habitude. Sinon, j’achète souvent quelque chose en vitesse."]
+    }
+  },
+  "tef": {
+    "label": "TEF Canada",
+    "language": "fr",
+    "title": "Défi de l’Avent : location de patins",
+    "ad": ["Location de patins", "Patinoire du quartier · Fin de semaine", "Patins pour adultes et enfants"],
+    "turns": [
+      ["Demande le prix.", "Combien coûte la location pour un adulte ?", "Quel est le tarif pour une paire ?"],
+      ["Demande s’il faut réserver.", "Est-ce qu’il faut réserver à l’avance ?", "Peut-on venir sans réservation ?"],
+      ["Demande ce qui est inclus.", "Est-ce que le casque est inclus ?", "Faut-il apporter son propre casque ?"]
+    ],
+    "speech": {
+      "title": ["tef-canada", "Défi de l’Avent : location de patins."],
+      "partner1": ["qc-service", "Bonjour ! Je vous écoute."],
+      "sample1": ["tef-canada", "Combien coûte la location pour un adulte ?"],
+      "partner2": ["qc-service", "C’est douze dollars la paire. Avez-vous une autre question ?"],
+      "sample2": ["tef-canada", "Est-ce qu’il faut réserver à l’avance ?"],
+      "partner3": ["qc-service", "Non, vous pouvez venir sans réservation. Vous voulez savoir autre chose ?"],
+      "sample3": ["tef-canada", "Est-ce que le casque est inclus ?"],
+      "finish": ["qc-service", "Oui, le casque est compris dans le prix."]
+    }
+  }
+}

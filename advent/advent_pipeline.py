@@ -81,8 +81,8 @@ def load_episode(path):
     gain = data.get("music_gain", .24)
     if type(gain) not in (int, float) or not 0 <= gain <= 1:
         raise ValueError("music_gain must be between 0 and 1")
-    if data.get("opening_flag") not in (None, "at", "ca", "fr"):
-        raise ValueError("opening_flag must be at, ca or fr")
+    if data.get("opening_flag") not in (None, "at", "ca", "de", "fr"):
+        raise ValueError("opening_flag must be at, ca, de or fr")
     stamp = data.get("opening_stamp_frame")
     if stamp is not None and (type(stamp) is not int or stamp < 24 or "stamp" not in stock
                               or 'class="hook-stamp"' not in graphics.get(beats["hook"][1], "")):

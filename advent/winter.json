@@ -24,14 +24,13 @@
     ["Beim Schreiben wählst du eine von zwei Aufgaben.", "In writing, you choose one of two tasks."],
     ["Du hast dreißig Minuten für einen Brief oder eine E Mail mit vier Punkten.", "You have thirty minutes to cover four points in a letter or email."]
   ]],
-  ["payoff", "Nicht überall B1.", [
-    ["Nein. Du brauchst B eins im Sprechen.", "No. You need B1 in speaking."],
+  ["payoff", "Ja — mit einer Regel!", [
+    ["Ja, das geht! Du brauchst aber B eins im Sprechen.", "Yes, you can! However, you need B1 in speaking."],
     ["Dazu B eins in Hören und Lesen zusammen oder im Schreiben.", "Plus B1 in listening and reading combined, or in writing."],
     ["Im anderen Bereich reicht A zwei.", "A2 is enough in the remaining area."]
   ]],
   ["advent", "DTZ B1 Advent", [
-    ["Vom ersten bis zum vierzehnten Dezember läuft unser B eins Advent.", "Our B1 Advent series runs from December 1 to 14."],
-    ["Zwei Wochen mit kleinen Übungen, die dir helfen, den DTZ auf B eins zu bestehen.", "Two weeks of short practice challenges to help you pass the DTZ at B1."],
+    ["Vom ersten bis zum vierzehnten Dezember gibt es täglich kurze Übungen für deinen DTZ auf B eins.", "From December 1 to 14, get short daily exercises for your B1 DTZ exam."],
     ["Lerne mit uns. Folge uns und abonniere unseren Kanal.", "Learn with us. Follow us and subscribe to our channel."]
   ]]
 ]

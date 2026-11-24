@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101a30"/>
+      <stop offset=".48" stop-color="#24223d"/>
+      <stop offset=".82" stop-color="#4b2c39"/>
+      <stop offset="1" stop-color="#2c1d2b"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff0cc" stop-opacity=".95"/>
+      <stop offset=".3" stop-color="#ffd588" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#ffd588" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warmGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffcc70" stop-opacity=".58"/>
+      <stop offset=".45" stop-color="#ff9848" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ff9848" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="snowGround" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#403349"/>
+      <stop offset=".45" stop-color="#2b2338"/>
+      <stop offset="1" stop-color="#1a1526"/>
+    </linearGradient>
+    <linearGradient id="stallGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe7a8"/>
+      <stop offset="1" stop-color="#e38d44"/>
+    </linearGradient>
+    <pattern id="pineRow" width="120" height="190" patternUnits="userSpaceOnUse">
+      <path d="M60 8 28 74h18L16 132h20L6 182h108l-30-50h20L74 74h18Z" fill="#18323c"/>
+      <path d="M60 8 38 54q22 10 44 0ZM32 98l-14 34q42 12 84 0L88 98q-28 10-56 0Z" fill="#9fb6c6" opacity=".32"/>
+    </pattern>
+  </defs>
+
+  <rect width="1080" height="1920" fill="url(#sky)"/>
+
+  <!-- Stars and festive warm bokeh -->
+  <g fill="#fff4d8" opacity=".65">
+    <circle cx="118" cy="112" r="2.5"/><circle cx="264" cy="78" r="3"/><circle cx="412" cy="148" r="2"/>
+    <circle cx="585" cy="92" r="2.8"/><circle cx="716" cy="166" r="2.2"/><circle cx="964" cy="118" r="3"/>
+    <circle cx="176" cy="242" r="2"/><circle cx="498" cy="224" r="2.4"/><circle cx="918" cy="312" r="2.2"/>
+  </g>
+  <circle cx="848" cy="226" r="210" fill="url(#moonGlow)"/>
+  <circle cx="848" cy="226" r="64" fill="#fff2d2" opacity=".9"/>
+  <circle cx="210" cy="340" r="165" fill="url(#warmGlow)"/>
+  <circle cx="540" cy="1490" r="460" fill="url(#warmGlow)"/>
+  <circle cx="190" cy="1560" r="290" fill="url(#warmGlow)"/>
+  <circle cx="890" cy="1560" r="290" fill="url(#warmGlow)"/>
+
+  <!-- Distant snow-capped Austrian Alps -->
+  <path d="M0 890 196 598l128 144L542 448l228 286 154-176 156 212v520H0Z" fill="#3a4560"/>
+  <path d="M196 598 118 716l58-18 34 32 42-36 72 48Zm346-150-108 158 68-26 44 42 52-46 92 54Zm382 110-76 98 52-18 32 28 58-22Z" fill="#dce6ef" opacity=".76"/>
+
+  <!-- Vienna skyline silhouette: Gothic Rathaus spires & Riesenrad -->
+  <g fill="#252138">
+    <path d="M356 1220V946l24-56 24 56v274Zm152 0V828l32-124 32 124v392Zm-68 0V912l22-68 22 68v308Zm164 0V912l22-68 22 68v308Zm-248 0h368v-148H356Z"/>
+  </g>
+  <g stroke="#e7b679" fill="none" opacity=".55">
+    <circle cx="842" cy="1038" r="134" stroke-width="6"/>
+    <circle cx="842" cy="1038" r="98" stroke-width="2.5"/>
+    <path d="M842 904v268M708 1038h268M747 943l190 190M937 943 747 1133" stroke-width="2.5"/>
+    <path d="M784 1230 842 1038l58 192" stroke="#252138" stroke-width="10"/>
+  </g>
+  <g fill="#ffd78c" opacity=".82">
+    <rect x="832" y="892" width="20" height="14" rx="3"/><rect x="968" y="1030" width="20" height="14" rx="3"/>
+    <rect x="696" y="1030" width="20" height="14" rx="3"/><rect x="928" y="936" width="18" height="13" rx="3"/>
+    <rect x="738" y="936" width="18" height="13" rx="3"/><rect x="528" y="886" width="12" height="28" rx="4"/>
+    <rect x="546" y="886" width="12" height="28" rx="4"/><rect x="472" y="968" width="14" height="32" rx="4"/>
+    <rect x="594" y="968" width="14" height="32" rx="4"/>
+  </g>
+
+  <!-- Evergreen ridge -->
+  <path d="M0 1076q280-118 560-28t520-34v396H0Z" fill="#1b303a"/>
+  <path d="M0 1102q280-118 560-28t520-34v400H0Z" fill="url(#pineRow)" opacity=".88"/>
+
+  <!-- Snowy square & warm Christkindlmarkt stalls -->
+  <path d="M0 1396q310-86 580-18t500-22v564H0Z" fill="url(#snowGround)"/>
+
+  <!-- Overhead festive string lights -->
+  <path d="M-20 1286Q270 1378 540 1304Q810 1378 1100 1278" fill="none" stroke="#8a6852" stroke-width="3"/>
+  <path d="M-20 1352Q280 1436 540 1368Q800 1436 1100 1346" fill="none" stroke="#8a6852" stroke-width="2.5"/>
+  <g fill="#ffe29a">
+    <circle cx="72" cy="1312" r="7"/><circle cx="168" cy="1332" r="8"/><circle cx="268" cy="1340" r="7.5"/>
+    <circle cx="368" cy="1334" r="8"/><circle cx="462" cy="1318" r="7"/><circle cx="540" cy="1305" r="8.5"/>
+    <circle cx="624" cy="1322" r="7"/><circle cx="722" cy="1338" r="8"/><circle cx="822" cy="1338" r="7.5"/>
+    <circle cx="918" cy="1324" r="8"/><circle cx="1008" cy="1302" r="7"/>
+    <circle cx="120" cy="1384" r="6"/><circle cx="236" cy="1400" r="6.5"/><circle cx="352" cy="1398" r="6"/>
+    <circle cx="468" cy="1382" r="6.5"/><circle cx="612" cy="1384" r="6.5"/><circle cx="736" cy="1400" r="6"/>
+    <circle cx="858" cy="1396" r="6.5"/><circle cx="974" cy="1376" r="6"/>
+  </g>
+
+  <!-- Left & right wooden Christkindlmarkt chalets -->
+  <g>
+    <path d="M26 1492h308v204H26Z" fill="#4f2d32"/>
+    <path d="M8 1498 180 1366l174 132-20 22-154-116L28 1520Z" fill="#e6eef4"/>
+    <rect x="58" y="1520" width="244" height="106" rx="8" fill="url(#stallGlow)"/>
+    <path d="M58 1520h244v24H58Z" fill="#9e333c"/>
+    <path d="M88 1520v24m40-24v24m40-24v24m40-24v24m40-24v24" stroke="#fff3dc" stroke-width="10"/>
+    <rect x="48" y="1622" width="264" height="16" rx="5" fill="#7d4a44"/>
+
+    <path d="M746 1506h308v198H746Z" fill="#4f2d32"/>
+    <path d="M728 1512 900 1380l174 132-20 22-154-116-152 116Z" fill="#e6eef4"/>
+    <rect x="778" y="1534" width="244" height="104" rx="8" fill="url(#stallGlow)"/>
+    <path d="M778 1534h244v24H778Z" fill="#285848"/>
+    <path d="M808 1534v24m40-24v24m40-24v24m40-24v24m40-24v24" stroke="#fff3dc" stroke-width="10"/>
+    <rect x="768" y="1634" width="264" height="16" rx="5" fill="#7d4a44"/>
+
+    <!-- Center lighted Christmas tree -->
+    <path d="M540 1358 468 1478h34l-54 92h38l-52 94h212l-52-94h38l-54-92h34Z" fill="#1e493e"/>
+    <circle cx="540" cy="1352" r="14" fill="#ffe49c"/>
+    <g fill="#ffd984">
+      <circle cx="522" cy="1434" r="6"/><circle cx="558" cy="1456" r="6.5"/><circle cx="504" cy="1518" r="7"/>
+      <circle cx="548" cy="1534" r="6.5"/><circle cx="582" cy="1512" r="6"/><circle cx="486" cy="1604" r="7"/>
+      <circle cx="534" cy="1620" r="7.5"/><circle cx="588" cy="1598" r="7"/><circle cx="610" cy="1636" r="6"/>
+    </g>
+  </g>
+
+  <!-- Golden snow reflections & foreground snowbanks -->
+  <ellipse cx="180" cy="1742" rx="145" ry="34" fill="#ffbe66" opacity=".28"/>
+  <ellipse cx="900" cy="1752" rx="145" ry="34" fill="#ffbe66" opacity=".28"/>
+  <ellipse cx="540" cy="1726" rx="120" ry="26" fill="#ffcf7a" opacity=".24"/>
+  <path d="M0 1746q270-68 548 8t532-24v190H0Z" fill="#524660" opacity=".68"/>
+  <path d="M0 1812q310-62 612 12t468-22v118H0Z" fill="#7c738f" opacity=".5"/>
+</svg>

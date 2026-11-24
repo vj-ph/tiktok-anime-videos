@@ -1,0 +1,227 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;overflow:hidden;background:#1d273b}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./vendor/package/build/three.module.js","three/addons/":"./vendor/package/examples/jsm/"}}</script>
+<script type="module">
+import * as T from "three";
+import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+import {KTX2Loader} from "three/addons/loaders/KTX2Loader.js";
+import {MeshoptDecoder} from "three/addons/libs/meshopt_decoder.module.js";
+import {person} from "./dialogue-cast.js";
+const params = new URLSearchParams(location.search);
+const rink = location.hash.startsWith("#tef");
+const neutral = params.has("neutral");
+const scenePreset = params.get("scene") || "";
+const castSpec = params.get("cast")?.split("|") || null;
+const redesign = location.hash.endsWith("-r4");
+const stillLunchbox = params.has("still-lunchbox");
+const dialogue = params.has("dialogue");
+const largerCast = params.has("larger-cast");
+const refined = params.has("refined-cast");
+const renderer = new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:redesign});
+renderer.setSize(756, 440); renderer.setClearColor(rink ? 0x65819a : 0x695b62);
+if (redesign) {
+  const photo = new Image();
+  photo.src = `./${(neutral || scenePreset) ? "background.jpg" : `${rink ? "tef" : "tcf"}/background.jpg`}`;
+  await photo.decode();
+  document.body.style.background = `linear-gradient(#14263835,#14263888),url(${photo.src}) center 52% / cover`;
+  renderer.setClearAlpha(0);
+}
+renderer.toneMapping=T.ACESFilmicToneMapping;
+document.body.append(renderer.domElement);
+const scene = new T.Scene();
+const camera = new T.PerspectiveCamera(39,756/440,.1,100);
+const ktx = new KTX2Loader().setTranscoderPath("./vendor/package/examples/jsm/libs/basis/").detectSupport(renderer);
+const loader = new GLTFLoader().setKTX2Loader(ktx).setMeshoptDecoder(MeshoptDecoder);
+const key = new T.DirectionalLight(rink ? 0xcbeaff : 0xffe6c6,3);
+key.position.set(-3,6,4); scene.add(key,new T.HemisphereLight(0xfff5dc,0x59668a,2));
+function box(x,y,z,w,h,d,color,roughness=.75){
+  const mesh=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color,roughness}));
+  mesh.position.set(x,y,z); scene.add(mesh);return mesh;
+}
+async function prop(name,x,y,z,width,yaw=0) {
+  const gltf=await loader.loadAsync(`assets/${name}.glb`);
+  const pivot=new T.Group(); pivot.add(gltf.scene); scene.add(pivot);
+  const bounds=new T.Box3().setFromObject(gltf.scene);
+  const size=bounds.getSize(new T.Vector3()), center=bounds.getCenter(new T.Vector3());
+  gltf.scene.position.sub(new T.Vector3(center.x,bounds.min.y,center.z));
+  pivot.scale.setScalar(width/size.x); pivot.position.set(x,y,z); pivot.rotation.y=yaw;
+  return pivot;
+}
+if (!redesign) {
+  box(0,-.07,0,20,.14,18,rink?0xcedfe9:0x88726b);
+  box(0,2,-2.5,15,4,.16,rink?0x2b526f:0x63484c);
+  for(let x=-5;x<6;x+=1.2) {
+    box(x,2,-2.38,1.08,1.8,.06,rink?0x86b9c9:0xe9a957,.35);
+    box(x,1.63,-2.31,1.09,.045,.045,0x354553);
+    box(x,2,-2.31,.045,1.82,.045,0x354553);
+  }
+}
+function cyl(x,y,z,rt,rb,h,color,rx=0,ry=0,rz=0){
+  const mesh=new T.Mesh(new T.CylinderGeometry(rt,rb,h,20),new T.MeshStandardMaterial({color,roughness:.6}));
+  mesh.position.set(x,y,z); mesh.rotation.set(rx,ry,rz); scene.add(mesh); return mesh;
+}
+let focus, lid;
+if(scenePreset === "drill"){
+  box(0,.32,0,4,1.07,1.72,0x6d5642);
+  box(0,.88,0,4.1,.08,1.82,0xcfa97e);
+  // Red metal toolbox on left
+  box(-.92,1.06,.05,.92,.28,.54,0xb63b34,.45);
+  box(-.92,1.22,.05,.95,.05,.57,0x992e28,.45);
+  box(-.92,1.27,.05,.32,.04,.08,0x2a2f35,.4);
+  // Yellow cordless drill on workbench
+  const drill = new T.Group(); drill.position.set(.48,.93,.14); drill.rotation.y = -.38; scene.add(drill);
+  const dBody = new T.Mesh(new T.CylinderGeometry(.095,.105,.46,18), new T.MeshStandardMaterial({color:0xeab32e,roughness:.45}));
+  dBody.rotation.z = Math.PI/2; dBody.position.set(0,.28,0); drill.add(dBody);
+  const dChuck = new T.Mesh(new T.CylinderGeometry(.045,.075,.14,16), new T.MeshStandardMaterial({color:0x2b3036,roughness:.35}));
+  dChuck.rotation.z = Math.PI/2; dChuck.position.set(-.29,.28,0); drill.add(dChuck);
+  const dBit = new T.Mesh(new T.CylinderGeometry(.012,.012,.22,10), new T.MeshStandardMaterial({color:0x9aa4ad,roughness:.3}));
+  dBit.rotation.z = Math.PI/2; dBit.position.set(-.45,.28,0); drill.add(dBit);
+  const dGrip = new T.Mesh(new T.BoxGeometry(.11,.24,.12), new T.MeshStandardMaterial({color:0xeab32e,roughness:.5}));
+  dGrip.position.set(.08,.14,0); dGrip.rotation.z = -.18; drill.add(dGrip);
+  const dBatt = new T.Mesh(new T.BoxGeometry(.20,.09,.15), new T.MeshStandardMaterial({color:0x23272c,roughness:.5}));
+  dBatt.position.set(.10,.045,0); drill.add(dBatt);
+  // Check-out card
+  box(1.22,.93,.24,.44,.015,.30,0xf5f2ea,.8);
+}else if(scenePreset === "lamp"){
+  box(0,.32,0,4,1.07,1.72,0x596673);
+  box(0,.88,0,4.1,.08,1.82,0xd8be9b);
+  // Articulated desk lamp being repaired
+  cyl(-.35,.95,.08,.22,.24,.06,0x2e4a62);
+  cyl(-.35,1.18,.08,.025,.025,.42,0xc7cfd6,0,0,-.22);
+  cyl(-.18,1.38,.08,.022,.022,.32,0xc7cfd6,0,0,.58);
+  cyl(.02,1.42,.08,.07,.19,.22,0xe39b3d,0,0,.42);
+  // Screwdriver & small parts tray
+  cyl(.62,.95,.22,.032,.032,.22,0xd95338,0,.35,Math.PI/2);
+  cyl(.82,.95,.15,.009,.009,.24,0xaeb8c2,0,.35,Math.PI/2);
+  box(1.18,.96,-.04,.46,.08,.36,0x3f566b,.5);
+}else if(scenePreset === "clothes"){
+  box(0,.32,0,4,1.07,1.72,0x775f4c);
+  box(0,.88,0,4.1,.08,1.82,0xe8d6be);
+  // Two neat stacks of folded clothes for Kleidertausch
+  for (const [i, col] of [0x3b7a75, 0xe08b4f, 0xc85a6e].entries())
+    box(-.78,.96 + i*.095,.08,.76,.088,.56,col,.85);
+  for (const [i, col] of [0x4c668c, 0xe6c465, 0x7c5278].entries())
+    box(.18,.96 + i*.095,-.02,.74,.088,.54,col,.85);
+  // Small table sign / flyer stack
+  box(1.12,.94,.20,.48,.03,.36,0xfbf7ee,.8);
+  box(1.12,1.08,-.10,.46,.26,.04,0x284b47,.7);
+}else if(scenePreset === "library"){
+  box(0,.32,0,4,1.07,1.72,0x6e543f);
+  box(0,.88,0,4.1,.08,1.82,0xdec5a4);
+  // Stack of library books + open book
+  for (const [i, col] of [0x2b5b84, 0xb84a39, 0x3f7a5c, 0xd49b38].entries())
+    box(-.82,.96 + i*.082,.04,.66 - i*.03,.076,.48,col,.7);
+  box(.24,.94,.14,.74,.035,.50,0x8a3b2e,.75);
+  box(.06,.97,.14,.34,.03,.46,0xfbf6ea,.9);
+  box(.42,.97,.14,.34,.03,.46,0xfbf6ea,.9);
+  cyl(1.18,.95,-.06,.16,.18,.05,0x3c4c5c);
+  cyl(1.18,1.16,-.06,.022,.022,.36,0xd5b263);
+  cyl(1.18,1.34,-.06,.12,.22,.18,0x497856);
+}else if(scenePreset === "bread"){
+  box(0,.32,0,4,1.07,1.72,0x7c624b);
+  box(0,.88,0,4.1,.08,1.82,0xe4cfb4);
+  // Wooden cutting board + golden artisan boule loaf + ceramic flour bowl + mug
+  box(-.22,.94,.10,1.18,.045,.72,0xb58352,.8);
+  const loaf = new T.Mesh(new T.SphereGeometry(.31,22,16), new T.MeshStandardMaterial({color:0xc97b36,roughness:.75}));
+  loaf.scale.set(1.22,.72,.95); loaf.position.set(-.22,1.06,.10); scene.add(loaf);
+  box(-.22,1.27,.10,.36,.025,.05,0xf2dec0,.9);
+  cyl(.88,1.02,-.04,.26,.18,.18,0xf0ece1);
+  cyl(-1.18,1.05,.16,.13,.11,.26,0x2f5d73);
+}else if(scenePreset === "snowshoes"){
+  box(0,.32,0,4,1.07,1.72,0x4a6370);
+  box(0,.88,0,4.1,.08,1.82,0xd9bf9c);
+  // Pair of winter snowshoes + poles + trail map on chalet desk
+  for (const [dx, yaw] of [[-.68, -.22], [-.14, .16]]) {
+    const shoe = new T.Group(); shoe.position.set(dx,.96,.08); shoe.rotation.y = yaw; scene.add(shoe);
+    const frame = new T.Mesh(new T.TorusGeometry(.24,.026,10,28), new T.MeshStandardMaterial({color:0xc84638,roughness:.45}));
+    frame.rotation.x = Math.PI/2; frame.scale.set(.72,1.45,1); shoe.add(frame);
+    const deck = new T.Mesh(new T.CylinderGeometry(.15,.15,.018,20), new T.MeshStandardMaterial({color:0x2a3744,roughness:.7}));
+    deck.scale.set(1,1,1.38); shoe.add(deck);
+    const bind = new T.Mesh(new T.BoxGeometry(.16,.05,.18), new T.MeshStandardMaterial({color:0xeab338,roughness:.5}));
+    bind.position.y = .03; shoe.add(bind);
+  }
+  cyl(.76,.95,.02,.016,.016,1.08,0x33414d,0,.22,Math.PI/2);
+  cyl(.78,.95,.16,.016,.016,1.08,0x33414d,0,.18,Math.PI/2);
+  box(1.18,.93,.22,.46,.018,.34,0xf3f7fa,.85);
+}else if(neutral){
+  box(0,.32,0,4,1.07,1.72,0x806950);
+  box(0,.88,0,4.1,.07,1.82,0xdfc9a8);
+}else if(rink){
+  box(0,redesign ? .12 : .42,0,3.8,redesign ? 1.42 : .82,1.5,0x496b7a);
+  box(0,.87,0,4,.1,1.62,0xdec1a1);
+  focus=await prop("hockey-skates",dialogue ? -.28 : -.54,.93,.12,dialogue ? .85 : 1.4,-.17);
+  await prop("skate-helmet",dialogue ? .62 : .96,.93,-.12,dialogue ? .47 : .72,.28);
+}else if (redesign) {
+  box(0,.32,0,4,1.07,1.72,0xa58361);
+  box(0,.88,0,4.1,.07,1.82,0xdfc9a8);
+  for (const x of [-1.25, 0, 1.25]) {
+    box(x,.49,.87,1.16,.65,.025,0x9b7958);
+    box(x,.69,.90,.30,.043,.045,0x53463c);
+  }
+  const mint = 0x418c7e;
+  box(0,.98,0,1.85,.13,1.15,mint);
+  for (const x of [-.9,.9]) box(x,1.12,0,.07,.29,1.15,mint);
+  for (const z of [-.54,.54]) box(0,1.12,z,1.85,.29,.07,mint);
+  box(.14,1.1,0,.055,.22,1.04,mint);
+  lid = new T.Group(); scene.add(lid); lid.position.set(0,1.27,-.55);
+  const top = box(0,0,.55,1.87,.07,1.12,0x548f83); lid.add(top);
+  if (stillLunchbox || dialogue) await prop("takeaway-coffee-cup",-1.38,.92,.16,.47,.12);
+  function food(x,z,r,color,shape) {
+    const mesh = new T.Mesh(shape || new T.SphereGeometry(r,12,8),new T.MeshStandardMaterial({color}));
+    mesh.position.set(x,1.08+r*.45,z); scene.add(mesh); return mesh;
+  }
+  for(let i=0;i<17;i++) food(-.69+(i%5)*.15,-.33+Math.floor(i/5)*.20,.095,
+      [0x56863d,0x9db95c,0xe76437][i%3]).scale.y=.7;
+  for(let i=0;i<6;i++) food(.33+(i%2)*.24,-.31+Math.floor(i/2)*.27,.14,0xe4ac4d).scale.y=.54;
+  food(1.34,.1,.24,0xb94033).position.y=1.14;
+  box(1.34,1.37,.1,.035,.15,.035,0x4a3828);
+}else{
+  box(0,.45,0,3.7,.88,1.7,0x746e61);
+  box(0,.93,0,3.85,.13,1.85,0xc79962);
+  box(-.30,1.05,.17,.97,.15,.65,0x708179,.3);
+  box(-.30,1.15,.17,1.01,.07,.69,0xe2c188,.35);
+  focus=await prop("takeaway-coffee-cup",.54,1.01,.12,.34,.2);
+  await prop("office-desk",2.3,0,-1.3,1.75,-.4);
+}
+const castPlacement = largerCast ? {depth:-1.52,scale:1.43,refined} : undefined;
+const castX = refined ? 1.5 : largerCast ? 1.36 : 1.23;
+const defaultLeft = rink ? "accueil-chalet" : "examiner-m";
+const defaultRight = rink ? "candidate-winter" : "candidate-f";
+const cast = dialogue ? [
+  person(scene,-castX,castSpec?.[0] || defaultLeft,1,castPlacement),
+  person(scene,castX,castSpec?.[1] || defaultRight,-1,castPlacement),
+] : [];
+window.drawFrame=(phase)=>{
+  const a=phase*2*Math.PI;
+  if (lid) {
+    camera.position.set(.56*Math.sin(a)+.38,2.95,3.94);
+    camera.lookAt(0,1.15,0);
+    lid.rotation.x=stillLunchbox ? -1.5 : -.26-1.42*(.5-.5*Math.cos(a));
+  } else {
+    camera.position.set(1.0*Math.sin(a),2.65+.14*Math.cos(a),4.4);
+    camera.lookAt(0,1.08,-.14); focus.rotation.y=-.14+.24*Math.sin(a);
+  }
+  renderer.render(scene,camera);
+};
+if (dialogue) {
+  const labels = new URLSearchParams(location.search).get("labels")?.split("|") ?? (rink ? ["Accueil", "Candidat"] : ["Examinateur", "Candidat"]);
+  for (const [i, role] of labels.entries()) {
+    const tag = document.createElement("div");
+    tag.textContent = role;
+    tag.style.cssText = largerCast
+      ? `position:absolute;top:15px;left:${i ? 70 : 30}%;transform:translateX(-50%);padding:8px 16px;border:1px solid #eef5fa;border-radius:26px;background:#172a38;color:#fff;font:700 29px sans-serif`
+      : `position:absolute;top:19px;${i ? "right" : "left"}:22px;padding:8px 14px;border:1px solid #eef5fa;border-radius:20px;background:#172a38;color:#fff;font:700 19px sans-serif`;
+    document.body.append(tag);
+  }
+  window.drawPose=(phase, who, opening)=>{
+    const a=phase*2*Math.PI;
+    camera.position.set(.13*Math.sin(a),largerCast ? 2.55 : 2.26,4.4);
+    camera.lookAt(0,largerCast ? 1.85 : 1.54,0);
+    if (lid) lid.rotation.x=refined ? -2.02 : -1.52;
+    cast.forEach((animate,i)=>animate(phase,who===i+1 ? opening : 0,who===i+1));
+    renderer.render(scene,camera);
+  };
+  window.drawPose(0,0,0);
+} else window.drawFrame(lid ? .5 : 0);
+</script>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e1733"/>
+      <stop offset=".48" stop-color="#1c2f4d"/>
+      <stop offset=".82" stop-color="#33475e"/>
+      <stop offset="1" stop-color="#1d263b"/>
+    </linearGradient>
+    <linearGradient id="aurora1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4be0b0" stop-opacity=".08"/>
+      <stop offset=".45" stop-color="#6ef2c4" stop-opacity=".42"/>
+      <stop offset=".8" stop-color="#7aa8ff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#b47cff" stop-opacity=".08"/>
+    </linearGradient>
+    <radialGradient id="lanternGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff1c4" stop-opacity=".9"/>
+      <stop offset=".36" stop-color="#ffc36b" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#ffc36b" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="qcWin" width="82" height="96" patternUnits="userSpaceOnUse">
+      <rect x="16" y="16" width="38" height="52" rx="6" fill="#ffd488"/>
+      <path d="M35 16v52M16 42h38" stroke="#5a3d48" stroke-width="4"/>
+      <path d="M12 68h46" stroke="#d8e7f0" stroke-width="5"/>
+    </pattern>
+    <pattern id="spruce" width="108" height="176" patternUnits="userSpaceOnUse">
+      <path d="M54 6 22 68h16L10 124h18L4 170h100l-24-46h18L70 68h16Z" fill="#163440"/>
+    </pattern>
+  </defs>
+
+  <rect width="1080" height="1920" fill="url(#sky)"/>
+
+  <!-- Northern lights ribbons & stars -->
+  <path d="M-120 392Q260 536 690 218T1210 176" fill="none" stroke="url(#aurora1)" stroke-width="110"/>
+  <path d="M-100 492Q330 604 748 312T1200 264" fill="none" stroke="url(#aurora1)" stroke-width="68"/>
+  <g fill="#fff5dc" opacity=".72">
+    <circle cx="96" cy="96" r="2.5"/><circle cx="242" cy="118" r="3"/><circle cx="418" cy="76" r="2.2"/>
+    <circle cx="612" cy="108" r="2.8"/><circle cx="792" cy="144" r="2.4"/><circle cx="956" cy="92" r="3"/>
+    <circle cx="888" cy="248" r="2.2"/><circle cx="156" cy="284" r="2"/><circle cx="524" cy="198" r="2.2"/>
+  </g>
+  <circle cx="228" cy="212" r="140" fill="url(#lanternGlow)"/>
+  <circle cx="228" cy="212" r="54" fill="#fff0ca" opacity=".88"/>
+  <circle cx="540" cy="1520" r="470" fill="url(#lanternGlow)"/>
+
+  <!-- Distant Laurentian winter hills -->
+  <path d="M0 998q240-108 520-34t560-48v484H0Z" fill="#21374f"/>
+
+  <!-- Vieux-Québec Château Frontenac silhouette & copper turrets -->
+  <g>
+    <path d="M168 1280V1042h136v-64h148V836h156v142h152v78h142v224Z" fill="#352a3d"/>
+    <path d="M158 1042 236 942l78 100Zm146-64 74-96 74 96Zm136-142 90-146 90 146Zm168 142 76-98 76 98Zm142 78 76-92 76 92Z" fill="#2b5d59"/>
+    <g fill="#ffd88c" opacity=".85">
+      <rect x="482" y="868" width="16" height="28" rx="3"/><rect x="522" y="868" width="16" height="28" rx="3"/>
+      <rect x="562" y="868" width="16" height="28" rx="3"/><rect x="482" y="918" width="16" height="28" rx="3"/>
+      <rect x="522" y="918" width="16" height="28" rx="3"/><rect x="562" y="918" width="16" height="28" rx="3"/>
+      <rect x="344" y="1012" width="16" height="26" rx="3"/><rect x="388" y="1012" width="16" height="26" rx="3"/>
+      <rect x="646" y="1012" width="16" height="26" rx="3"/><rect x="690" y="1012" width="16" height="26" rx="3"/>
+    </g>
+  </g>
+
+  <!-- Boreal spruce treeline -->
+  <path d="M0 1156q290-84 560-18t520-26v328H0Z" fill="url(#spruce)" opacity=".9"/>
+
+  <!-- Cozy snowy Petit-Champlain stone houses & festive garlands -->
+  <path d="M0 1396q300-74 568-12t512-22v558H0Z" fill="#27394d"/>
+
+  <path d="M-20 1296Q276 1384 540 1314Q804 1384 1100 1290" fill="none" stroke="#295247" stroke-width="12"/>
+  <g fill="#ffe29a">
+    <circle cx="78" cy="1322" r="7.5"/><circle cx="186" cy="1342" r="8"/><circle cx="298" cy="1346" r="7.5"/>
+    <circle cx="416" cy="1334" r="8"/><circle cx="540" cy="1315" r="8.5"/><circle cx="664" cy="1334" r="8"/>
+    <circle cx="782" cy="1346" r="7.5"/><circle cx="894" cy="1342" r="8"/><circle cx="1002" cy="1320" r="7.5"/>
+  </g>
+
+  <g>
+    <path d="M0 1354 152 1228l168 126v312H0Z" fill="#5d3b46"/>
+    <path d="M0 1362 152 1234l178 132-18 22-160-118L0 1386Z" fill="#e4f0f6"/>
+    <rect x="18" y="1386" width="272" height="214" fill="url(#qcWin)"/>
+
+    <path d="M760 1366 922 1236l158 122v318H760Z" fill="#523c4e"/>
+    <path d="M748 1372 922 1238l158 124v26L922 1268l-156 126Z" fill="#e4f0f6"/>
+    <rect x="784" y="1396" width="272" height="214" fill="url(#qcWin)"/>
+
+    <!-- Warm street lanterns in snowy Québec -->
+    <circle cx="386" cy="1512" r="108" fill="url(#lanternGlow)"/>
+    <path d="M386 1528v132m-18 0h36" stroke="#1b2636" stroke-width="8"/>
+    <rect x="372" y="1492" width="28" height="36" rx="6" fill="#fff2cc"/>
+
+    <circle cx="694" cy="1512" r="108" fill="url(#lanternGlow)"/>
+    <path d="M694 1528v132m-18 0h36" stroke="#1b2636" stroke-width="8"/>
+    <rect x="680" y="1492" width="28" height="36" rx="6" fill="#fff2cc"/>
+  </g>
+
+  <!-- Drifted snowbanks & golden lantern reflections -->
+  <ellipse cx="386" cy="1712" rx="125" ry="30" fill="#ffc973" opacity=".3"/>
+  <ellipse cx="694" cy="1712" rx="125" ry="30" fill="#ffc973" opacity=".3"/>
+  <path d="M0 1712q270-82 548 12t532-24v220H0Z" fill="#536d84" opacity=".76"/>
+  <path d="M0 1798q310-68 604 14t476-22v130H0Z" fill="#89a5bc" opacity=".58"/>
+</svg>

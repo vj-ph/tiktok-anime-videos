@@ -78,8 +78,15 @@ async function main() {
         }
         timeline.seek(when - .001, false);
         if (Number(getComputedStyle(node).opacity) !== 0) failures.push(`${node.textContent}: early graphic reveal`);
+        const mystery = node.closest(".reveal-slot")?.querySelector(".slot-mystery");
+        if (mystery && Number(getComputedStyle(mystery).opacity) < .9) {
+          failures.push(`${node.textContent}: placeholder mystery hidden too early`);
+        }
         timeline.seek(when + .001, false);
         if (Number(getComputedStyle(node).opacity) !== 1 || !bounds(node)) failures.push(`${node.textContent}: missing or unsafe graphic reveal`);
+        if (mystery && Number(getComputedStyle(mystery).opacity) !== 0) {
+          failures.push(`${node.textContent}: placeholder mystery did not clear on reveal`);
+        }
       }
       const stampedArt = document.querySelector("[data-stamp-impact]");
       if (stampedArt) {

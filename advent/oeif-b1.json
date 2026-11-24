@@ -4,9 +4,9 @@
   "script": "oeif-b1-script.json",
   "graphics": "oeif-b1-art.json",
   "stock_manifest": "oeif-b1-stock.json",
-  "music_gain": 0.055,
+  "music_gain": 0.05,
   "opening_flag": "at",
-  "opening_stamp_frame": 39,
+  "opening_stamp_frame": 81,
   "voice": {
     "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
     "tempo": 0.85,
@@ -21,7 +21,7 @@
     "https://www.integrationsfonds.at/fileadmin/content/AT/monitor/OEIF-IV-online-Handbuch.pdf"
   ],
   "visual_assets": {
-    "market.svg": {"path": "oeif-winter.svg", "sha256": "5fdbeeab7d155ee42d5f70b66d7ba09eaa707639abef1dec0c248b603f9b8b0e"}
+    "market.svg": {"path": "oeif-winter-v2.svg", "sha256": "6fe4d966bd13da0a391ceac5e8fbf659b5403587562a279f6be9375d23b87890"}
   },
   "beats": {
     "hook": ["ÖIF B1", "mystery-panel", "example-scores", "preview"],
@@ -32,5 +32,5 @@
     "payoff": ["DIE AUFLÖSUNG", "answer", "language-rule", "values"],
     "advent": ["1.–14. DEZEMBER 2026", "calendar", "follow"]
   },
-  "spelling": {"ö i f b eins": "ÖIF B1", "a zwei": "A2", "b eins zeugnis": "B1-Zeugnis", "b eins": "B1", "vier": "4", "zwanzig": "20"}
+  "spelling": {"ö-i-f b eins": "ÖIF B1", "ö i f b eins": "ÖIF B1", "a zwei": "A2", "b eins zeugnis": "B1-Zeugnis", "b eins": "B1", "vier": "4", "zwanzig": "20"}
 }

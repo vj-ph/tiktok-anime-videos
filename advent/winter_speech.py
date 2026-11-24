@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import subprocess
 
+import numpy as np
 import soundfile as sf
 import torch
 from huggingface_hub import snapshot_download
@@ -47,11 +48,32 @@ def main():
                "German", .85, sampling=bool(args.retry))
 
 
+def normalize_speech_wav(path, target_dbfs=-18.5, ceiling=0.86):
+    pcm, rate = sf.read(path, dtype="float32")
+    if pcm.ndim > 1:
+        pcm = pcm.mean(axis=1)
+    win = max(1, rate // 50)
+    trimmed = pcm[: (len(pcm) // win) * win].reshape(-1, win) if len(pcm) >= win else pcm.reshape(1, -1)
+    frame_rms = np.sqrt(np.mean(trimmed ** 2, axis=1) + 1e-12)
+    peak_rms = float(np.max(frame_rms))
+    active = frame_rms[frame_rms > max(10 ** (-42 / 20), peak_rms * 0.18)]
+    current_rms = float(np.sqrt(np.mean(active ** 2))) if len(active) else float(np.sqrt(np.mean(pcm ** 2) + 1e-12))
+    if current_rms > 1e-5:
+        gain = min(6.0, (10 ** (target_dbfs / 20)) / current_rms)
+        pcm = pcm * gain
+    peak = float(np.max(np.abs(pcm))) if len(pcm) else 0.0
+    if peak > ceiling:
+        over = np.maximum(0.0, np.abs(pcm) - ceiling * 0.85)
+        compressed = ceiling * 0.85 + (ceiling - ceiling * 0.85) * np.tanh(over / max(1e-6, ceiling * 0.15))
+        pcm = np.where(np.abs(pcm) > ceiling * 0.85, np.sign(pcm) * compressed, pcm)
+    sf.write(path, np.clip(pcm, -0.98, 0.98), rate, subtype="PCM_16")
+
+
 def synthesize(folder, pending, model_id, ref_audio, ref_text, language, tempo, *, sampling):
     if not pending:
         return
-    torch.manual_seed(20261201)
-    torch.set_num_threads(5)
+    torch.manual_seed(int(os.environ.get("QWEN_SEED", "20261201")))
+    torch.set_num_threads(int(os.environ.get("QWEN_THREADS", "8")))
     cuda = torch.cuda.is_available()
     model = Qwen3TTSModel.from_pretrained(
         snapshot_download(model_id, local_files_only=True),
@@ -61,7 +83,7 @@ def synthesize(folder, pending, model_id, ref_audio, ref_text, language, tempo, 
     prompt = model.create_voice_clone_prompt(
         ref_audio=str(ref_audio), ref_text=ref_text.read_text(encoding="utf-8").strip(),
     )
-    batch_size = 1 if sampling else 3
+    batch_size = 1
     for offset in range(0, len(pending), batch_size):
         batch = pending[offset:offset + batch_size]
         wavs, rate = model.generate_voice_clone(
@@ -71,16 +93,18 @@ def synthesize(folder, pending, model_id, ref_audio, ref_text, language, tempo, 
             do_sample=sampling, subtalker_dosample=sampling,
         )
         for (i, _), pcm in zip(batch, wavs, strict=True):
-            raw, processed = folder / f"{i:02}.raw.wav", folder / f"{i:02}.tmp.wav"
+            output = i if isinstance(i, Path) else folder / f"{i:02}.wav"
+            raw, processed = output.with_suffix(".raw.wav"), output.with_suffix(".tmp.wav")
             sf.write(raw, pcm, rate)
             subprocess.run(
                 ["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af",
-                 f"atempo={tempo},alimiter=limit=0.79:level=false:latency=true", "-ar", "48000",
+                 f"atempo={tempo},alimiter=limit=0.86:level=false:latency=true", "-ar", "48000",
                  "-ac", "1", str(processed)], check=True,
             )
-            os.replace(processed, folder / f"{i:02}.wav")
+            normalize_speech_wav(processed)
+            os.replace(processed, output)
             raw.unlink()
-            print(f"Recorded {i:02}", flush=True)
+            print(f"Recorded {i if isinstance(i, Path) else f'{i:02}'}", flush=True)
 
 
 if __name__ == "__main__":

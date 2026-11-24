@@ -4,7 +4,7 @@
   "script": "tef-canada-script.json",
   "graphics": "tef-canada-art.json",
   "stock_manifest": "tef-canada-stock.json",
-  "music_gain": 0.10,
+  "music_gain": 0.28,
   "opening_flag": "ca",
   "voice": {
     "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
@@ -18,7 +18,7 @@
     "https://www.canada.ca/fr/immigration-refugies-citoyennete/services/immigrer-canada/entree-express/documents/examen-linguistique.html"
   ],
   "visual_assets": {
-    "market.svg": {"path": "tef-winter.svg", "sha256": "2d57880b454b94fdf16e705e1ef1c389ccb849d1d9c1037de9a9df8a991d5a4d"}
+    "market.svg": {"path": "tef-canada-winter-v2.svg", "sha256": "1ec70c84f9960cd28fdc461279890c179d91527fb39729e8f01937079b47e6e8"}
   },
   "beats": {
     "hook": ["TEF CANADA", "two-four", "preview"],
@@ -27,7 +27,7 @@
     "write": ["ÉCRIRE", "writing"],
     "speak": ["PARLER", "ask", "convince"],
     "payoff": ["LA RÉPONSE", "immigration", "citizenship"],
-    "advent": ["1–14 DÉCEMBRE 2026", "calendar", "follow"]
+    "advent": ["1er–14 DÉCEMBRE 2026", "calendar", "follow"]
   },
-  "spelling": {"t e f": "TEF", "deux épreuves": "2 épreuves", "quatre": "4", "quarante": "40", "quinze": "15", "une heure": "1 heure", "premier au quatorze": "1 au 14"}
+  "spelling": {"t e f": "TEF", "deux épreuves": "2 épreuves", "quatre": "4", "quarante": "40", "quinze": "15", "une heure": "1 heure", "premier au quatorze": "1er au 14"}
 }

@@ -8,9 +8,9 @@
 * { box-sizing: border-box }
 body { margin: 0; background: #100d18; color: #fff4d9; font-family: "DejaVu Sans", sans-serif }
 #root { overflow: hidden; position: relative; width: 1080px; height: 1920px; background: #1d151f }
-.world { position: absolute; inset: -110px; background: linear-gradient(180deg,#29132533,#190c1899 52%,#100e19 82%),
+.world { position: absolute; inset: -110px; background: linear-gradient(180deg,#2913252e,#190c1888 54%,#100e19de 85%),
   url({{BACKGROUND}}) 48% 44% / cover; }
-.veil { position: absolute; inset: 0; background: radial-gradient(ellipse at 42% 42%,transparent 23%,#110f1bc2 86%); pointer-events: none }
+.veil { position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 44%,transparent 28%,#110f1b94 88%); pointer-events: none }
 .snow { position:absolute; inset:0; pointer-events:none }
 .snow b { position:absolute; border-radius:50%; background:#fff3dc; box-shadow:0 0 7px #fff3dc9c }
 .beat { position:absolute; left:112px; top:286px; width:728px; text-align:center }
@@ -18,12 +18,12 @@ body { margin: 0; background: #100d18; color: #fff4d9; font-family: "DejaVu Sans
   border-radius: 40px; font-size: 30px; font-weight: bold; color:#ffe3a8; letter-spacing: 2px }
 .beat:has(.opening-flag) { top:270px }
 .opening-flag { display:block; height:80px; width:auto; margin:0 auto 12px; border-radius:5px }
-h1 { margin: 15px 0 0; color:#fff1cf; font: bold 71px/1 Georgia, serif; text-wrap:balance;
+h1 { margin: 15px 0 0; color:#fff1cf; font: bold 68px/1.02 Georgia, serif; text-wrap:balance;
   text-shadow: 0 6px 16px #100812, 0 2px 6px #100812 }
-.artwork { position:absolute; left:134px; top:472px; width:684px; height:335px;
-  display:flex; flex-direction:column; justify-content:center; align-items:center; gap:18px; text-align:center }
-.opening-art { top:512px; height:295px }
-main:has(.opening-flag[aria-label="France"]) .opening-art { top:574px; height:233px }
+.artwork { position:absolute; left:134px; top:480px; width:684px; height:332px;
+  display:flex; flex-direction:column; justify-content:center; align-items:center; gap:16px; text-align:center }
+.opening-art { top:514px; height:298px }
+main:has(.opening-flag[aria-label="France"]) .opening-art { top:572px; height:240px }
 [data-word-reveal] { opacity:0 }
 .artwork svg { fill:none; stroke:#ffdc95; stroke-width:5; stroke-linecap:round; stroke-linejoin:round }
 .tiles, .pair-icons, .choice-cards, .logic, .map-layout { display:flex; align-items:center; justify-content:center; gap:18px }
@@ -61,8 +61,8 @@ main:has(.opening-flag[aria-label="France"]) .opening-art { top:574px; height:23
 .score-option div { display:flex; align-items:center; gap:8px }
 .score-option svg { width:92px; height:80px }
 .score-option span, .score i { font:bold 25px "DejaVu Sans",sans-serif }
-.score-option b { font:bold 37px "DejaVu Sans",sans-serif; color:#ffd687 }
-.hook h1 { font-size:62px }
+.score-option b { font:bold 36px "DejaVu Sans",sans-serif; color:#ffd687 }
+.hook h1 { font-size:57px }
 .result-cards { display:flex; gap:16px; }
 .result-card { width:174px; height:211px; position:relative; border:3px solid #ffc480;
   background:#41282b; border-radius:20px; box-shadow:0 6px 16px #241418; }
@@ -77,9 +77,21 @@ main:has(.opening-flag[aria-label="France"]) .opening-art { top:574px; height:23
 .grade-a2 { color:#ffca76 }
 .example-label { background:#234f42; padding:10px 19px; border-radius:13px;
   font:bold 27px "DejaVu Sans",sans-serif; color:#fff5da }
-.calendar-card { padding:0; width:268px; overflow:hidden }
-.calendar-card strong { display:block; padding:14px; color:white; background:#a43d44; font-size:29px }
-.calendar-card div { font:bold 106px Georgia,serif; padding:8px 0 }
+.calendar-card { padding:0; width:276px; overflow:hidden }
+.calendar-card strong { display:block; padding:12px 14px; color:white; background:#a43d44; font-size:27px; letter-spacing:1px }
+.calendar-card div { font:bold 92px/1 Georgia,serif; padding:10px 0 }
+.calendar-card sup { font-size:.44em; vertical-align:super }
+.advent-row { display:flex; align-items:center; justify-content:center; gap:18px }
+.advent-chips { display:grid; gap:10px; text-align:left }
+.advent-chips b { display:block; padding:10px 16px; border-radius:14px; background:#234f42f0;
+  border:2px solid #ffda94; color:#fff5dc; font:bold 24px "DejaVu Sans",sans-serif; box-shadow:0 6px 16px #180e16 }
+.reveal-slot { min-width:176px; min-height:152px; padding:14px 22px; justify-content:center }
+.slot-kicker { font:bold 21px "DejaVu Sans",sans-serif; color:#ffe3a8; letter-spacing:1.5px }
+.score-option .slot-stack { display:grid; place-items:center }
+.score-option .slot-stack > * { grid-area:1/1 }
+.slot-mystery { font:bold 68px/1 Georgia,serif; color:#ffe3a8a8; font-style:normal }
+.score-option .slot-pack { display:grid; justify-items:center; gap:6px }
+.payoff-stamp { background:#234f42f2 !important; border-color:#a9dfca !important }
 .follow-actions { display:grid; gap:15px; align-items:center; justify-items:center; position:relative }
 .follow-actions div { display:flex; align-items:center; justify-content:center; width:414px; border-radius:21px;
   background:#ffd687; color:#39231e; font-size:39px; font-weight:bold; padding:13px }
@@ -96,11 +108,12 @@ main:has(.opening-flag[aria-label="France"]) .opening-art { top:574px; height:23
 .trail i { width:20px; height:20px; border-radius:50%; border:2px solid #ffe1aa; background:#3a2024; }
 .trail i.seen { background:#ffd687; box-shadow:0 0 19px #ffc166; }
 html:has(.mystery-panel, .two-four) h1 { font-size:57px }
-html:has(.mystery-panel, .two-four) .world {
-  background-image:linear-gradient(180deg,#100e1924,#100e1959 62%,#100e1980),url({{BACKGROUND}})
+html:has(.mystery-panel, .two-four, .b1-b2) .world {
+  background-image:linear-gradient(180deg,#100e191c,#100e1945 58%,#100e1966),url({{BACKGROUND}})
 }
 html:has(.mystery-panel) .tag { background:#234f42 }
 html:has(.two-four) .tag { background:#492c58 }
+html:has(.b1-b2) .tag { background:#233862 }
 .mystery-panel .score-option:last-child b { font-size:70px }
 .hook-stamp { padding:2px 13px; border:4px solid currentColor; border-radius:9px; transform:rotate(-8deg) }
 </style>
@@ -158,13 +171,20 @@ document.querySelectorAll(".artwork").forEach((el) => {
   }
   const targets=el.querySelectorAll(":scope > *");
   if(el.matches(".mystery-panel, .two-four")) {
-    const cards=el.querySelectorAll(".score-option:not([data-word-reveal]), .score i:not([data-word-reveal])");
-    if(cards.length) tl.from(cards,{y:-22,opacity:0,duration:.55,stagger:.38,ease:"back.out(1.25)"},t+.12);
+    const cards=el.querySelectorAll(".score-option:not([data-word-reveal]), .score > i:not([data-word-reveal])");
+    if(cards.length) tl.from(cards,{y:-18,opacity:0,duration:.38,stagger:.12,ease:"back.out(1.25)"},t+.04);
   }
   el.querySelectorAll("[data-word-reveal]").forEach(node => {
     const when=Number(node.dataset.wordReveal);
+    const slot=node.closest(".reveal-slot");
+    const mystery=slot ? slot.querySelector(".slot-mystery") : null;
+    if(mystery) tl.set(mystery,{opacity:0},when);
     tl.set(node,{opacity:1},when);
-    tl.fromTo(node,{y:-14,scale:.92},{y:0,scale:1,duration:.24,ease:"back.out(1.4)",immediateRender:false},when);
+    tl.fromTo(node,{y:-12,scale:1.22},{y:0,scale:1,duration:.24,ease:"back.out(1.5)",immediateRender:false},when);
+    if(slot) {
+      tl.to(slot,{borderColor:"#a9dfca",backgroundColor:"#234f42e8",duration:.18},when);
+      tl.to(slot,{y:"+=4",duration:.09,yoyo:true,repeat:1},when);
+    }
   });
   if(el.dataset.stampImpact) {
     const impact=Number(el.dataset.stampImpact);

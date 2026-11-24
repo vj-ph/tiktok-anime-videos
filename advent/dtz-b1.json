@@ -4,6 +4,8 @@
   "script": "winter.json",
   "graphics": "winter_graphics.json",
   "stock_manifest": "winter_sources.json",
+  "music_gain": 0.22,
+  "opening_flag": "de",
   "voice": {
     "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
     "tempo": 0.85,
@@ -39,7 +41,7 @@
     "read": ["SCHRIFTLICHE PRÜFUNG", "reading"],
     "write": ["SCHRIFTLICHE PRÜFUNG", "choice", "writing"],
     "payoff": ["DIE AUFLÖSUNG", "result-speaking", "result-choice", "result-a2"],
-    "advent": ["1.–14. DEZEMBER 2026", "calendar", "practice", "follow"]
+    "advent": ["1.–14. DEZEMBER 2026", "calendar", "follow"]
   },
   "spelling": {
     "b eins": "B1",

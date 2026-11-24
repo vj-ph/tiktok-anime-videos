@@ -53,25 +53,30 @@ documentation request does not authorize speech synthesis or video rendering.
 
 | Exam | Known export under `advent/build/` | Opening and reveal |
 | --- | --- | --- |
-| DTZ B1 | `winter-v7/dtz-b1-advent-v7.mp4` | Existing DTZ result-card example. |
-| ÖIF B1 | `oeif-b1-advent-r5/advent.mp4` | A2 writing stamp with stock impact; reveal the certificate icon on „B1-Zeugnis“. Keep the separate values-section pass in the example and payoff. |
-| TEF Canada | `tef-canada-advent-r3/advent.mp4` | Reveal the 2 and 4 cards on « deux » and « quatre ». Explain the distinction between immigration and citizenship at the end. |
+| DTZ B1 | `dtz-b1-advent-r8/advent.mp4` | Opening 3-card DTZ result stamp (`?` on card 3); payoff clarifies `"Ja — mit einer Regel!"` before `< 90s` Advent calendar + preview chips. |
+| ÖIF B1 | `oeif-b1-advent-r6/advent.mp4` | Hyphenated `"Ö-I-F"` opening, `A2` writing stamp synced to spoken `"A2."`, `.reveal-slot` `?` card popping `B1?` on `"B1-Zeugnis?"`, and Viennese Christkindlmarkt SVG backdrop. |
+| TCF IRN | `tcf-irn-advent-r3/advent.mp4` | Dual `.reveal-slot` `?` cards popping `B1` and `B2` with stock stamp impacts, Parisian Eiffel/Haussmannian SVG backdrop, and naturalisation (`B2`) vs resident card (`B1`) payoff. |
+| TEF Canada | `tef-canada-advent-r4/advent.mp4` | Dual `.reveal-slot` `?` cards popping `2` and `4` with stock stamp impacts, Old Québec Aurora SVG backdrop, and immigration (`4`) vs citizenship (`2`) payoff. |
 
 Use the pinned listening-book narrators in `oeif-b1.json` (Austrian German) and
-`tef-canada.json` (Québec French). Automated recognition of the ÖIF opening
-acronym was inconsistent; retain that review note when reusing the narration.
+`tef-canada.json` (Québec French). Keep `"Ö-I-F"` hyphenated in the ÖIF opening
+phrase so Qwen TTS articulates all three letters cleanly.
 For visual or mix-only revisions, copy only clips whose wording, voice binding
 and hashes match. Use a fresh build and verify unchanged word timings and frame
 count. For a visual-only change, require a byte-identical `mix.wav`.
 
-Keep the ÖIF and TEF winter backdrops and stock tracks distinct from DTZ and
-each other. Use `opening_flag: "at"` or `"ca"` for a large centered flag above
-the opening badge. `opening_stamp_frame` times the `.hook-stamp` graphic and
-the stock impact together; verify both on the same frame. The `stock_manifest`
-follows `winter_sources.json`. Keep the music below the narration: the verified
-ÖIF and TEF mixes use `music_gain` of `0.055` and `0.10`, respectively. Check
-the mix rather than assuming these gains fit every track. Credit the assets in
-the posting descriptions, not an end-credit slide.
+Keep the ÖIF, TCF IRN, and TEF winter backdrops and stock tracks distinct from
+DTZ and each other. Use `opening_flag: "de"`, `"at"`, `"fr"`, or `"ca"` for a
+large centered flag above the opening badge. Wrap `data-reveal-word` elements in
+`.reveal-slot` with `.slot-mystery` (`?`) so hooks never leave an empty slot
+before the reveal word. `opening_stamp_frame` times the `.hook-stamp` graphic
+and the stock impact together; verify both on the same frame. The
+`stock_manifest` follows `winter_sources.json`. `winter_prepare.py` normalizes
+active speech per phrase (`-17.5 dBFS`) and soft-limits the mix (`0.84` ceiling);
+the calibrated `music_gain` values are `0.22` (DTZ), `0.05` (ÖIF), `0.075`
+(TCF IRN), and `0.28` (TEF Canada). Check the mix rather than assuming gains fit
+a new track. Credit the assets in the posting descriptions, not an end-credit
+slide.
 
 ## Generate and verify
 
@@ -101,13 +106,15 @@ scene boundaries. Browser safe-area tests do not certify in-app platform UI.
 
 When asked for publishing assets, prepare separate localized Instagram,
 TikTok, and YouTube Shorts drafts and 1080 × 1920 JPG covers. Feature the Advent
-practice series and dates, not the opening question. Center the country flag
-above the exam name (Germany for DTZ, Austria for ÖIF, Canada for TEF Canada).
-Check the entire foreground against the safe area and square, 4:5, 3:4, and
-zoomed-square crops; inspect proofs made from the exported JPEGs.
+practice series and dates, not the opening question. Center the country flag and
+card horizontally (`cx = 540`) above the exam name (Germany for DTZ, Austria for
+ÖIF, France for TCF IRN, Canada for TEF Canada). Check the entire foreground
+against the safe area and square, 4:5, 3:4, and zoomed-square crops; inspect
+proofs made from the exported JPEGs.
 
-Use `advent/publishing/make_covers.py` for DTZ. For ÖIF and TEF, see
-`posts/oeif_b1_advent_2026_r5/` and `posts/tef_canada_advent_2026_r3/`.
+See `posts/dtz_b1_advent_2026_r8/`, `posts/oeif_b1_advent_2026_r6/`,
+`posts/tcf_irn_advent_2026_r3/`, and `posts/tef_canada_advent_2026_r4/` for
+standardized cover and copy bundles.
 In new bundles, bind the exact export and posting assets by SHA-256 and note a
 verified calendar frame for interfaces that require an in-video cover. Include
 verified exam sources, stock credits, and the relevant AI narration and
