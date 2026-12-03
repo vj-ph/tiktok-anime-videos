@@ -138,4 +138,213 @@ WRITING = {
                         "Bien sûr, chacun devrait vérifier le bon état de l’outil en le rendant et prévenir tout de suite le groupe si une pièce s’abîme."),
         },
     ),
+    (8, "tcf"): (
+        "ÉCRIT · TÂCHE 1",
+        "Un vélo emprunté",
+        "Tu viens de rendre un vélo qu’un ami t’avait prêté. Écris-lui un message court pour le décrire et lui dire où tu l’as laissé.",
+        (
+            "Écris un message à ton ami Paul.",
+            "Décris brièvement le vélo emprunté.",
+            "Explique exactement où tu l’as laissé.",
+            "Écris de 30 à 60 mots.",
+        ),
+        "Remercie d’abord ton ami. Ajoute deux détails simples sur le vélo, puis indique l’endroit exact et où trouver la clé.",
+        (
+            "Salut Paul,\n"
+            "Merci encore pour ton vélo bleu avec le panier gris à l’avant.",
+            "Je l’ai garé dans ta cour intérieure, juste à côté de la porte du local à vélos. J’ai attaché l’antivol au poteau vert et glissé la clé dans ta boîte aux lettres.\n"
+            "À bientôt,\n"
+            "Nadia",
+        ),
+        {
+            "hero_ui": ("email", "MESSAGE  ·  À : PAUL", "Objet : Ton vélo est bien rentré",
+                        "Décris le vélo emprunté et indique précisément où tu l’as laissé."),
+            "vocab": ("EXPRESSIONS UTILES · LOCALISER", "Indiquer un endroit précis",
+                      "Pour rassurer ton ami, donne des repères clairs : dans ta cour intérieure, juste à côté de la porte, attaché au poteau vert et dans ta boîte aux lettres."),
+            "upgrade": ("VERS LE B2 · AJOUTER UNE PRÉCISION",
+                        "J’ai aussi regonflé le pneu arrière ce matin avant de le ranger, car il me semblait un peu mou en rentrant."),
+        },
+    ),
+    (8, "tef"): (
+        "ÉCRIT · SECTION A",
+        "Le piano de la gare retrouvé",
+        "Dans la section A, tu dois écrire la suite d’un fait divers. Aujourd’hui, raconte ce qui est arrivé à un piano de gare qui a disparu avant de réapparaître ailleurs.",
+        (
+            "Dimanche soir, le piano en libre-service de la gare centrale a disparu sans explication. Le lendemain, les voyageurs étaient surpris de trouver un hall vide.",
+            "Écris la suite de l’article : au moins 80 mots.",
+        ),
+        "Ne répète pas le début. Imagine un indice concret, une explication logique et une conclusion qui explique le retour du piano.",
+        (
+            "Dès le lundi matin, plusieurs voyageurs habitués ont remarqué l’absence de l’instrument dans le hall principal. Le chef de gare a aussitôt vérifié les registres d’entretien, mais aucun déplacement n’était prévu.",
+            "En fin d’après-midi, un professeur de musique a contacté la gare après avoir reconnu le piano dans le foyer de l’école voisine. Deux bénévoles l’avaient emporté par erreur en préparant un concert de quartier, croyant qu’il appartenait au centre culturel.",
+            "Le lendemain, l’équipe de l’école a ramené le piano à sa place avec une petite affiche d’excuses. Pour fêter son retour, les élèves ont donné un mini-concert devant les voyageurs ravis.",
+        ),
+        {
+            "hero_ui": ("newspaper", "LE JOURNAL LOCAL", "Un piano de gare disparaît",
+                        "FAIT DIVERS  /  ARTICLE FICTIF"),
+            "vocab": ("ARTICULATEURS · FAIT DIVERS", "Enchaîner les faits",
+                      "Pour structurer la suite de l’article, utilise des repères simples : dès le lundi matin, aussitôt, en fin d’après-midi et dès le lendemain."),
+            "upgrade": None,
+        },
+    ),
+    (9, "german"): (
+        "SCHREIBEN · E-MAIL",
+        "Eine defekte Lampe umtauschen",
+        "Du hast eine Lampe gekauft, aber sie funktioniert nicht richtig. Schreib dem Geschäft und bitte um einen Umtausch.",
+        (
+            "Schreibe eine E-Mail an das Geschäft.",
+            "Nenne das Kaufdatum und beschreibe das Problem.",
+            "Schreibe klar, welche Lösung du dir wünschst.",
+        ),
+        "Nenne zuerst das Produkt und das Kaufdatum. Beschreibe den Fehler kurz und konkret, und sag dann deutlich, ob du einen Umtausch oder eine Reparatur möchtest.",
+        (
+            "Sehr geehrte Damen und Herren,\n"
+            "am dritten Dezember habe ich in Ihrer Filiale eine kleine Schreibtischlampe gekauft. Die Quittung habe ich noch.",
+            "Leider flackert das Licht schon nach wenigen Minuten, und danach geht die Lampe von selbst aus. Ich habe bereits eine andere Steckdose getestet, aber der Fehler bleibt.",
+            "Deshalb möchte ich die Lampe gern gegen ein neues Gerät umtauschen. Könnten Sie mir bitte kurz schreiben, ob ich am Freitagvormittag vorbeikommen kann?\n"
+            "Mit freundlichen Grüßen\n"
+            "Jonas Berger",
+        ),
+        {
+            "hero_ui": ("email", "NEUE E-MAIL  ·  AN: KUNDENSERVICE", "Betreff: Umtausch Schreibtischlampe",
+                        "Nenne Kaufdatum, Fehler und deinen Wunsch nach einem Umtausch."),
+            "vocab": ("REDEMITTEL · REKLAMATION", "Höflich reklamieren",
+                      "Für eine klare Reklamation helfen feste Wendungen: Am dritten Dezember habe ich gekauft. Leider funktioniert das Gerät nicht richtig. Deshalb möchte ich es gern umtauschen."),
+            "upgrade": ("BEISPIEL · ALTERNATIVE NENNEN",
+                        "Falls dieses Modell nicht mehr vorrätig ist, wäre für mich auch eine Erstattung des Kaufpreises in Ordnung."),
+        },
+    ),
+    (10, "tcf"): (
+        "ÉCRIT · TÂCHE 2",
+        "Une journée de troc",
+        "Tu as participé à un événement d’échange dans ton quartier. Raconte-le à une amie et dis-lui si tu aimerais y retourner.",
+        (
+            "Écris à ton amie Claire.",
+            "Raconte comment s’est déroulée la journée de troc.",
+            "Explique si tu comptes y retourner ou non.",
+            "Écris de 40 à 90 mots.",
+        ),
+        "Décris d’abord le lieu et ce qu’on échangeait. Donne un exemple de ce que tu as trouvé, puis explique pourquoi tu y retournerais.",
+        (
+            "Salut Claire,\n"
+            "Samedi après-midi, je suis allé à une journée de troc dans la salle de mon quartier. Les habitants apportaient des livres, des vêtements et de la vaisselle en bon état.",
+            "J’ai échangé deux romans que j’avais déjà lus contre un manteau d’hiver presque neuf. L’ambiance était chaleureuse et j’ai discuté avec plusieurs voisins.",
+            "J’y retournerai sans hésiter au printemps, parce que c’est gratuit, utile et très convivial.\n"
+            "À vite,\n"
+            "Karim",
+        ),
+        {
+            "hero_ui": ("email", "MESSAGE  ·  À : CLAIRE", "Objet : Le troc de samedi",
+                        "Raconte l’événement d’échange et explique si tu y retourneras."),
+            "vocab": ("EXPRESSIONS UTILES · RACONTER", "Donner son impression",
+                      "Pour partager une expérience simplement, relie les faits et ton ressenti : j’ai échangé, l’ambiance était chaleureuse et j’y retournerai sans hésiter."),
+            "upgrade": ("VERS LE B2 · PROPOSER UNE AMÉLIORATION",
+                        "La prochaine fois, j’espère seulement qu’il y aura un peu plus de tables pour mieux trier les tailles dès le début."),
+        },
+    ),
+    (11, "tef"): (
+        "ÉCRIT · SECTION B",
+        "Faut-il supprimer les reçus papier ?",
+        "Dans la section B, tu réagis à une affirmation pour le journal local. Défends ton point de vue tout en tenant compte d’un contre-argument.",
+        (
+            "« Les magasins devraient cesser de donner des reçus en papier. »",
+            "Réagis à cette affirmation dans le journal local.",
+            "Justifie ta position et réponds à un contre-argument.",
+            "Écris au moins 200 mots.",
+        ),
+        "Annonce clairement ta position. Donne deux arguments concrets, reconnais une objection valable, puis propose une solution équilibrée.",
+        (
+            "Je suis favorable à la fin des reçus en papier distribués automatiquement dans les commerces, à condition que le client puisse toujours en demander un en cas de besoin.",
+            "Chaque jour, des milliers de petits tickets finissent à la poubelle quelques secondes après le passage à la caisse. La plupart contiennent des encres difficiles à recycler.",
+            "Réduire ce gaspillage permettrait d’économiser du papier et de diminuer les déchets, surtout pour les petits achats du quotidien comme un café ou un pain à la boulangerie.",
+            "Pour les achats plus importants, un reçu envoyé par courriel est souvent plus pratique. On le retrouve facilement sur son téléphone lorsqu’on doit échanger un article ou faire jouer une garantie.",
+            "Cependant, certains clients n’utilisent pas le courriel ou préfèrent vérifier leur montant tout de suite en sortant du magasin, surtout les personnes âgées ou celles qui surveillent leur budget chaque semaine.",
+            "D’autres craignent aussi de devoir donner leur adresse électronique dans chaque boutique et de recevoir ensuite des messages publicitaires non souhaités.",
+            "C’est pourquoi la meilleure solution consiste à ne plus imprimer le reçu par défaut, tout en laissant le caissier proposer un ticket en papier sur simple demande.",
+            "Cette approche simple réduirait nettement les déchets sans exclure personne et protégerait la vie privée de chaque consommateur.",
+        ),
+        {
+            "hero_ui": ("newspaper", "LE JOURNAL LOCAL", "Supprimer les reçus papier ?",
+                        "COURRIER DES LECTEURS  /  CONSOMMATION"),
+            "vocab": None,
+            "upgrade": None,
+        },
+    ),
+    (12, "german"): (
+        "SCHREIBEN · E-MAIL",
+        "Einen Kurs verschieben",
+        "Du hast dich für einen Weiterbildungskurs angemeldet, aber der Termin passt nicht mehr. Bitte die Schule höflich um einen neuen Termin.",
+        (
+            "Schreibe eine E-Mail an die Kursschule.",
+            "Erkläre kurz, warum du nicht teilnehmen kannst.",
+            "Schlage zwei mögliche Ersatztermine vor.",
+        ),
+        "Nenne zuerst den gebuchten Kurs und das Datum. Erkläre knapp deinen Grund und mach zwei klare Vorschläge, damit die Schule schnell antworten kann.",
+        (
+            "Guten Tag,\n"
+            "ich bin für den Computerkurs am kommenden Montag angemeldet. Leider muss ich meinen Termin verschieben, weil ich an diesem Tag kurzfristig eine Frühschicht übernommen habe.",
+            "Gibt es die Möglichkeit, in eine andere Gruppe zu wechseln? Für mich würden entweder der nächste Donnerstagabend oder der übernächste Samstagvormittag sehr gut passen.",
+            "Ich freue mich auf eine kurze Rückmeldung, welcher Termin noch frei ist. Vielen Dank für Ihr Verständnis!\n"
+            "Freundliche Grüße\n"
+            "Lukas Brandt",
+        ),
+        {
+            "hero_ui": ("email", "NEUE E-MAIL  ·  AN: KURSSCHULE", "Betreff: Umbuchung Computerkurs",
+                        "Nenne deinen Grund und schlage zwei konkrete Ersatztermine vor."),
+            "vocab": ("REDEMITTEL · TERMIN ÄNDERN", "Ersatztermine vorschlagen",
+                      "Für eine Umbuchung helfen klare Sätze: Leider muss ich meinen Termin verschieben, weil... Für mich würden entweder Donnerstagabend oder Samstagvormittag passen."),
+            "upgrade": ("BEISPIEL · FLEXIBILITÄT ZEIGEN",
+                        "Sollten beide Termine bereits voll sein, nehme ich gern auch einen Platz auf der Warteliste für den nächsten Monat."),
+        },
+    ),
+    (12, "tcf"): (
+        "ÉCRIT · TÂCHE 3",
+        "Téléphoner dans les transports ?",
+        "Sur un forum de voyageurs, on débat des appels téléphoniques dans le bus et le métro. Donne un avis argumenté et propose un compromis.",
+        (
+            "Devrait-on autoriser les appels dans les transports en commun ?",
+            "Donne ton avis argumenté sur le forum.",
+            "Propose un compromis concret.",
+            "Écris de 40 à 90 mots.",
+        ),
+        "Évite une réponse trop extrême. Explique quand un appel est utile, montre pourquoi le bruit gêne, puis propose une règle simple.",
+        (
+            "À mon avis, on peut accepter les appels brefs dans les transports en commun, mais pas les longues conversations à voix haute.",
+            "Un appel rapide est parfois indispensable pour prévenir d’un retard ou rassurer un proche. En revanche, parler fort pendant vingt minutes dérange les autres passagers qui veulent lire ou se reposer.",
+            "Comme compromis, on pourrait limiter les appels aux plateformes près des portes et demander de baisser la voix dans les zones calmes.",
+        ),
+        {
+            "hero_ui": ("forum", "FORUM DES VOYAGEURS  ·  VIE QUOTIDIENNE", "Autoriser les appels dans les transports ?",
+                        "Donne ton avis argumenté et propose un compromis."),
+            "vocab": ("EXPRESSIONS UTILES · NUANCER", "Proposer un compromis",
+                      "Pour nuancer sur un forum, relie deux points de vue : en revanche, un appel rapide est utile, et comme compromis on pourrait limiter les appels près des portes."),
+            "upgrade": ("VERS LE B2 · RENFORCER LA PROPOSITION",
+                        "De petits pictogrammes visibles près des sièges rappelleraient cette règle poliment sans avoir besoin d’imposer des amendes."),
+        },
+    ),
+    (14, "tcf"): (
+        "ÉCRIT · TÂCHE 3",
+        "Prêter de petits appareils ?",
+        "Un centre communautaire demande si les habitants souhaitent emprunter de petits appareils ménagers. Écris ta recommandation avec une condition.",
+        (
+            "Les centres communautaires devraient-ils prêter de petits appareils ?",
+            "Écris ta recommandation sur le forum du quartier.",
+            "Ajoute une condition concrète pour que le service fonctionne.",
+            "Écris de 40 à 90 mots.",
+        ),
+        "Dis clairement si tu recommandes l’idée. Donne un avantage pratique, puis précise une règle simple pour éviter les problèmes.",
+        (
+            "Je recommande aux centres communautaires de prêter de petits appareils ménagers, comme un appareil à raclette, un mixeur ou un nettoyeur vapeur.",
+            "Beaucoup d’habitants manquent de place chez eux et n’utilisent ces objets que deux ou trois fois par an. Le prêt évite des achats inutiles et aide les budgets modestes.",
+            "À une condition toutefois : vérifier chaque appareil au retour et demander un nettoyage simple avant de le rendre, afin qu’il reste sûr et durable pour tout le monde.",
+        ),
+        {
+            "hero_ui": ("forum", "FORUM DU QUARTIER  ·  CENTRE COMMUNAUTAIRE", "Prêter de petits appareils ménagers ?",
+                        "Écris une recommandation claire avec une condition."),
+            "vocab": ("EXPRESSIONS UTILES · RECOMMANDER", "Poser une condition",
+                      "Pour formuler une recommandation solide, utilise : je recommande de prêter, le prêt évite des achats inutiles, et à une condition toutefois."),
+            "upgrade": ("VERS LE B2 · ASSURER LE SUIVI",
+                        "Une courte fiche mode d’emploi glissée dans chaque boîte aiderait aussi chacun à utiliser l’appareil correctement dès le premier essai."),
+        },
+    ),
 }

@@ -394,7 +394,7 @@ if __name__ == "__main__":
     parser.add_argument("--exercise-lead-in", action="store_true")
     parser.add_argument("--reading-countdown", action="store_true")
     parser.add_argument("--day-two", action="store_true")
-    parser.add_argument("--day", type=int, choices=range(3, 8))
+    parser.add_argument("--day", type=int, choices=range(3, 15))
     args=parser.parse_args()
     if args.stage == "prepare":
         prepare(args.track, args.build.resolve(), args.redesign, args.direct_titles, args.dialogue,

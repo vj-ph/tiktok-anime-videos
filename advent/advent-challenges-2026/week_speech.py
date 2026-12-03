@@ -34,7 +34,9 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("root", type=Path)
     p.add_argument("--lang", choices=("German", "French"), required=True)
-    p.add_argument("--day", type=int, choices=range(3, 8))
+    p.add_argument("--day", type=int, choices=range(3, 15))
+    p.add_argument("--start-day", type=int, default=3)
+    p.add_argument("--end-day", type=int, default=7)
     p.add_argument("--track", choices=TRACKS)
     p.add_argument("--take", action="append", default=[])
     args = p.parse_args()
@@ -49,7 +51,7 @@ def main():
         "tcf": ("advent-day-02-preview-r3", 5),
         "tef": ("advent-day-02-preview-r3", 6),
     }
-    for day in ([args.day] if args.day else range(3, 8)):
+    for day in ([args.day] if args.day else range(args.start_day, args.end_day + 1)):
         for track in ([args.track] if args.track else TRACKS):
             if (track == "german") != (args.lang == "German"):
                 continue

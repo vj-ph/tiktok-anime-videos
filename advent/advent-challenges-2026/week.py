@@ -6,14 +6,16 @@ from pathlib import Path
 from revision_four import GERMAN_CTA
 from revision_six import SEARCH
 from week_listening import LISTENING
-from week_speaking import SPEAKING
+from week_speaking import PICTURE_SPEAKING, SPEAKING
 
 TRACKS = ("german", "tcf", "tef")
 NARRATORS = dict(zip(TRACKS, ("dtz-b1", "tcf-irn", "tef-canada")))
 ROOT = Path(__file__).resolve().parents[2]
 INSTRUCTIONS = ROOT / ".github/skills/tef-canada-video-gen/references/listening_instructions.json"
-NUM_DE = ("dritter", "vierter", "fünfter", "sechster", "siebter")
-NUM_FR = ("trois", "quatre", "cinq", "six", "sept")
+NUM_DE = ("dritter", "vierter", "fünfter", "sechster", "siebter",
+          "achter", "neunter", "zehnter", "elfter", "zwölfter", "dreizehnter", "vierzehnter")
+NUM_FR = ("trois", "quatre", "cinq", "six", "sept",
+          "huit", "neuf", "dix", "onze", "douze", "treize", "quatorze")
 
 
 def script_digest(day, track):
@@ -74,13 +76,29 @@ def build_script(day, track):
             cue("vocab", vocab[0], vocab[1], text=vocab[2], tail=1.5)
         cue("pause-write", "JETZT DU" if german else "À TOI", "Schreib deine Antwort" if german else "Écris ta réponse",
             rows=(*prompt, "Pausiere das Video bei Bedarf." if german else "Mets la vidéo en pause si besoin."),
-            seconds=20 if key == (5, "tef") else 18, extend=True)
+            seconds=20 if key in ((5, "tef"), (11, "tef")) else 18, extend=True)
         for i, paragraph in enumerate(model, 1):
             cue(f"model-{i}", f"{'BEISPIEL' if german else 'MODÈLE'} · {i} / {len(model)}",
                 paragraph, text=paragraph, highlight=True, tail=1.8)
         if upgrade:
             cue("upgrade", upgrade[0], upgrade[1], text=upgrade[1], highlight=True, tail=2.0)
         hero = ("SCHREIBAUFGABE" if german else part, title)
+    elif skill == "speak" and key in PICTURE_SPEAKING:
+        part, title, intro, pic_prompt, pic_rows, model_pic, model_details, exp_prompt, exp_rows, model_exp = PICTURE_SPEAKING[key]
+        cue("intro", part, title, text=intro, tail=.75)
+        cue("picture", "BILDIMPULS", "Was passiert hier?", text=pic_prompt, tail=.75)
+        cue("pause-picture", "JETZT DU · LAUT SPRECHEN", "Beschreibe das Foto",
+            rows=pic_rows, seconds=20, extend=True)
+        cue("model-picture", "BEISPIEL · BILDBESCHREIBUNG",
+            model_pic, text=model_pic, highlight=True, tail=1.8)
+        cue("model-picture-details", "BEISPIEL · BILDBESCHREIBUNG",
+            model_details, text=model_details, highlight=True, tail=1.8)
+        cue("experience", "NACHFRAGE", "Was machst du beim Warten?", text=exp_prompt, tail=.75)
+        cue("pause-experience", "JETZT DU · LAUT SPRECHEN", "Erzähl von dir",
+            rows=exp_rows, seconds=20, extend=True)
+        cue("model-experience", "BEISPIEL · EIGENE ERFAHRUNG",
+            model_exp, text=model_exp, highlight=True, tail=1.8)
+        hero = None
     elif skill == "speak":
         part, title, intro, stimulus, turns = SPEAKING[key]
         cue("intro", part, title, text=intro, tail=.75)
@@ -98,7 +116,7 @@ def build_script(day, track):
                 seconds=10, extend=True)
             pages = (model,) if isinstance(model, str) else model
             for j, page in enumerate(pages, 1):
-                model_label = ("VERS LE B2 · NUANCER" if key == (5, "tcf") and i == 3 else
+                model_label = ("VERS LE B2 · NUANCER" if key in ((5, "tcf"), (11, "tcf"), (13, "tcf")) and i == 3 else
                                f"{'BEISPIEL' if german else 'MODÈLE'} · {i if len(pages)==1 else j} / {max(len(turns),len(pages))}")
                 cue(f"model-{i}-{j}", model_label,
                     page, text=page, rows=(alt,) if alt else (), highlight=True, speaker="candidate", tail=1.4)
@@ -110,6 +128,9 @@ def build_script(day, track):
             intro = ("Du hörst zwei kurze Ansagen. Lies zuerst die Frage und die Antworten. "
                      "Dafür hast du fünf Sekunden. Nach jeder Ansage hast du zehn Sekunden zum Antworten."
                      if family == "tram" else
+                     "Du hörst zwei kurze Mitteilungen. Lies zuerst die Frage und die Antworten. "
+                     "Dafür hast du fünf Sekunden. Nach jeder Mitteilung hast du zehn Sekunden zum Antworten."
+                     if family == "school" else
                      "Du hörst zwei kurze Nachrichten. Lies zuerst die Frage und die Antworten. "
                      "Dafür hast du fünf Sekunden. Nach jeder Nachricht hast du zehn Sekunden zum Antworten.")
             cue("intro", "ANLEITUNG", title, text=intro, tail=1)

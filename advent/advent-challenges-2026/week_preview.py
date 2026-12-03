@@ -30,6 +30,30 @@ BACKGROUNDS = {
     (7, "german"): ("r3", "classroom.jpg"),
     (7, "tcf"): ("day1", "tcf"),
     (7, "tef"): ("r3", "snow_trail.jpg"),
+    (8, "german"): ("day1", "tcf"),
+    (8, "tcf"): ("day2", "tcf"),
+    (8, "tef"): ("r3", "station.jpg"),
+    (9, "german"): ("r3", "tools.jpg"),
+    (9, "tcf"): ("r3", "classroom.jpg"),
+    (9, "tef"): ("day2", "tef"),
+    (10, "german"): ("r3", "classroom.jpg"),
+    (10, "tcf"): ("r3", "clothes.jpg"),
+    (10, "tef"): ("r3", "clothes.jpg"),
+    (11, "german"): ("local", "02_arzt.jpg"),
+    (11, "tcf"): ("day2", "tcf"),
+    (11, "tef"): ("r3", "clothes.jpg"),
+    (12, "german"): ("r3", "classroom.jpg"),
+    (12, "tcf"): ("day2", "tcf"),
+    (12, "tef"): ("r3", "tools.jpg"),
+    (13, "german"): ("r3", "entrance.jpg"),
+    (13, "tcf"): ("r3", "clothes.jpg"),
+    (13, "tef"): ("day1", "tcf"),
+    (14, "german"): ("r3", "entrance.jpg"),
+    (14, "tcf"): ("r3", "drill.jpg"),
+    (14, "tef"): ("r3", "snow_trail.jpg"),
+}
+LOCAL_PINS = {
+    "02_arzt.jpg": "5f241cd65fe7b1741180e83d586fd808169b09babf62dad7f05d24345d165b0a",
 }
 LABELS = {
     (3, "tcf"): "Accueil|Candidat",
@@ -38,6 +62,13 @@ LABELS = {
     (5, "tcf"): "Examinateur|Candidat",
     (7, "tcf"): "Examinateur|Candidat",
     (7, "tef"): "Accueil|Candidat",
+    (8, "german"): "Partnerin|Du",
+    (9, "tcf"): "Accueil|Candidat",
+    (10, "tef"): "Ami|Candidat",
+    (11, "tcf"): "Examinateur|Candidat",
+    (13, "tcf"): "Examinateur|Candidat",
+    (13, "tef"): "Ami|Candidat",
+    (14, "german"): "Partnerin|Du",
 }
 SCENE_SPECS = {
     (3, "tcf"): ("drill", "accueil-tools|candidate-ochre"),
@@ -46,6 +77,13 @@ SCENE_SPECS = {
     (5, "tcf"): ("library", "examiner-m|candidate-f"),
     (7, "tcf"): ("bread", "examiner-m|candidate-ochre"),
     (7, "tef"): ("snowshoes", "accueil-chalet|candidate-winter"),
+    (8, "german"): ("lamp", "partnerin-f|du-f"),
+    (9, "tcf"): ("library", "accueil-tools|candidate-blue"),
+    (10, "tef"): ("clothes", "ami-m|candidate-ochre"),
+    (11, "tcf"): ("library", "examiner-m|candidate-f"),
+    (13, "tcf"): ("clothes", "examiner-m|candidate-winter"),
+    (13, "tef"): ("bread", "ami-m|candidate-f"),
+    (14, "german"): ("bread", "partnerin-f|du-f"),
 }
 
 
@@ -70,7 +108,13 @@ def stage(day, track, build):
     for code in BOOKS[track]:
         copy("day2", f"{track}/{code}.jpg", build / f"{code}.jpg")
     source, photo_key = BACKGROUNDS[day, track]
-    if source == "r3":
+    if source == "local":
+        src_path = HERE / photo_key
+        digest = sha(src_path)
+        assert digest == LOCAL_PINS[photo_key]
+        shutil.copyfile(src_path, build / "background.jpg")
+        assets[f"{track}/background.jpg"] = {"source": str(src_path), "sha256": digest}
+    elif source == "r3":
         prov = json.loads((r3_bgs / "provenance.json").read_text())[photo_key]
         src_path = r3_bgs / photo_key
         assert sha(src_path) == prov["sha256"]
@@ -159,15 +203,20 @@ def render_queue(root, jobs, timeout):
 
 def posts(day, track, build):
     from week_listening import LISTENING
-    from week_speaking import SPEAKING
+    from week_speaking import PICTURE_SPEAKING, SPEAKING
     from week_writing import WRITING
     from revision_six import SEARCH
 
     key = day, track
-    title = (WRITING[key][1] if key in WRITING else SPEAKING[key][1] if key in SPEAKING else LISTENING[key][1])
+    title = (WRITING[key][1] if key in WRITING else
+             PICTURE_SPEAKING[key][1] if key in PICTURE_SPEAKING else
+             SPEAKING[key][1] if key in SPEAKING else LISTENING[key][1])
     if key in WRITING:
         hook = WRITING[key][2]
         skill_tag = "#DeutschSchreiben" if track == "german" else "#ExpressionÉcrite"
+    elif key in PICTURE_SPEAKING:
+        hook = PICTURE_SPEAKING[key][2]
+        skill_tag = "#DeutschSprechen"
     elif key in SPEAKING:
         hook = SPEAKING[key][2]
         skill_tag = "#DeutschSprechen" if track == "german" else "#ExpressionOrale"
@@ -214,11 +263,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("stage", choices=("stage", "poses", "render", "posts", "queue"))
     parser.add_argument("root", type=Path)
-    parser.add_argument("--day", type=int, choices=range(3, 8))
+    parser.add_argument("--day", type=int, choices=range(3, 15))
+    parser.add_argument("--start-day", type=int, default=3)
+    parser.add_argument("--end-day", type=int, default=7)
     parser.add_argument("--track", choices=TRACKS)
     parser.add_argument("--timeout", type=int, default=10800)
     args = parser.parse_args()
-    jobs = [(day, track) for day in ([args.day] if args.day else range(3, 8))
+    jobs = [(day, track) for day in ([args.day] if args.day else range(args.start_day, args.end_day + 1))
             for track in ([args.track] if args.track else TRACKS)]
     if args.stage == "queue":
         render_queue(args.root.resolve(), jobs, args.timeout)

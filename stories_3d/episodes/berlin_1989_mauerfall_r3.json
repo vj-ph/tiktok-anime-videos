@@ -1,0 +1,427 @@
+{
+  "id": "berlin_1989_mauerfall",
+  "title": "9. November 1989 · Die Nacht, als die Mauer fiel",
+  "subtitle": "Deutsche Geschichte & Wortschatz (A2–B1+)",
+  "language": "de",
+  "fps": 24,
+  "intro_seconds": 0.4,
+  "outro_seconds": 0.8,
+  "speech_tempo": 1.0,
+  "music_gain": 0.085,
+  "voice_root": "../../../shared-voices/gemini_3.8_flash_tts/german",
+  "reference_text_file": "text.txt",
+  "reference_text_sha256": "6c357280a47fa5735bc262e5d3ae018076a2552753017f8950800888c90c281f",
+  "cast": {
+    "narrator": {
+      "label": "Erzählerin",
+      "voice_file": "elderly_female.wav",
+      "sha256": "923785e6a0a6432ff1724f008dcf77c5e6e6e8d04c2e8e4a42b06c25fc800b5d"
+    },
+    "hanna": {
+      "label": "Hanna",
+      "voice_file": "young_female.wav",
+      "sha256": "721720517e6557e716567896308de592811a6ebc7a5816573fd70b13d680afdd"
+    },
+    "lukas": {
+      "label": "Lukas",
+      "voice_file": "young_male.wav",
+      "sha256": "028e3d99d7d75a1a2dbb986155ac6a98c2d503014274cf8f791b4493f79217a4"
+    },
+    "guard": {
+      "label": "Grenzoffizier",
+      "voice_file": "middle_male.wav",
+      "sha256": "9e61d2685c52f236b18bebc84b0daa1628460e33a62f1775972400a82f481526"
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "pressekonferenz",
+      "term": "die Pressekonferenz",
+      "level": "B2",
+      "part_of_speech": "Nomen · Plural: die Pressekonferenzen",
+      "meaning_de": "offizielles Treffen für Journalisten",
+      "meaning_en": "press conference",
+      "example": "„Im Fernsehen läuft live eine Pressekonferenz.“",
+      "match_tokens": ["Pressekonferenz"]
+    },
+    {
+      "id": "unverzueglich",
+      "term": "unverzüglich",
+      "level": "B2",
+      "part_of_speech": "Adverb · Amtssprache",
+      "meaning_de": "sofort, direkt und ohne jede Wartezeit",
+      "meaning_en": "immediately / without delay",
+      "example": "„Wir dürfen ab sofort reisen, unverzüglich!“",
+      "match_tokens": ["unverzüglich"]
+    },
+    {
+      "id": "grenzuebergang",
+      "term": "der Grenzübergang",
+      "level": "B1+",
+      "part_of_speech": "Nomen · Plural: die Grenzübergänge",
+      "meaning_de": "offizielle Stelle zum Überqueren einer Grenze",
+      "meaning_en": "border crossing / checkpoint",
+      "example": "„Wir gehen direkt zum Grenzübergang!“",
+      "match_tokens": ["Grenzübergang"]
+    },
+    {
+      "id": "befehl",
+      "term": "der Befehl",
+      "level": "B2",
+      "part_of_speech": "Nomen · Plural: die Befehle",
+      "meaning_de": "strenge Anweisung von oben (Militär / Staat)",
+      "meaning_en": "official order / command",
+      "example": "„Wir haben noch keinen Befehl.“",
+      "match_tokens": ["Befehl"]
+    },
+    {
+      "id": "friedlich",
+      "term": "friedlich",
+      "level": "B1",
+      "part_of_speech": "Adjektiv / Adverb",
+      "meaning_de": "ruhig, ohne Gewalt und ohne Waffen",
+      "meaning_en": "peaceful / peacefully",
+      "example": "„Hier bleibt alles friedlich.“",
+      "match_tokens": ["friedlich"]
+    },
+    {
+      "id": "schlagbaum",
+      "term": "der Schlagbaum",
+      "level": "B2",
+      "part_of_speech": "Nomen · Synonym: die Schranke",
+      "meaning_de": "rot-weißer Balken, der eine Straße sperrt",
+      "meaning_en": "border barrier / boom gate",
+      "example": "„Wir machen den Schlagbaum jetzt auf!“",
+      "match_tokens": ["Schlagbaum"]
+    },
+    {
+      "id": "mauer_fiel",
+      "term": "die Mauer fiel",
+      "level": "B1+",
+      "part_of_speech": "Ausdruck · Nomen: der Mauerfall",
+      "meaning_de": "die Berliner Grenze wurde geöffnet",
+      "meaning_en": "the Wall fell (border opened)",
+      "example": "„Nach 28 Jahren fiel die Mauer!“",
+      "match_tokens": ["fiel", "die", "Mauer"]
+    },
+    {
+      "id": "friedliche_revolution",
+      "term": "die Friedliche Revolution",
+      "level": "B2",
+      "part_of_speech": "Historischer Begriff (1989)",
+      "meaning_de": "gewaltfreier Protest der DDR-Bürger für Freiheit",
+      "meaning_en": "the Peaceful Revolution in East Germany",
+      "example": "„Mutige Bürger gingen in der Friedlichen Revolution auf die Straße.“",
+      "match_tokens": ["Friedlichen", "Revolution"]
+    },
+    {
+      "id": "wiedervereinigung",
+      "term": "die Wiedervereinigung",
+      "level": "B2",
+      "part_of_speech": "Nomen · 3. Oktober 1990",
+      "meaning_de": "Ost- und Westdeutschland wurden wieder ein Staat",
+      "meaning_en": "German reunification",
+      "example": "„Ein Jahr später folgte die deutsche Wiedervereinigung.“",
+      "match_tokens": ["Wiedervereinigung"]
+    }
+  ],
+  "vocab_slides": [
+    {
+      "title": "Wortschatz · Teil 1 / 3",
+      "items": ["pressekonferenz", "unverzueglich", "grenzuebergang"]
+    },
+    {
+      "title": "Wortschatz · Teil 2 / 3",
+      "items": ["befehl", "schlagbaum", "friedlich"]
+    },
+    {
+      "title": "Wortschatz · Teil 3 / 3",
+      "items": ["mauer_fiel", "friedliche_revolution", "wiedervereinigung"]
+    }
+  ],
+  "cta": {
+    "badge": "DEUTSCH KOMPASS · KANAL ABONNIEREN",
+    "headline": "Mehr Deutsch & Geschichte erleben!",
+    "subheadline": "A2–B2 Wortschatz · Kultur · echte Geschichten",
+    "follow_label": "＋ Folgen",
+    "subscribe_label": "Abonnieren"
+  },
+  "book_promo": {
+    "cover": "assets/book_b1_cover.jpg",
+    "strip_kicker": "MEHR GESCHICHTEN IM BUCH",
+    "strip_title": "Learn German with Modern History Stories – B1",
+    "strip_amazon": "Amazon: Link in Bio / Beschreibung",
+    "badge": "NEU AUF AMAZON · B1 EDITION",
+    "title": "Learn German with Modern History Stories – B1",
+    "highlights": [
+      "25 B1-Kurzgeschichten (1945–heute)",
+      "326 Vokabeln · Fragen · Karten"
+    ],
+    "amazon_label": "Auf Amazon · Link in Bio / Beschreibung"
+  },
+  "turns": [
+    {
+      "id": "t01_intro",
+      "section": "story",
+      "scene": "living_wide",
+      "speaker": "narrator",
+      "name": "Erzählerin",
+      "hud_meta": "OST-BERLIN · 9. NOV. 1989 · 18:57 UHR",
+      "hud_title": "Ein Satz im Fernsehen verändert alles.",
+      "hud_urgent": false,
+      "highlight_vocabs": ["pressekonferenz"],
+      "text": "Ostberlin, am neunten November neunzehnhundertneunundachtzig. Im Fernsehen läuft live eine Pressekonferenz.",
+      "display_replacements": [
+        {"spoken": ["neunten", "November", "neunzehnhundertneunundachtzig."], "display": ["9.", "Nov.", "1989."]}
+      ],
+      "pause_after": 0.9,
+      "sfx": [
+        {"asset": "tv_static", "offset": 0.0, "duration": 2.4, "gain": 0.14},
+        {"asset": "vocab_chime", "on_vocab": "pressekonferenz", "gain": 0.20}
+      ]
+    },
+    {
+      "id": "t02_hanna_tv",
+      "section": "story",
+      "scene": "living_closeup",
+      "speaker": "hanna",
+      "name": "Hanna",
+      "hud_meta": "OST-BERLIN · WOHNZIMMER · 19:02 UHR",
+      "hud_title": "Reisefreiheit — ab sofort?",
+      "hud_urgent": false,
+      "highlight_vocabs": ["unverzueglich"],
+      "text": "Lukas, hast du das gehört? Wir dürfen ab sofort reisen, unverzüglich!",
+      "pause_after": 1.1,
+      "sfx": [
+        {"asset": "vocab_chime", "on_vocab": "unverzueglich", "gain": 0.22}
+      ]
+    },
+    {
+      "id": "t03_lukas_go",
+      "section": "story",
+      "scene": "living_closeup",
+      "speaker": "lukas",
+      "name": "Lukas",
+      "hud_meta": "OST-BERLIN · WOHNZIMMER · 19:03 UHR",
+      "hud_title": "Aufbruch zur Grenze.",
+      "hud_urgent": false,
+      "highlight_vocabs": ["grenzuebergang"],
+      "text": "Unglaublich! Komm, wir gehen direkt zum Grenzübergang an der Bornholmer Straße!",
+      "pause_after": 0.9,
+      "sfx": [
+        {"asset": "vocab_chime", "on_vocab": "grenzuebergang", "gain": 0.22}
+      ]
+    },
+    {
+      "id": "t04_guard_wait",
+      "section": "story",
+      "scene": "border_wide",
+      "speaker": "guard",
+      "name": "Grenzoffizier",
+      "hud_meta": "BORNHOLMER STRASSE · 21:30 UHR",
+      "hud_title": "Tausende warten vor der Grenze.",
+      "hud_urgent": true,
+      "highlight_vocabs": ["befehl"],
+      "text": "Bitte bleiben Sie zurück! Tausende Menschen stehen vor dem Tor, und wir haben noch keinen Befehl.",
+      "pause_after": 1.1,
+      "sfx": [
+        {"asset": "night_wind", "offset": -0.2, "duration": 3.2, "gain": 0.14},
+        {"asset": "crowd_steps", "clip_start": 4.0, "offset": 0.0, "duration": 6.2, "gain": 0.13},
+        {"asset": "outdoor_walla", "clip_start": 2.0, "offset": 0.0, "duration": 6.2, "gain": 0.08},
+        {"asset": "vocab_chime", "on_vocab": "befehl", "gain": 0.20}
+      ]
+    },
+    {
+      "id": "t05_hanna_peaceful",
+      "section": "story",
+      "scene": "border_guard",
+      "speaker": "hanna",
+      "name": "Hanna",
+      "hud_meta": "GRENZKONTROLLE · 22:45 UHR",
+      "hud_title": "Keine Gewalt, nur Hoffnung.",
+      "hud_urgent": false,
+      "highlight_vocabs": ["friedlich"],
+      "text": "Lassen Sie uns bitte durch! Wir haben keine Waffen, hier bleibt alles friedlich.",
+      "pause_after": 1.2,
+      "sfx": [
+        {"asset": "night_wind", "offset": 0.0, "duration": 3.0, "gain": 0.10},
+        {"asset": "crowd_steps", "clip_start": 12.0, "offset": 0.0, "duration": 4.8, "gain": 0.09},
+        {"asset": "outdoor_walla", "clip_start": 9.0, "offset": 0.0, "duration": 4.8, "gain": 0.06},
+        {"asset": "vocab_chime", "on_vocab": "friedlich", "gain": 0.22}
+      ]
+    },
+    {
+      "id": "t06_guard_open",
+      "section": "story",
+      "scene": "border_open",
+      "speaker": "guard",
+      "name": "Grenzoffizier",
+      "hud_meta": "BORNHOLMER STRASSE · 23:30 UHR",
+      "hud_title": "Das Tor nach West-Berlin geht auf!",
+      "hud_urgent": true,
+      "highlight_vocabs": ["schlagbaum"],
+      "text": "Es geht nicht mehr anders. Wir machen den Schlagbaum jetzt auf!",
+      "pause_after": 1.1,
+      "sfx": [
+        {"asset": "vocab_chime", "on_vocab": "schlagbaum", "gain": 0.20},
+        {"asset": "barrier_open", "offset": 1.5, "duration": 1.7, "gain": 0.34}
+      ]
+    },
+    {
+      "id": "t07_wall_fell",
+      "section": "story",
+      "scene": "border_open_celebrate",
+      "speaker": "narrator",
+      "name": "Erzählerin",
+      "hud_meta": "BERLIN · 23:30 UHR · HISTORISCHE NACHT",
+      "hud_title": "Ost und West umarmen sich.",
+      "hud_urgent": false,
+      "highlight_vocabs": ["mauer_fiel"],
+      "text": "Um halb zwölf hebt sich die Schranke. Nach achtundzwanzig Jahren fiel die Mauer!",
+      "display_replacements": [
+        {"spoken": ["halb", "zwölf"], "display": ["23:30", "Uhr"]},
+        {"spoken": ["achtundzwanzig"], "display": ["28"]}
+      ],
+      "pause_after": 1.2,
+      "sfx": [
+        {"asset": "crowd_cheer", "offset": 0.2, "duration": 6.2, "gain": 0.20},
+        {"asset": "vocab_chime", "on_vocab": "mauer_fiel", "gain": 0.24}
+      ]
+    },
+    {
+      "id": "t08_history_1",
+      "section": "history",
+      "scene": "history_overview",
+      "speaker": "narrator",
+      "name": "Historischer Hintergrund · 1 / 2",
+      "hud_meta": "HISTORISCHER HINTERGRUND · 1961–1989",
+      "hud_title": "Warum gab es die Berliner Mauer?",
+      "hud_urgent": false,
+      "history_facts": [
+        "1961–1989: Deutschland war in West (BRD) und Ost (DDR) geteilt",
+        "Herbst 1989: Hunderttausende protestierten ohne Gewalt"
+      ],
+      "highlight_vocabs": ["friedliche_revolution"],
+      "text": "Hintergrund: Achtundzwanzig Jahre lang trennte die Mauer Familien in Ost und West. Im Herbst neunzehnhundertneunundachtzig gingen mutige Bürger in der Friedlichen Revolution auf die Straße.",
+      "display_replacements": [
+        {"spoken": ["Achtundzwanzig"], "display": ["28"]},
+        {"spoken": ["neunzehnhundertneunundachtzig"], "display": ["1989"]}
+      ],
+      "pause_after": 1.0,
+      "sfx": [
+        {"asset": "vocab_chime", "on_vocab": "friedliche_revolution", "gain": 0.20}
+      ]
+    },
+    {
+      "id": "t09_history_2",
+      "section": "history",
+      "scene": "history_overview",
+      "speaker": "narrator",
+      "name": "Historischer Hintergrund · 2 / 2",
+      "hud_meta": "HISTORISCHER HINTERGRUND · 1989–1990",
+      "hud_title": "Vom Mauerfall zur Einheit",
+      "hud_urgent": false,
+      "history_facts": [
+        "9. Nov. 1989: Mauerfall nach einer Frage in der Pressekonferenz",
+        "3. Okt. 1990: Tag der Deutschen Einheit (Nationalfeiertag)"
+      ],
+      "highlight_vocabs": ["wiedervereinigung"],
+      "text": "Ein Versprecher in der Pressekonferenz öffnete noch in derselben Nacht die Grenze. Knapp ein Jahr später folgte die deutsche Wiedervereinigung.",
+      "pause_after": 1.1,
+      "sfx": [
+        {"asset": "vocab_chime", "on_vocab": "wiedervereinigung", "gain": 0.20}
+      ]
+    },
+    {
+      "id": "t10_vocab_slide_1",
+      "section": "vocab",
+      "scene": "vocab_card",
+      "slide_index": 0,
+      "speaker": "narrator",
+      "name": "Wortschatz · 1 / 3",
+      "hud_meta": "WORTSCHATZ & AUSDRÜCKE · TEIL 1 VON 3",
+      "hud_title": "Wichtige Wörter über B1 verstehen",
+      "hud_urgent": false,
+      "text": "Wortschatz Teil eins: Die Pressekonferenz ist ein offizielles Treffen für Journalisten. Unverzüglich heißt sofort und ohne Wartezeit. Und der Grenzübergang ist die Kontrollstelle an der Grenze.",
+      "display_replacements": [
+        {"spoken": ["eins:"], "display": ["1:"]}
+      ],
+      "pause_after": 0.85,
+      "sfx": [
+        {"asset": "vocab_chime", "offset": 0.0, "duration": 1.5, "gain": 0.18}
+      ]
+    },
+    {
+      "id": "t11_vocab_slide_2",
+      "section": "vocab",
+      "scene": "vocab_card",
+      "slide_index": 1,
+      "speaker": "narrator",
+      "name": "Wortschatz · 2 / 3",
+      "hud_meta": "WORTSCHATZ & AUSDRÜCKE · TEIL 2 VON 3",
+      "hud_title": "Wichtige Wörter über B1 verstehen",
+      "hud_urgent": false,
+      "text": "Teil zwei: Der Befehl ist eine strenge Anweisung vom Staat. Der Schlagbaum ist die rot-weiße Schranke auf der Straße. Und friedlich bedeutet ruhig und ohne Gewalt.",
+      "display_replacements": [
+        {"spoken": ["zwei:"], "display": ["2:"]}
+      ],
+      "pause_after": 0.85,
+      "sfx": [
+        {"asset": "vocab_chime", "offset": 0.0, "duration": 1.5, "gain": 0.18}
+      ]
+    },
+    {
+      "id": "t12_vocab_slide_3",
+      "section": "vocab",
+      "scene": "vocab_card",
+      "slide_index": 2,
+      "speaker": "narrator",
+      "name": "Wortschatz · 3 / 3",
+      "hud_meta": "WORTSCHATZ & AUSDRÜCKE · TEIL 3 VON 3",
+      "hud_title": "Wichtige Wörter über B1 verstehen",
+      "hud_urgent": false,
+      "text": "Teil drei: Die Mauer fiel heißt, die Grenze ging auf. Die Friedliche Revolution war der gewaltfreie Protest in der DDR, und die Wiedervereinigung machte Deutschland wieder zu einem Land.",
+      "display_replacements": [
+        {"spoken": ["drei:"], "display": ["3:"]}
+      ],
+      "pause_after": 0.85,
+      "sfx": [
+        {"asset": "vocab_chime", "offset": 0.0, "duration": 1.5, "gain": 0.18}
+      ]
+    },
+    {
+      "id": "t13_cta",
+      "section": "cta",
+      "scene": "cta_celebrate",
+      "speaker": "narrator",
+      "name": "Deutsch Kompass",
+      "hud_meta": "DEUTSCH KOMPASS · DEUTSCH & GESCHICHTE",
+      "hud_title": "Lerne mit echten Geschichten weiter!",
+      "hud_urgent": false,
+      "text": "Hat dir diese Geschichte geholfen? Folge uns und abonniere unseren Kanal für mehr Deutsch, Kultur und spannende Geschichte!",
+      "pause_after": 1.0,
+      "sfx": [
+        {"asset": "vocab_chime", "offset": 0.05, "duration": 1.6, "gain": 0.22}
+      ]
+    },
+    {
+      "id": "t14_book_promo",
+      "section": "book_promo",
+      "scene": "cta_celebrate",
+      "speaker": "narrator",
+      "name": "Deutsch Kompass · Buch",
+      "hud_meta": "DEUTSCH KOMPASS · NEU AUF AMAZON",
+      "hud_title": "Lies 25 Geschichten auf B1-Niveau!",
+      "hud_urgent": false,
+      "text": "Willst du noch mehr deutsche Geschichte auf B eins Niveau lesen? Unser Buch mit fünfundzwanzig Kurzgeschichten, Wortschatz und Übungen gibt es jetzt auf Amazon! Den Link findest du in der Beschreibung oder in der Bio.",
+      "display_replacements": [
+        {"spoken": ["B", "eins", "Niveau"], "display": ["B1-Niveau"]},
+        {"spoken": ["fünfundzwanzig"], "display": ["25"]}
+      ],
+      "pause_after": 1.3,
+      "sfx": [
+        {"asset": "vocab_chime", "offset": 0.05, "duration": 1.6, "gain": 0.22}
+      ]
+    }
+  ]
+}

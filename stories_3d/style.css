@@ -1,0 +1,799 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0d121c;
+  font-family: "DejaVu Sans", "Liberation Sans", "Noto Sans", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.scene-fade {
+  position: absolute;
+  inset: 0;
+  background: #070a10;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ==========================================================================
+   TikTok + Instagram Reels Safe Zone Layout (576 x 1024 frame):
+   - Top clear >= 144px (14.1% > Meta 14% & TikTok 12.5%)
+   - Bottom clear >= 300px (y <= 724px, clears captions & progress scrubber)
+   - Left >= 40px (7%), Right <= 466px below y=440 (clears right icon rail!)
+   ========================================================================== */
+
+.hud-card {
+  position: absolute;
+  top: 148px;
+  left: 42px;
+  width: 472px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(16, 23, 36, 0.89);
+  border: 2.5px solid #090c12;
+  box-shadow: 0 4px 0 rgba(9, 12, 18, 0.72);
+  color: #f8fafc;
+  z-index: 10;
+}
+
+.hud-card.urgent {
+  background: rgba(178, 28, 36, 0.94);
+  border-color: #160608;
+}
+
+.hud-card.history-mode {
+  background: rgba(30, 58, 95, 0.94);
+  border-color: #93c5fd;
+}
+
+.hud-card.vocab-mode {
+  background: rgba(20, 48, 44, 0.93);
+  border-color: #fbbf24;
+}
+
+.hud-card.cta-mode {
+  background: rgba(124, 45, 18, 0.95);
+  border-color: #fde047;
+}
+
+.hud-card.book-promo-mode {
+  background: rgba(30, 36, 43, 0.95);
+  border-color: #c99a3b;
+}
+
+.hud-meta {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  margin-bottom: 2px;
+}
+
+.hud-card.urgent .hud-meta,
+.hud-card.history-mode .hud-meta,
+.hud-card.vocab-mode .hud-meta,
+.hud-card.cta-mode .hud-meta,
+.hud-card.book-promo-mode .hud-meta {
+  color: #fde68a;
+}
+
+.hud-title {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+/* Sticky Merkwort banner placed directly above the lower-third subtitles/history card
+   so the viewer's eyes never have to jump to the top, and held >= 4.6s! */
+.vocab-callout {
+  position: absolute;
+  left: 42px;
+  width: 422px;
+  bottom: 482px;
+  padding: 8px 12px;
+  border-radius: 11px;
+  background: rgba(254, 243, 199, 0.97);
+  border: 2.5px solid #1c1917;
+  box-shadow: 0 4px 0 rgba(15, 23, 42, 0.78);
+  color: #1c1917;
+  z-index: 13;
+}
+
+.vocab-callout.history-pos {
+  bottom: 568px;
+}
+
+.vocab-callout.hidden {
+  display: none;
+}
+
+.callout-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 2px;
+}
+
+.vocab-star {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #d97706;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+#callout-term {
+  font-size: 15.5px;
+  font-weight: 900;
+  color: #7c2d12;
+}
+
+.callout-meaning {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #292524;
+}
+
+/* Story dialogue subtitles (safe-zone left-aligned block clearing right action rail) */
+.story-subtitle-wrap {
+  position: absolute;
+  left: 42px;
+  width: 422px;
+  bottom: 314px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  z-index: 11;
+  pointer-events: none;
+}
+
+.story-subtitle-wrap.hidden {
+  display: none;
+}
+
+.speaker-pill {
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.90);
+  border: 2px solid #090c12;
+  color: #fde68a;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.caption {
+  width: 100%;
+  text-align: left;
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.32;
+  color: #ffffff;
+  text-shadow:
+    -2px -2px 0 #090c12,
+     2px -2px 0 #090c12,
+    -2px  2px 0 #090c12,
+     2px  2px 0 #090c12,
+     0px  3px 5px rgba(0, 0, 0, 0.85);
+}
+
+.caption .word,
+.history-caption .word {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 1px 3px;
+  border-radius: 5px;
+}
+
+.caption .word.active {
+  color: #fef08a;
+  transform: translateY(-1px);
+}
+
+.caption .word.vocab-word,
+.history-caption .word.vocab-word {
+  background: #f59e0b;
+  color: #111827;
+  padding: 1px 6px;
+  border: 2px solid #111827;
+  border-radius: 7px;
+  text-shadow: none;
+  box-shadow: 0 2px 0 #111827;
+}
+
+.caption .word.vocab-word.active,
+.history-caption .word.vocab-word.active {
+  background: #fde047;
+  color: #090c12;
+  transform: scale(1.04);
+}
+
+/* Post-story Historical Background Context Card */
+.history-panel {
+  position: absolute;
+  left: 42px;
+  width: 422px;
+  bottom: 310px;
+  z-index: 12;
+}
+
+.history-panel.hidden {
+  display: none;
+}
+
+.history-card {
+  background: rgba(15, 23, 42, 0.93);
+  border: 2.5px solid #93c5fd;
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 6px 0 rgba(9, 12, 18, 0.82);
+  color: #f8fafc;
+}
+
+.history-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fef08a;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  margin-bottom: 7px;
+}
+
+.history-facts {
+  list-style: none;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.history-facts li {
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.26;
+  color: #e2e8f0;
+  padding-left: 12px;
+  position: relative;
+}
+
+.history-facts li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #fbbf24;
+  font-weight: 900;
+}
+
+.history-caption {
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.34;
+  color: #ffffff;
+  padding-top: 7px;
+  border-top: 1.5px solid rgba(148, 163, 184, 0.35);
+}
+
+.history-caption .word.active {
+  color: #fde047;
+}
+
+/* End-of-video Compact Vocabulary Summary Panel (3 words per slide, safe-zone compliant) */
+.vocab-panel {
+  position: absolute;
+  left: 42px;
+  width: 422px;
+  bottom: 308px;
+  z-index: 14;
+}
+
+.vocab-panel.hidden {
+  display: none;
+}
+
+.vocab-panel-card {
+  background: rgba(250, 247, 238, 0.97);
+  border: 3px solid #111827;
+  border-radius: 15px;
+  padding: 12px 14px;
+  box-shadow: 0 6px 0 #111827;
+  color: #111827;
+}
+
+.vocab-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.vocab-steps {
+  display: flex;
+  gap: 6px;
+}
+
+.step-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 2px solid #111827;
+  background: #e5e7eb;
+  color: #374151;
+  font-size: 11.5px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-dot.active {
+  background: #f59e0b;
+  color: #111827;
+}
+
+.vocab-slide-label {
+  font-size: 11.5px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #92400e;
+}
+
+.vocab-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.vocab-row {
+  background: #fef3c7;
+  border: 1.8px solid #111827;
+  border-radius: 9px;
+  padding: 6px 9px;
+}
+
+.vocab-row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.vocab-row-term {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: #111827;
+}
+
+.vocab-row-lvl {
+  font-size: 10px;
+  font-weight: 900;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #111827;
+  color: #fde68a;
+}
+
+.vocab-row-de {
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.24;
+  color: #1f2937;
+}
+
+.vocab-row-en {
+  font-size: 11px;
+  font-weight: 700;
+  color: #4b5563;
+}
+
+.vocab-caption {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.32;
+  color: #374151;
+  padding-top: 7px;
+  border-top: 1.5px dashed #cbd5e1;
+}
+
+.vocab-caption .word {
+  display: inline;
+  padding: 1px 2px;
+  border-radius: 3px;
+}
+
+.vocab-caption .word.active {
+  background: #fde68a;
+  color: #111827;
+}
+
+/* End-of-video Subscribe / Follow CTA Card (inside TikTok & Reels safe zone) */
+.cta-panel {
+  position: absolute;
+  left: 42px;
+  width: 422px;
+  bottom: 310px;
+  z-index: 15;
+}
+
+.cta-panel.hidden {
+  display: none;
+}
+
+.cta-card {
+  background: rgba(254, 249, 235, 0.98);
+  border: 3px solid #111827;
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 7px 0 #111827;
+  color: #111827;
+}
+
+.cta-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #111827;
+  color: #fde047;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.cta-headline {
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.cta-subheadline {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #0f766e;
+  margin-bottom: 10px;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 2.5px solid #111827;
+  font-size: 14px;
+  font-weight: 900;
+  box-shadow: 0 3px 0 #111827;
+}
+
+.cta-btn-follow {
+  background: #f59e0b;
+  color: #111827;
+}
+
+.cta-btn-sub {
+  background: #dc2626;
+  color: #ffffff;
+  gap: 6px;
+}
+
+.bell-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.cta-caption {
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.34;
+  color: #1f2937;
+  padding-top: 8px;
+  border-top: 1.5px dashed #cbd5e1;
+}
+
+.cta-caption .word {
+  display: inline;
+  padding: 1px 2px;
+  border-radius: 3px;
+}
+
+.cta-caption .word.active {
+  background: #fde047;
+  color: #111827;
+}
+
+/* End-of-video Book Promotion Hero Card (shown after Subscribe CTA) */
+.book-promo-panel {
+  position: absolute;
+  left: 42px;
+  width: 422px;
+  bottom: 310px;
+  z-index: 16;
+}
+
+.book-promo-panel.hidden {
+  display: none;
+}
+
+.book-promo-card {
+  background: rgba(247, 245, 240, 0.98);
+  border: 3px solid #1e242b;
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 7px 0 #111827;
+  color: #1e242b;
+}
+
+.book-promo-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 9px;
+}
+
+.book-promo-cover {
+  width: 96px;
+  height: 144px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 2px solid #1e242b;
+  box-shadow: 0 4px 0 rgba(17, 24, 39, 0.72);
+  flex-shrink: 0;
+  background: #f7f5f0;
+}
+
+.book-promo-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.book-promo-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #c99a3b;
+  color: #111827;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+
+.book-promo-title {
+  font-size: 15.5px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #1e242b;
+  margin-bottom: 5px;
+}
+
+.book-promo-highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 7px;
+}
+
+.book-promo-highlights li {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.24;
+  color: #334155;
+  padding-left: 10px;
+  position: relative;
+}
+
+.book-promo-highlights li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: #a8382b;
+  font-weight: 900;
+}
+
+.book-promo-amazon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: #1e242b;
+  color: #fde68a;
+  font-size: 11px;
+  font-weight: 900;
+  border: 2px solid #111827;
+  box-shadow: 0 2px 0 #111827;
+}
+
+.book-arrow-icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.book-promo-caption {
+  font-size: 12.8px;
+  font-weight: 800;
+  line-height: 1.32;
+  color: #1f2937;
+  padding-top: 8px;
+  border-top: 1.5px dashed #cbd5e1;
+}
+
+.book-promo-caption .word {
+  display: inline;
+  padding: 1px 2px;
+  border-radius: 3px;
+}
+
+.book-promo-caption .word.active {
+  background: #fde047;
+  color: #111827;
+}
+
+/* Persistent Book CTA Strip throughout the video (modeled after listening_2d portrait aside) */
+.book-cta-strip {
+  position: absolute;
+  left: 42px;
+  width: 422px;
+  top: 734px;
+  padding: 7px 11px;
+  border-radius: 12px;
+  background: rgba(247, 245, 240, 0.96);
+  border: 2.5px solid #1e242b;
+  box-shadow: 0 4px 0 rgba(9, 12, 18, 0.78);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.book-cta-strip.hidden {
+  display: none;
+}
+
+.book-strip-cover {
+  width: 36px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1.5px solid #1e242b;
+  flex-shrink: 0;
+  background: #f7f5f0;
+}
+
+.book-strip-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.book-strip-kicker {
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a8382b;
+}
+
+.book-strip-title {
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.18;
+  color: #1e242b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.book-strip-amazon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #0f766e;
+}
+
+.book-strip-icon {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+/* Browser playback footer (hidden in capture mode) */
+.controls {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  z-index: 20;
+}
+
+body.capture .controls {
+  display: none;
+}
+
+body.cover-mode .hud-card,
+body.cover-mode .vocab-callout,
+body.cover-mode .story-subtitle-wrap,
+body.cover-mode .history-panel,
+body.cover-mode .vocab-panel,
+body.cover-mode .cta-panel,
+body.cover-mode .book-promo-panel,
+body.cover-mode .book-cta-strip,
+body.cover-mode .controls {
+  display: none !important;
+}
+
+.controls button {
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid #475569;
+  background: #f59e0b;
+  color: #111827;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.controls input[type="range"] {
+  flex: 1;
+}
+
+#time {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "assets": {
+    "music_dramatic": {
+      "title": "Beautiful Dream",
+      "creator": "Diego Nava",
+      "source": "https://mixkit.co/free-stock-music/mood/dramatic/",
+      "license": "https://mixkit.co/license/#musicFree",
+      "file": "music_493.mp3",
+      "download": "https://assets.mixkit.co/music/493/493.mp3",
+      "sha256": "3ccd950625b4278992809e597575cb1fd3ec27629199c4825d9a0e61959e3e0d"
+    },
+    "tv_static": {
+      "title": "Radio static fx",
+      "creator": "Mixkit",
+      "source": "https://mixkit.co/free-sound-effects/radio/",
+      "license": "https://mixkit.co/license/#sfxFree",
+      "file": "sfx_2558_tv_static.mp3",
+      "download": "https://assets.mixkit.co/active_storage/sfx/2558/2558-preview.mp3",
+      "sha256": "db7d1a074a3b7d758d40c67d02f75fb4bb1b071e6a80161b3fba330ee2dddf32"
+    },
+    "night_wind": {
+      "title": "Wind blowing ambience",
+      "creator": "Mixkit",
+      "source": "https://mixkit.co/free-sound-effects/wind/",
+      "license": "https://mixkit.co/license/#sfxFree",
+      "file": "sfx_1474_night_wind.mp3",
+      "download": "https://assets.mixkit.co/active_storage/sfx/1474/1474-preview.mp3",
+      "sha256": "d66b0d3786d9fc7de9a218c73fbc9d7126998c23dbc345e0862e08ee56794fef"
+    },
+    "crowd_steps": {
+      "title": "Footsteps medium crowd ext gravel park",
+      "creator": "kyles",
+      "source": "https://freesound.org/people/kyles/sounds/455773/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "file": "freesound_455773_crowd_steps.mp3",
+      "download": "https://cdn.freesound.org/previews/455/455773_612689-hq.mp3",
+      "sha256": "5bf03683b410fcbcc6dbd9e20773fd4fcd039036dd99fbd964b664503b96e779",
+      "audio_filter": "lowpass=f=1800,highpass=f=90"
+    },
+    "outdoor_walla": {
+      "title": "Generic Exterior Walla",
+      "creator": "brunoboselli",
+      "source": "https://freesound.org/people/brunoboselli/sounds/634880/",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "file": "freesound_634880_outdoor_walla.mp3",
+      "download": "https://cdn.freesound.org/previews/634/634880_300738-hq.mp3",
+      "sha256": "9e29b619f27de6b58039ffc3c20705f000cdfb6b532e4644c2ef98ae1461ccf8",
+      "audio_filter": "lowpass=f=680,highpass=f=110"
+    },
+    "barrier_open": {
+      "title": "Heavy sliding door",
+      "creator": "Mixkit",
+      "source": "https://mixkit.co/free-sound-effects/door/",
+      "license": "https://mixkit.co/license/#sfxFree",
+      "file": "sfx_194_heavy_gate.mp3",
+      "download": "https://assets.mixkit.co/active_storage/sfx/194/194-preview.mp3",
+      "sha256": "a0231f32c3deafb79cf4e1525f0991aaf9adea3ec57e750bb681f24e0058b405"
+    },
+    "crowd_cheer": {
+      "title": "Huge crowd cheering victory",
+      "creator": "Mixkit",
+      "source": "https://mixkit.co/free-sound-effects/crowd/",
+      "license": "https://mixkit.co/license/#sfxFree",
+      "file": "sfx_476_crowd_cheer.mp3",
+      "download": "https://assets.mixkit.co/active_storage/sfx/476/476-preview.mp3",
+      "sha256": "a15d31483f3375623c8541810ce278db257278e901541196ac6fa64a77be7c75"
+    },
+    "vocab_chime": {
+      "title": "Page forward single chime",
+      "creator": "Mixkit",
+      "source": "https://mixkit.co/free-sound-effects/chime/",
+      "license": "https://mixkit.co/license/#sfxFree",
+      "file": "sfx_3109_vocab_chime.mp3",
+      "download": "https://assets.mixkit.co/active_storage/sfx/3109/3109-preview.mp3",
+      "sha256": "8b294a697c2e3396849d2aa1c0d5e40910a876be704791c4a1bcbeefae8ff252"
+    },
+    "plane_transport": {
+      "title": "Transport airplane flying rumble",
+      "creator": "Mixkit",
+      "source": "https://mixkit.co/free-sound-effects/discover/airplane/",
+      "license": "https://mixkit.co/license/#sfxFree",
+      "file": "sfx_1590_transport_plane.mp3",
+      "download": "https://assets.mixkit.co/active_storage/sfx/1590/1590-preview.mp3",
+      "sha256": "5c55d7d441ceb6a902ff35dca7fdfdb384a5e61dc28abd37c58ffbf47db1e79d",
+      "audio_filter": "lowpass=f=1300,highpass=f=60"
+    },
+    "plane_vintage": {
+      "title": "Vintage airplane landing",
+      "creator": "Mixkit",
+      "source": "https://mixkit.co/free-sound-effects/discover/airplane/",
+      "license": "https://mixkit.co/license/#sfxFree",
+      "file": "sfx_1586_vintage_plane.mp3",
+      "download": "https://assets.mixkit.co/active_storage/sfx/1586/1586-preview.mp3",
+      "sha256": "7287ad312072f73e7270ad11ca56e1cadfea656d941267f43071ddbf897d9fcb",
+      "audio_filter": "lowpass=f=1500,highpass=f=65"
+    }
+  }
+}

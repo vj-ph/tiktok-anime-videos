@@ -27,6 +27,7 @@ exports/
 
 # Generated delivery media; keep reference audio and source images trackable
 *.mp4
+*.MP4
 *.m4v
 *.mov
 *.mkv

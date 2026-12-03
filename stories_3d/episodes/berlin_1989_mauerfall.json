@@ -1,0 +1,252 @@
+{
+  "id": "berlin_1989_mauerfall",
+  "title": "9. November 1989 · Die Nacht, als die Mauer fiel",
+  "subtitle": "Deutsche Geschichte & Wortschatz (A2–B1)",
+  "language": "de",
+  "fps": 24,
+  "intro_seconds": 0.4,
+  "outro_seconds": 0.8,
+  "speech_tempo": 1.0,
+  "music_gain": 0.085,
+  "voice_root": "../../../shared-voices/gemini_3.8_flash_tts/german",
+  "reference_text_file": "text.txt",
+  "reference_text_sha256": "6c357280a47fa5735bc262e5d3ae018076a2552753017f8950800888c90c281f",
+  "cast": {
+    "narrator": {
+      "label": "Erzählerin",
+      "voice_file": "elderly_female.wav",
+      "sha256": "923785e6a0a6432ff1724f008dcf77c5e6e6e8d04c2e8e4a42b06c25fc800b5d"
+    },
+    "hanna": {
+      "label": "Hanna",
+      "voice_file": "young_female.wav",
+      "sha256": "721720517e6557e716567896308de592811a6ebc7a5816573fd70b13d680afdd"
+    },
+    "lukas": {
+      "label": "Lukas",
+      "voice_file": "young_male.wav",
+      "sha256": "028e3d99d7d75a1a2dbb986155ac6a98c2d503014274cf8f791b4493f79217a4"
+    },
+    "guard": {
+      "label": "Grenzoffizier",
+      "voice_file": "middle_male.wav",
+      "sha256": "9e61d2685c52f236b18bebc84b0daa1628460e33a62f1775972400a82f481526"
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "unverzueglich",
+      "term": "unverzüglich",
+      "part_of_speech": "Adverb",
+      "meaning_de": "sofort, direkt und ohne jede Wartezeit",
+      "meaning_en": "immediately / without delay",
+      "example": "„Wir dürfen ab sofort reisen, unverzüglich!“",
+      "match_tokens": ["unverzüglich"]
+    },
+    {
+      "id": "grenzuebergang",
+      "term": "der Grenzübergang",
+      "part_of_speech": "Nomen · Plural: die Grenzübergänge",
+      "meaning_de": "offizielle Stelle, an der man über eine Grenze geht",
+      "meaning_en": "border crossing / checkpoint",
+      "example": "„Wir gehen direkt zum Grenzübergang!“",
+      "match_tokens": ["Grenzübergang"]
+    },
+    {
+      "id": "friedlich",
+      "term": "friedlich",
+      "part_of_speech": "Adjektiv / Adverb",
+      "meaning_de": "ruhig, ohne Gewalt und ohne Waffen",
+      "meaning_en": "peaceful / peacefully",
+      "example": "„Hier bleibt alles friedlich.“",
+      "match_tokens": ["friedlich"]
+    },
+    {
+      "id": "mauer_fiel",
+      "term": "die Mauer fiel",
+      "part_of_speech": "Ausdruck · Nomen: der Mauerfall",
+      "meaning_de": "die geschlossene Grenze in Berlin wurde geöffnet",
+      "meaning_en": "the Wall fell (border opened, Nov 9, 1989)",
+      "example": "„Nach 28 Jahren fiel die Mauer!“",
+      "match_tokens": ["fiel", "die", "Mauer"]
+    }
+  ],
+  "turns": [
+    {
+      "id": "t01_intro",
+      "section": "story",
+      "scene": "living_wide",
+      "speaker": "narrator",
+      "name": "Erzählerin",
+      "hud_meta": "OST-BERLIN · 9. NOV. 1989 · 18:57 UHR",
+      "hud_title": "Ein Satz im Fernsehen verändert alles.",
+      "hud_urgent": false,
+      "text": "Ostberlin, am neunten November neunzehnhundertneunundachtzig. Im Fernsehen läuft live eine Pressekonferenz.",
+      "pause_after": 0.55,
+      "sfx": [
+        {"asset": "tv_static", "offset": 0.0, "duration": 2.4, "gain": 0.14}
+      ]
+    },
+    {
+      "id": "t02_hanna_tv",
+      "section": "story",
+      "scene": "living_closeup",
+      "speaker": "hanna",
+      "name": "Hanna",
+      "hud_meta": "OST-BERLIN · WOHNZIMMER · 19:02 UHR",
+      "hud_title": "Reisefreiheit — ab sofort?",
+      "hud_urgent": false,
+      "highlight_vocab": "unverzueglich",
+      "text": "Lukas, hast du das gehört? Wir dürfen ab sofort reisen, unverzüglich!",
+      "pause_after": 0.45,
+      "sfx": [
+        {"asset": "vocab_chime", "on_vocab": true, "gain": 0.22}
+      ]
+    },
+    {
+      "id": "t03_lukas_go",
+      "section": "story",
+      "scene": "living_closeup",
+      "speaker": "lukas",
+      "name": "Lukas",
+      "hud_meta": "OST-BERLIN · WOHNZIMMER · 19:03 UHR",
+      "hud_title": "Aufbruch zur Grenze.",
+      "hud_urgent": false,
+      "highlight_vocab": "grenzuebergang",
+      "text": "Unglaublich! Komm, wir gehen direkt zum Grenzübergang an der Bornholmer Straße!",
+      "pause_after": 0.7,
+      "sfx": [
+        {"asset": "vocab_chime", "on_vocab": true, "gain": 0.22}
+      ]
+    },
+    {
+      "id": "t04_guard_wait",
+      "section": "story",
+      "scene": "border_wide",
+      "speaker": "guard",
+      "name": "Grenzoffizier",
+      "hud_meta": "BORNHOLMER STRASSE · 21:30 UHR",
+      "hud_title": "Tausende warten vor dem Schlagbaum.",
+      "hud_urgent": true,
+      "text": "Bitte bleiben Sie zurück! Tausende Menschen stehen vor dem Tor, und wir haben noch keinen Befehl.",
+      "pause_after": 0.5,
+      "sfx": [
+        {"asset": "night_wind", "offset": -0.2, "duration": 3.0, "gain": 0.16},
+        {"asset": "crowd_murmur", "offset": 0.0, "duration": 5.5, "gain": 0.16}
+      ]
+    },
+    {
+      "id": "t05_hanna_peaceful",
+      "section": "story",
+      "scene": "border_guard",
+      "speaker": "hanna",
+      "name": "Hanna",
+      "hud_meta": "GRENZKONTROLLE · 22:45 UHR",
+      "hud_title": "Keine Gewalt, nur Hoffnung.",
+      "hud_urgent": false,
+      "highlight_vocab": "friedlich",
+      "text": "Lassen Sie uns bitte durch! Wir haben keine Waffen, hier bleibt alles friedlich.",
+      "pause_after": 0.6,
+      "sfx": [
+        {"asset": "crowd_murmur", "offset": 0.0, "duration": 4.5, "gain": 0.13},
+        {"asset": "vocab_chime", "on_vocab": true, "gain": 0.22}
+      ]
+    },
+    {
+      "id": "t06_guard_open",
+      "section": "story",
+      "scene": "border_open",
+      "speaker": "guard",
+      "name": "Grenzoffizier",
+      "hud_meta": "BORNHOLMER STRASSE · 23:30 UHR",
+      "hud_title": "Das Tor nach West-Berlin geht auf!",
+      "hud_urgent": true,
+      "text": "Es geht nicht mehr anders. Wir machen den Schlagbaum jetzt auf!",
+      "pause_after": 0.85,
+      "sfx": [
+        {"asset": "barrier_open", "offset": 1.6, "duration": 1.7, "gain": 0.34}
+      ]
+    },
+    {
+      "id": "t07_wall_fell",
+      "section": "story",
+      "scene": "border_open_celebrate",
+      "speaker": "narrator",
+      "name": "Erzählerin",
+      "hud_meta": "BERLIN · 23:32 UHR · HISTORISCHE NACHT",
+      "hud_title": "Ost und West umarmen sich.",
+      "hud_urgent": false,
+      "highlight_vocab": "mauer_fiel",
+      "text": "Um halb zwölf hebt sich die Schranke. Nach achtundzwanzig Jahren fiel die Mauer!",
+      "pause_after": 1.0,
+      "sfx": [
+        {"asset": "crowd_cheer", "offset": 0.2, "duration": 6.2, "gain": 0.20},
+        {"asset": "vocab_chime", "on_vocab": true, "gain": 0.24}
+      ]
+    },
+    {
+      "id": "t08_vocab_1",
+      "section": "vocab",
+      "scene": "vocab_card",
+      "vocab_index": 0,
+      "speaker": "narrator",
+      "name": "Wortschatz · 1 / 4",
+      "hud_meta": "WORTSCHATZ & AUSDRÜCKE · 1 VON 4",
+      "hud_title": "Wichtige Wörter aus der Geschichte",
+      "hud_urgent": false,
+      "text": "Lernen wir vier Ausdrücke aus der Geschichte! Erstens: unverzüglich. Das heißt sofort und ohne Wartezeit, ein wichtiges Wort in deutschen Briefen.",
+      "pause_after": 0.55,
+      "sfx": [
+        {"asset": "vocab_chime", "offset": 0.0, "duration": 1.5, "gain": 0.20}
+      ]
+    },
+    {
+      "id": "t09_vocab_2",
+      "section": "vocab",
+      "scene": "vocab_card",
+      "vocab_index": 1,
+      "speaker": "narrator",
+      "name": "Wortschatz · 2 / 4",
+      "hud_meta": "WORTSCHATZ & AUSDRÜCKE · 2 VON 4",
+      "hud_title": "Wichtige Wörter aus der Geschichte",
+      "hud_urgent": false,
+      "text": "Zweitens: der Grenzübergang. Das ist die offizielle Stelle, an der man von einem Teil über die Grenze in den anderen geht.",
+      "pause_after": 0.55,
+      "sfx": [
+        {"asset": "vocab_chime", "offset": 0.0, "duration": 1.5, "gain": 0.18}
+      ]
+    },
+    {
+      "id": "t10_vocab_3",
+      "section": "vocab",
+      "scene": "vocab_card",
+      "vocab_index": 2,
+      "speaker": "narrator",
+      "name": "Wortschatz · 3 / 4",
+      "hud_meta": "WORTSCHATZ & AUSDRÜCKE · 3 VON 4",
+      "hud_title": "Wichtige Wörter aus der Geschichte",
+      "hud_urgent": false,
+      "text": "Drittens: friedlich. Es bedeutet ruhig und ohne Gewalt, genau wie die Friedliche Revolution in Ostdeutschland.",
+      "pause_after": 0.55,
+      "sfx": [
+        {"asset": "vocab_chime", "offset": 0.0, "duration": 1.5, "gain": 0.18}
+      ]
+    },
+    {
+      "id": "t11_vocab_4",
+      "section": "vocab",
+      "scene": "vocab_card",
+      "vocab_index": 3,
+      "speaker": "narrator",
+      "name": "Wortschatz · 4 / 4",
+      "hud_meta": "WORTSCHATZ & AUSDRÜCKE · 4 VON 4",
+      "hud_title": "Wichtige Wörter aus der Geschichte",
+      "hud_urgent": false,
+      "text": "Und viertens: die Mauer fiel. Die geschlossene Grenze war plötzlich offen, ein Wendepunkt für ganz Deutschland.",
+      "pause_after": 0.8,
+      "sfx": [
+        {"asset": "vocab_chime", "offset": 0.0, "duration": 1.5, "gain": 0.18}
+      ]
+    }
+  ]
+}

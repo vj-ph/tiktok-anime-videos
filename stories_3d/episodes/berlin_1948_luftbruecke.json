@@ -1,0 +1,446 @@
+{
+  "id": "berlin_1948_luftbruecke",
+  "world": "berlin_1948_luftbruecke",
+  "title": "Dezember 1948 · Schokolade vom Himmel",
+  "subtitle": "Berliner Luftbrücke & Wortschatz (A2–B2)",
+  "cover": {
+    "kicker": "DEUTSCHE GESCHICHTE · 3D",
+    "date_badge": "DEZEMBER 1948 · BERLIN",
+    "headline_line1": "SCHOKOLADE",
+    "headline_line2": "VOM HIMMEL",
+    "subline": "Berliner Luftbrücke + 9 Wörter über B1",
+    "pills": ["A2–B2 Wortschatz", "Deutsch Kompass"]
+  },
+  "language": "de",
+  "fps": 24,
+  "intro_seconds": 0.4,
+  "outro_seconds": 0.8,
+  "speech_tempo": 1.0,
+  "music_gain": 0.082,
+  "voice_root": "../../../shared-voices/gemini_3.8_flash_tts/german",
+  "reference_text_file": "text.txt",
+  "reference_text_sha256": "6c357280a47fa5735bc262e5d3ae018076a2552753017f8950800888c90c281f",
+  "cast": {
+    "narrator": {
+      "label": "Erzählerin",
+      "voice_file": "elderly_female.wav",
+      "sha256": "923785e6a0a6432ff1724f008dcf77c5e6e6e8d04c2e8e4a42b06c25fc800b5d"
+    },
+    "irma": {
+      "label": "Mutter Irma",
+      "voice_file": "middle_female.wav",
+      "sha256": "791c8108a4948eb1d279f3bb4b2b7bcfef0f8eadbd821963ec5829a5eead51c5"
+    },
+    "jonas": {
+      "label": "Jonas",
+      "voice_file": "young_male.wav",
+      "sha256": "028e3d99d7d75a1a2dbb986155ac6a98c2d503014274cf8f791b4493f79217a4"
+    },
+    "lotte": {
+      "label": "Lotte",
+      "voice_file": "young_female.wav",
+      "sha256": "721720517e6557e716567896308de592811a6ebc7a5816573fd70b13d680afdd"
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "blockade",
+      "term": "die Blockade",
+      "level": "B2",
+      "part_of_speech": "Nomen · Plural: die Blockaden",
+      "meaning_de": "vollständige Absperrung aller Wege in eine Stadt",
+      "meaning_en": "blockade",
+      "example": "„Wegen der Blockade kommt kein Zug mehr nach West-Berlin.“",
+      "match_tokens": ["Blockade"]
+    },
+    {
+      "id": "luftbruecke",
+      "term": "die Luftbrücke",
+      "level": "B2",
+      "part_of_speech": "Nomen · Plural: die Luftbrücken",
+      "meaning_de": "regelmäßige Versorgung einer Stadt mit Flugzeugen",
+      "meaning_en": "airlift",
+      "example": "„Über die Luftbrücke fliegen die Alliierten Kohle und Essen ein.“",
+      "match_tokens": ["Luftbrücke"]
+    },
+    {
+      "id": "alliierten",
+      "term": "die Alliierten",
+      "level": "B2",
+      "part_of_speech": "Nomen (Plural)",
+      "meaning_de": "verbündete Staaten nach dem Zweiten Weltkrieg",
+      "meaning_en": "the Allies",
+      "example": "„Piloten der Alliierten helfen über zwei Millionen Menschen.“",
+      "match_tokens": ["Alliierten"]
+    },
+    {
+      "id": "landeanflug",
+      "term": "der Landeanflug",
+      "level": "B2",
+      "part_of_speech": "Nomen · Plural: die Landeanflüge",
+      "meaning_de": "letzter Flugabschnitt kurz vor der Landung",
+      "meaning_en": "landing approach",
+      "example": "„Im Landeanflug wackelt der Pilot mit den Flügeln!“",
+      "match_tokens": ["Landeanflug"]
+    },
+    {
+      "id": "fallschirm",
+      "term": "der Fallschirm",
+      "level": "B1+",
+      "part_of_speech": "Nomen · Plural: die Fallschirme",
+      "meaning_de": "Tuchschirm, mit dem etwas langsam zu Boden schwebt",
+      "meaning_en": "parachute",
+      "example": "„Kleine Fallschirme aus Taschentüchern schweben herab.“",
+      "match_tokens": ["Fallschirme"]
+    },
+    {
+      "id": "versorgung",
+      "term": "die Versorgung",
+      "level": "B2",
+      "part_of_speech": "Nomen (Singular)",
+      "meaning_de": "Bereitstellung von Essen, Strom, Kohle und Medizin",
+      "meaning_en": "supply / provision",
+      "example": "„Sie riskieren ihr Leben für unsere Versorgung.“",
+      "match_tokens": ["Versorgung"]
+    },
+    {
+      "id": "durchhalten",
+      "term": "durchhalten",
+      "level": "B1+",
+      "part_of_speech": "Verb (trennbar)",
+      "meaning_de": "trotz Kälte und Schwierigkeiten nicht aufgeben",
+      "meaning_en": "to persevere / hold out",
+      "example": "„Niemand weiß, wie lange Berlin noch durchhalten muss.“",
+      "match_tokens": ["durchhalten"]
+    },
+    {
+      "id": "solidaritaet",
+      "term": "die Solidarität",
+      "level": "B2",
+      "part_of_speech": "Nomen (Singular)",
+      "meaning_de": "Zusammenhalt und gegenseitige Hilfe in schweren Zeiten",
+      "meaning_en": "solidarity",
+      "example": "„Diese Solidarität aus der Luft verändert alles.“",
+      "match_tokens": ["Solidarität"]
+    },
+    {
+      "id": "rosinenbomber",
+      "term": "der Rosinenbomber",
+      "level": "B2",
+      "part_of_speech": "Historischer Begriff · Plural: die Rosinenbomber",
+      "meaning_de": "liebevoller Berliner Name für die Süßigkeiten-Flugzeuge",
+      "meaning_en": "Candy Bomber (Berlin Airlift plane)",
+      "example": "„Die Berliner nannten die Flugzeuge liebevoll Rosinenbomber.“",
+      "match_tokens": ["Rosinenbomber"]
+    }
+  ],
+  "vocab_slides": [
+    {
+      "title": "Wortschatz · Teil 1 / 3",
+      "items": ["blockade", "luftbruecke", "alliierten"]
+    },
+    {
+      "title": "Wortschatz · Teil 2 / 3",
+      "items": ["landeanflug", "fallschirm", "versorgung"]
+    },
+    {
+      "title": "Wortschatz · Teil 3 / 3",
+      "items": ["durchhalten", "solidaritaet", "rosinenbomber"]
+    }
+  ],
+  "cta": {
+    "badge": "DEUTSCH KOMPASS · KANAL ABONNIEREN",
+    "headline": "Mehr Deutsch & Geschichte erleben!",
+    "subheadline": "A2–B2 Wortschatz · Kultur · echte Geschichten",
+    "follow_label": "＋ Folgen",
+    "subscribe_label": "Abonnieren"
+  },
+  "book_promo": {
+    "cover": "assets/book_b1_cover.jpg",
+    "strip_kicker": "MEHR GESCHICHTEN IM BUCH",
+    "strip_title": "Learn German with Modern History Stories – B1",
+    "strip_amazon": "Amazon: Link in Bio / Beschreibung",
+    "badge": "NEU AUF AMAZON · B1 EDITION",
+    "title": "Learn German with Modern History Stories – B1",
+    "highlights": [
+      "25 B1-Kurzgeschichten (1945–heute)",
+      "326 Vokabeln · Fragen · Karten"
+    ],
+    "amazon_label": "Auf Amazon · Link in Bio / Beschreibung"
+  },
+  "turns": [
+    {
+      "id": "t01_kitchen_blockade",
+      "section": "story",
+      "scene": "kitchen_blockade",
+      "speaker": "narrator",
+      "name": "Erzählerin",
+      "hud_meta": "BERLIN-NEUKÖLLN · DEZEMBER 1948 · KÜCHE",
+      "hud_title": "Kein Strom, kaum Kohle — West-Berlin ist eingeschlossen.",
+      "hud_urgent": false,
+      "highlight_vocabs": ["blockade"],
+      "text": "Dezember neunzehnhundertachtundvierzig in Westberlin. Wegen der Blockade kommt kein Zug mit Kohle oder Essen mehr in die Stadt.",
+      "display_replacements": [
+        {"spoken": ["neunzehnhundertachtundvierzig"], "display": ["1948"]},
+        {"spoken": ["Westberlin."], "display": ["West-Berlin."]}
+      ],
+      "pause_after": 0.9,
+      "sfx": [
+        {"asset": "night_wind", "offset": 0.0, "duration": 3.5, "gain": 0.11},
+        {"asset": "vocab_chime", "on_vocab": "blockade", "gain": 0.20}
+      ]
+    },
+    {
+      "id": "t02_irma_luftbruecke",
+      "section": "story",
+      "scene": "kitchen_irma",
+      "speaker": "irma",
+      "name": "Mutter Irma",
+      "hud_meta": "BERLIN-NEUKÖLLN · BEI KERZENLICHT",
+      "hud_title": "Kartoffelsuppe im Wintermantel.",
+      "hud_urgent": false,
+      "highlight_vocabs": ["luftbruecke", "alliierten"],
+      "text": "Hörst du die Motoren, Jonas? Über die Luftbrücke versorgen die Alliierten unsere Stadt Tag und Nacht.",
+      "pause_after": 1.0,
+      "sfx": [
+        {"asset": "plane_transport", "clip_start": 4.0, "offset": 0.0, "duration": 5.2, "gain": 0.11},
+        {"asset": "vocab_chime", "on_vocab": "luftbruecke", "gain": 0.20}
+      ]
+    },
+    {
+      "id": "t03_lotte_fence",
+      "section": "story",
+      "scene": "airfield_fence",
+      "speaker": "lotte",
+      "name": "Lotte",
+      "hud_meta": "FLUGHAFEN TEMPELHOF · AM ZAUN",
+      "hud_title": "Warten im eisigen Dezembernebel.",
+      "hud_urgent": false,
+      "text": "Es ist so neblig heute, Jonas. Vielleicht fliegt der Pilot bei diesem Wetter gar nicht!",
+      "pause_after": 0.75,
+      "sfx": [
+        {"asset": "night_wind", "offset": 0.0, "duration": 3.6, "gain": 0.15},
+        {"asset": "crowd_steps", "clip_start": 2.0, "offset": 0.1, "duration": 3.5, "gain": 0.08}
+      ]
+    },
+    {
+      "id": "t04_jonas_wings",
+      "section": "story",
+      "scene": "airfield_plane",
+      "speaker": "jonas",
+      "name": "Jonas",
+      "hud_meta": "FLUGHAFEN TEMPELHOF · LANDEANFLUG",
+      "hud_title": "Schau nach oben — Onkel Wackelflügel!",
+      "hud_urgent": true,
+      "highlight_vocabs": ["landeanflug"],
+      "text": "Schau nach oben! Im Landeanflug wackelt er mit den Flügeln! Das ist Onkel Wackelflügel!",
+      "pause_after": 0.9,
+      "sfx": [
+        {"asset": "plane_vintage", "clip_start": 2.0, "offset": 0.0, "duration": 5.0, "gain": 0.24},
+        {"asset": "vocab_chime", "on_vocab": "landeanflug", "gain": 0.22}
+      ]
+    },
+    {
+      "id": "t05_parachutes_drop",
+      "section": "story",
+      "scene": "airfield_drop",
+      "speaker": "narrator",
+      "name": "Erzählerin",
+      "hud_meta": "FLUGHAFEN TEMPELHOF · SCHOKOLADE VOM HIMMEL",
+      "hud_title": "Weiße Taschentücher schweben über den Zaun!",
+      "hud_urgent": false,
+      "highlight_vocabs": ["fallschirm"],
+      "text": "Sofort öffnen sich zwölf kleine Fallschirme aus weißen Taschentüchern und schweben mit Schokolade über den Zaun.",
+      "display_replacements": [
+        {"spoken": ["zwölf"], "display": ["12"]}
+      ],
+      "pause_after": 1.0,
+      "sfx": [
+        {"asset": "crowd_cheer", "offset": 0.6, "duration": 4.5, "gain": 0.16},
+        {"asset": "vocab_chime", "on_vocab": "fallschirm", "gain": 0.22}
+      ]
+    },
+    {
+      "id": "t06_jonas_share",
+      "section": "story",
+      "scene": "pov_chocolate",
+      "speaker": "jonas",
+      "name": "Jonas",
+      "hud_meta": "AUF DER WIESE · EINE TAFEL FÜR ZWEI",
+      "hud_title": "Jonas teilt seinen Fang mit Lotte.",
+      "hud_urgent": false,
+      "text": "Hier, Lotte, die Hälfte ist für dich! Und das weiße Taschentuch kannst du deiner Mutter mitbringen.",
+      "pause_after": 1.0,
+      "sfx": [
+        {"asset": "night_wind", "offset": 0.0, "duration": 3.0, "gain": 0.08}
+      ]
+    },
+    {
+      "id": "t07_irma_wonder",
+      "section": "story",
+      "scene": "kitchen_lamp_on",
+      "speaker": "irma",
+      "name": "Mutter Irma",
+      "hud_meta": "BERLIN-NEUKÖLLN · 21:00 UHR · DAS LICHT GEHT AN",
+      "hud_title": "Vor vier Jahren Bomben — heute Freunde.",
+      "hud_urgent": false,
+      "highlight_vocabs": ["versorgung"],
+      "text": "Vor vier Jahren fielen hier noch Bomben. Und heute riskieren fremde Piloten ihr Leben für unsere Versorgung.",
+      "pause_after": 1.1,
+      "sfx": [
+        {"asset": "vocab_chime", "on_vocab": "versorgung", "gain": 0.22}
+      ]
+    },
+    {
+      "id": "t08_solidarity_close",
+      "section": "story",
+      "scene": "kitchen_window_plane",
+      "speaker": "narrator",
+      "name": "Erzählerin",
+      "hud_meta": "BERLIN · WINTER 1948/49 · HOFFNUNG",
+      "hud_title": "Aus früheren Feinden werden Freunde.",
+      "hud_urgent": false,
+      "highlight_vocabs": ["durchhalten", "solidaritaet"],
+      "text": "Niemand wusste, wie lange Berlin noch durchhalten musste. Doch diese Solidarität aus der Luft veränderte alles.",
+      "pause_after": 1.1,
+      "sfx": [
+        {"asset": "plane_transport", "clip_start": 14.0, "offset": 0.0, "duration": 4.8, "gain": 0.11},
+        {"asset": "vocab_chime", "on_vocab": "solidaritaet", "gain": 0.22}
+      ]
+    },
+    {
+      "id": "t09_history_1",
+      "section": "history",
+      "scene": "history_overview",
+      "speaker": "narrator",
+      "name": "Historischer Hintergrund · 1 / 2",
+      "hud_meta": "HISTORISCHER HINTERGRUND · 1948–1949",
+      "hud_title": "Die Berliner Luftbrücke",
+      "hud_urgent": false,
+      "history_facts": [
+        "24. Juni 1948 – 12. Mai 1949: Sowjetische Berlin-Blockade",
+        "278.000 Flüge brachten über 2 Mio. Tonnen Kohle & Essen"
+      ],
+      "text": "Hintergrund: Von Juni neunzehnhundertachtundvierzig bis Mai neunzehnhundertneunundvierzig versorgte die Berliner Luftbrücke über zwei Millionen Menschen mit rund zweihundertachtundsiebzigtausend Flügen.",
+      "display_replacements": [
+        {"spoken": ["neunzehnhundertachtundvierzig"], "display": ["1948"]},
+        {"spoken": ["neunzehnhundertneunundvierzig"], "display": ["1949"]},
+        {"spoken": ["zwei", "Millionen"], "display": ["2", "Mio."]},
+        {"spoken": ["zweihundertachtundsiebzigtausend"], "display": ["278.000"]}
+      ],
+      "pause_after": 0.9,
+      "sfx": []
+    },
+    {
+      "id": "t10_history_2",
+      "section": "history",
+      "scene": "history_overview",
+      "speaker": "narrator",
+      "name": "Historischer Hintergrund · 2 / 2",
+      "hud_meta": "HISTORISCHER HINTERGRUND · OPERATION LITTLE VITTLES",
+      "hud_title": "Warum hießen sie „Rosinenbomber“?",
+      "hud_urgent": false,
+      "history_facts": [
+        "US-Pilot Gail Halvorsen warf Süßigkeiten an Taschentüchern ab",
+        "Über 20 Tonnen Schokolade & Kaugummi für Berliner Kinder"
+      ],
+      "highlight_vocabs": ["rosinenbomber"],
+      "text": "Pilot Gail Halvorsen warf Süßigkeiten an kleinen Fallschirmen ab. Deshalb nannten die Berliner die Flugzeuge liebevoll Rosinenbomber.",
+      "pause_after": 2.6,
+      "sfx": [
+        {"asset": "vocab_chime", "on_vocab": "rosinenbomber", "gain": 0.22}
+      ]
+    },
+    {
+      "id": "t11_vocab_slide_1",
+      "section": "vocab",
+      "scene": "vocab_card",
+      "slide_index": 0,
+      "speaker": "narrator",
+      "name": "Wortschatz · 1 / 3",
+      "hud_meta": "WORTSCHATZ & AUSDRÜCKE · TEIL 1 VON 3",
+      "hud_title": "Wichtige Wörter über B1 verstehen",
+      "hud_urgent": false,
+      "text": "Wortschatz Teil eins: Die Blockade ist die Absperrung aller Wege. Die Luftbrücke versorgt eine Stadt per Flugzeug, und die Alliierten waren die verbündeten Westmächte.",
+      "display_replacements": [
+        {"spoken": ["eins:"], "display": ["1:"]}
+      ],
+      "pause_after": 0.8,
+      "sfx": [
+        {"asset": "vocab_chime", "offset": 0.0, "duration": 1.4, "gain": 0.18}
+      ]
+    },
+    {
+      "id": "t12_vocab_slide_2",
+      "section": "vocab",
+      "scene": "vocab_card",
+      "slide_index": 1,
+      "speaker": "narrator",
+      "name": "Wortschatz · 2 / 3",
+      "hud_meta": "WORTSCHATZ & AUSDRÜCKE · TEIL 2 VON 3",
+      "hud_title": "Wichtige Wörter über B1 verstehen",
+      "hud_urgent": false,
+      "text": "Teil zwei: Der Landeanflug ist die letzte Phase vor der Landung. Der Fallschirm lässt Dinge sanft schweben, und die Versorgung meint Essen, Kohle und Strom.",
+      "display_replacements": [
+        {"spoken": ["zwei:"], "display": ["2:"]}
+      ],
+      "pause_after": 0.8,
+      "sfx": [
+        {"asset": "vocab_chime", "offset": 0.0, "duration": 1.4, "gain": 0.18}
+      ]
+    },
+    {
+      "id": "t13_vocab_slide_3",
+      "section": "vocab",
+      "scene": "vocab_card",
+      "slide_index": 2,
+      "speaker": "narrator",
+      "name": "Wortschatz · 3 / 3",
+      "hud_meta": "WORTSCHATZ & AUSDRÜCKE · TEIL 3 VON 3",
+      "hud_title": "Wichtige Wörter über B1 verstehen",
+      "hud_urgent": false,
+      "text": "Teil drei: Durchhalten heißt nicht aufgeben. Solidarität bedeutet Zusammenhalt in schweren Zeiten, und Rosinenbomber hießen die Süßigkeitenflugzeuge.",
+      "display_replacements": [
+        {"spoken": ["drei:"], "display": ["3:"]}
+      ],
+      "pause_after": 0.8,
+      "sfx": [
+        {"asset": "vocab_chime", "offset": 0.0, "duration": 1.4, "gain": 0.18}
+      ]
+    },
+    {
+      "id": "t14_cta",
+      "section": "cta",
+      "scene": "cta_celebrate",
+      "speaker": "narrator",
+      "name": "Deutsch Kompass",
+      "hud_meta": "DEUTSCH KOMPASS · DEUTSCH & GESCHICHTE",
+      "hud_title": "Lerne mit echten Geschichten weiter!",
+      "hud_urgent": false,
+      "text": "Hat dir diese Geschichte gefallen? Folge uns und abonniere unseren Kanal für mehr Deutsch, Kultur und echte Geschichte!",
+      "pause_after": 0.9,
+      "sfx": [
+        {"asset": "vocab_chime", "offset": 0.05, "duration": 1.5, "gain": 0.22}
+      ]
+    },
+    {
+      "id": "t15_book_promo",
+      "section": "book_promo",
+      "scene": "cta_celebrate",
+      "speaker": "narrator",
+      "name": "Deutsch Kompass · Buch",
+      "hud_meta": "DEUTSCH KOMPASS · NEU AUF AMAZON",
+      "hud_title": "Lies 25 Geschichten auf B1-Niveau!",
+      "hud_urgent": false,
+      "text": "Willst du noch mehr deutsche Geschichte auf B eins Niveau lesen? Unser Buch mit fünfundzwanzig Kurzgeschichten, Wortschatz und Übungen gibt es jetzt auf Amazon! Den Link findest du in der Beschreibung oder in der Bio.",
+      "display_replacements": [
+        {"spoken": ["B", "eins", "Niveau"], "display": ["B1-Niveau"]},
+        {"spoken": ["fünfundzwanzig"], "display": ["25"]}
+      ],
+      "pause_after": 1.0,
+      "sfx": [
+        {"asset": "vocab_chime", "offset": 0.05, "duration": 1.5, "gain": 0.20}
+      ]
+    }
+  ]
+}
