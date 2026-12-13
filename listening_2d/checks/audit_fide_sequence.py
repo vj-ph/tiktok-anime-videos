@@ -19,9 +19,12 @@ def compare_sequence(timeline):
     silence("opening_padding", "title", .5)
     speech("setup")
     speech("a2_instruction")
+    context_ids = [e["id"][8:] for e in timeline["events"] if e["id"].startswith("context_")]
+    a2_ids = tuple(context_ids[:2]) if len(context_ids) >= 4 else ("a2_sbb", "a2_tram")
+    b1_ids = tuple(context_ids[2:4]) if len(context_ids) >= 4 else ("b1_verwaltung", "b1_nachbarn")
     for level, situation_ids, first in (
-            ("A2", ("a2_sbb", "a2_tram"), 7),
-            ("B1", ("b1_verwaltung", "b1_nachbarn"), 13)):
+            ("A2", a2_ids, 7),
+            ("B1", b1_ids, 13)):
         if level == "B1":
             speech("transition")
             speech("b1_instruction")

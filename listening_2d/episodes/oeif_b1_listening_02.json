@@ -1,0 +1,285 @@
+{
+  "id": "oeif_b1_listening_02",
+  "status": "Revised after independent Claude Sonnet 5.5 review.",
+  "revision": {
+    "date": "2026-12-03",
+    "intent": "Fresh December 2026 B1 episode adapting Übungstest 2 task structure with new Austrian everyday scenarios, names, numbers, and plausible distractors."
+  },
+  "title": "ÖIF B1 Hören – Unabhängige Prüfungssimulation",
+  "instruction_template": "../instruction_templates.json",
+  "source": {
+    "book": "../../../german_exam_books/b1/listening_oeif/book_no_toc.md",
+    "book_sha256": "e768194e43dd853ba809d485e0590ab8b83e06357fea9ef8ae7055d67731e3d8",
+    "reference_section": "Übungstest 2",
+    "reference_lines": [1224, 1378],
+    "use": "Four-part task structure and B1 listening skills only. Independently written Austrian scenarios, questions, distractors and recordings."
+  },
+  "promotion": {
+    "amazon_url": "https://amzn.eu/d/09gWva0w",
+    "cover_source": "../../../german_exam_books/b1/listening_oeif/oeif_b1_hoeren.jpg",
+    "cover_sha256": "a556544413e4b58367755248a47c709f8b120dfa1b8a5fdc3ba61a7e33f39605",
+    "youtube_label": "Amazon: Link in der Beschreibung 👇",
+    "social_label": "Amazon: Link in der Bio 👇",
+    "cta": "Mehr Hörübungen, Transkripte und Erklärungen finden Sie im Buch. Den Amazon-Link finden Sie in der Beschreibung oder in der Bio."
+  },
+  "audio": {
+    "atempo": 0.8,
+    "background_music": false,
+    "background_ambience": false
+  },
+  "timing": {
+    "reference": "../../.github/skills/oeif-b1-listening-video-gen/SKILL.md",
+    "approximate_12_second_pauses": "Use 12 seconds in this draft; retain user-supplied approximate provenance.",
+    "duration_seconds": null
+  },
+  "mode": "Guided listening practice with separate three-second answer reveals.",
+  "answer_reveal_seconds": 3,
+  "sections": [
+    {
+      "part": 1,
+      "example": {
+        "question": "Wo findet die Beratung heute statt?",
+        "options": {"a": "Im Erdgeschoss.", "b": "Im zweiten Stock.", "c": "Nur am Telefon."},
+        "answer": "b",
+        "recording": [{"speaker": "service_female", "text": "Grüß Gott im Gemeindezentrum. Unser Beratungsraum im Erdgeschoss wird heute neu ausgemalt. Wenn Sie eine Auskunft zu unseren Kursen brauchen, kommen Sie bitte in den zweiten Stock, Zimmer zwölf. Morgen sind wir wieder wie gewohnt unten für Sie da."}]
+      },
+      "tasks": [
+        {
+          "number": 1,
+          "question": "Was muss Herr Bauer noch erledigen?",
+          "options": {"a": "Einen neuen Termin vereinbaren.", "b": "Seinen Reisepass abholen.", "c": "Eine Bestätigung nachreichen."},
+          "answer": "c",
+          "explanation": "Für seinen Antrag fehlt noch die aktuelle Meldebestätigung, die er bis Donnerstag nachreichen muss.",
+          "recording": [{"speaker": "service_female", "text": "Guten Tag Herr Bauer, hier ist der Magistrat Graz. Wir haben Ihren Antrag auf Wohnbeihilfe geprüft. Ihr Reisepass liegt uns bereits als Kopie vor, und ein persönlicher Termin ist nicht mehr nötig. Es fehlt jedoch noch eine aktuelle Meldebestätigung. Bitte schicken Sie uns diese bis Donnerstag per E-Mail und geben Sie unbedingt Ihre Aktenzahl an."}]
+        },
+        {
+          "number": 2,
+          "question": "Welche Telefonnummer wird für Rückfragen genannt?",
+          "options": {"a": "0316 55 29 10", "b": "0316 55 92 10", "c": "0316 52 29 10"},
+          "answer": "a",
+          "explanation": "Die Telefonnummer für Rückfragen wird klar als 0316 55 29 10 wiederholt.",
+          "recording": [{"speaker": "announcement_male", "text": "Liebe Gäste, das Hallenbad Süd bleibt heute wegen Wartungsarbeiten an der Lüftung geschlossen. Bereits gekaufte Eintrittskarten behalten morgen ihre volle Gültigkeit. Teilnehmende der Schwimmkurse werden direkt von der Kassa informiert. Für dringende Rückfragen erreichen Sie uns unter null drei eins sechs, fünf fünf, zwei neun, eins null. Ich wiederhole: null drei eins sechs, fünf fünf, zwei neun, eins null."}]
+        },
+        {
+          "number": 3,
+          "question": "Worauf müssen sich die Fahrgäste einstellen?",
+          "options": {"a": "Auf eine längere Fahrzeit.", "b": "Auf einen Schienenersatzverkehr.", "c": "Auf den Kauf einer neuen Fahrkarte."},
+          "answer": "a",
+          "explanation": "Wegen Gleisarbeiten kommt es zu rund zwanzig Minuten Verspätung; der Zug fährt aber durch.",
+          "recording": [{"speaker": "announcement_male", "text": "Achtung auf Bahnsteig vier: Wegen kurzfristiger Gleisarbeiten vor Sankt Pölten verzögert sich die Weiterfahrt unseres Zuges Richtung Linz um voraussichtlich zwanzig Minuten. Ein Umstieg auf Busse ist nicht erforderlich, und alle Fahrkarten bleiben gültig. Bitte melden Sie sich beim Zugpersonal, falls Sie in Linz einen knappen Anschluss erreichen müssen."}]
+        },
+        {
+          "number": 4,
+          "question": "Warum ruft die Kursleiterin an?",
+          "options": {"a": "Der Unterrichtsraum wurde gewechselt.", "b": "Die heutige Stunde fällt aus.", "c": "Der Kurs beginnt früher als geplant."},
+          "answer": "b",
+          "explanation": "Frau Leitner hat eine starke Erkältung, weshalb der heutige Abendkurs ausfällt.",
+          "recording": [{"speaker": "service_female", "text": "Hallo, hier ist Frau Leitner vom Abendkurs Deutsch. Leider hat mich eine starke Erkältung erwischt, deshalb muss unser Unterricht heute Abend entfallen. Der Raum bleibt nächste Woche derselbe und auch die Uhrzeit ändert sich nicht. Schauen Sie sich bis dahin bitte die Lesetexte auf Seite achtunddreißig an."}]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "example": null,
+      "tasks": [
+        {
+          "number": 5,
+          "question": "Was findet am Samstag in der Kirchengasse statt?",
+          "options": {"a": "Ein Straßenfest.", "b": "Eine Sperrmüllsammlung.", "c": "Ein Flohmarkt in der Turnhalle."},
+          "answer": "a",
+          "explanation": "Die Gemeinde lädt am Samstag ab 13 Uhr zu einem Straßenfest in der Kirchengasse ein.",
+          "recording": [{"speaker": "radio_female", "text": "Am kommenden Samstag lädt die Gemeinde ab dreizehn Uhr zum großen Straßenfest in der Kirchengasse ein. Deshalb bleibt die Straße bereits ab elf Uhr für den gesamten Autoverkehr gesperrt. Neben Live-Musik gibt es einen Stand der örtlichen Bäckerei und Spielstationen für Kinder."}]
+        },
+        {
+          "number": 6,
+          "question": "Was meldet der Verkehrsfunk für die Westautobahn?",
+          "options": {"a": "Eine neue Baustelle bei Wien.", "b": "Stau nach einem Unfall.", "c": "Freie Fahrt Richtung Salzburg."},
+          "answer": "b",
+          "explanation": "Nach einem Unfall Richtung Salzburg staut es sich rund sechs Kilometer.",
+          "recording": [{"speaker": "radio_female", "text": "Hier noch eine aktuelle Verkehrsmeldung: Auf der A eins Richtung Salzburg hat sich vor wenigen Minuten ein Auffahrunfall ereignet. Der rechte Fahrstreifen ist blockiert, der Stau beträgt bereits sechs Kilometer. Wer Richtung Westen unterwegs ist, sollte mehr Zeit einplanen oder großräumig ausweichen."}]
+        },
+        {
+          "number": 7,
+          "question": "Was bietet der Gesundheitsdienst ab Montag an?",
+          "options": {"a": "Kostenlose Impfberatung ohne Termin.", "b": "Einen neuen Nachtdienst der Apotheken.", "c": "Verlängerte Öffnungszeiten am Sonntag."},
+          "answer": "a",
+          "explanation": "Der Gesundheitsdienst der Stadt startet eine kostenlose Impfaktion mit Beratung ohne Voranmeldung.",
+          "recording": [{"speaker": "radio_female", "text": "Der Gesundheitsdienst der Stadt startet am Montag eine kostenlose Impfaktion für Erwachsene und Kinder. Eine vorherige Anmeldung ist nicht nötig. Mitzubringen sind lediglich die E-Card und der Impfpass; vor jeder Impfung findet ein kurzes Beratungsgespräch statt."}]
+        },
+        {
+          "number": 8,
+          "question": "Wer darf beim Nachbarschaftsfrühstück teilnehmen?",
+          "options": {"a": "Nur Familien mit kleinen Kindern.", "b": "Alle Bewohnerinnen und Bewohner.", "c": "Nur Mitglieder des Hausvereins."},
+          "answer": "b",
+          "explanation": "Alle Bewohnerinnen und Bewohner der Wohnanlage sind herzlich eingeladen.",
+          "recording": [{"speaker": "radio_female", "text": "Am Sonntagvormittag ab zehn Uhr veranstaltet die Wohnanlage ein gemeinsames Nachbarschaftsfrühstück im Gemeinschaftsraum. Eingeladen sind ausdrücklich alle Bewohnerinnen und Bewohner, unabhängig vom Alter oder einer Vereinsmitgliedschaft. Kaffee und Tee stellt die Hausverwaltung bereit."}]
+        },
+        {
+          "number": 9,
+          "question": "Was ändert sich in dieser Woche bei der Müllabfuhr?",
+          "options": {"a": "Die Gebühren steigen.", "b": "Der Restmüll wird an einem anderen Tag abgeholt.", "c": "Altpapier wird nicht abgeholt."},
+          "answer": "b",
+          "explanation": "Wegen des Feiertags verschiebt sich die Abholung des Restmülls auf Samstag.",
+          "recording": [{"speaker": "radio_female", "text": "Wichtiger Hinweis zur Abfallentsorgung: Wegen des Feiertags am Donnerstag verschiebt sich die Abholung des Restmülls in dieser Woche auf Samstag. Bitte stellen Sie die Tonnen erst am Freitagabend bereit. Altpapier und Biomüll werden wie gewohnt am Dienstag abgeholt."}]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "example": {
+        "questions": [
+          {"statement": "Die beiden möchten am Wochenende wandern gehen.", "answer": "richtig"},
+          {"question": "Wann treffen sie sich am Bahnhof?", "options": {"a": "Um 7:30 Uhr.", "b": "Um 8:15 Uhr.", "c": "Um 9:00 Uhr."}, "answer": "b"}
+        ],
+        "recording": [
+          {"speaker": "dialogue_female", "text": "Sollen wir am Samstag wieder in die Berge wandern gehen?"},
+          {"speaker": "dialogue_male", "text": "Ja, gern! Der Zug fährt um halb neun, also treffen wir uns am besten um Viertel nach acht vor dem Haupteingang."}
+        ]
+      },
+      "conversations": [
+        {
+          "numbers": [10, 11],
+          "questions": [
+            {
+              "number": 10,
+              "statement": "Die Frau hat ihre Bankomatkarte noch nicht sperren lassen.",
+              "answer": "falsch",
+              "explanation": "Sie hat die Karte bereits sofort sperren lassen und die Sperrbestätigung am Handy."
+            },
+            {
+              "number": 11,
+              "question": "Welche Nummer möchte sie zuerst anrufen?",
+              "options": {"a": "01 4000 8190", "b": "01 4000 8910", "c": "01 4400 8190"},
+              "answer": "a",
+              "explanation": "Sie liest die Nummer des Fundbüros als 01 4000 8190 vor."
+            }
+          ],
+          "recording": [
+            {"speaker": "dialogue_female", "text": "Stell dir vor, meine Bankomatkarte ist weg. Ich habe schon alle Taschen durchsucht."},
+            {"speaker": "dialogue_male", "text": "Hast du sie sofort sperren lassen?"},
+            {"speaker": "dialogue_female", "text": "Ja, die Sperrbestätigung habe ich schon am Handy. Aber bevor ich zur Bank gehe, rufe ich kurz beim Fundbüro an."},
+            {"speaker": "dialogue_male", "text": "Hast du die Nummer gleich da?"},
+            {"speaker": "dialogue_female", "text": "Ja, sie lautet null eins, vier null null null, acht eins neun null. Falls dort nichts abgegeben wurde, bestelle ich in der Filiale gleich eine neue Karte."}
+          ]
+        },
+        {
+          "numbers": [12, 13],
+          "questions": [
+            {
+              "number": 12,
+              "statement": "Die beiden fahren mit dem Auto nach Melk.",
+              "answer": "falsch",
+              "explanation": "Obwohl das Auto zuerst vorgeschlagen wird, entscheiden sie sich stattdessen für den Zug."
+            },
+            {
+              "number": 13,
+              "question": "Warum entscheiden sie sich für den Zug?",
+              "options": {"a": "Weil sie kein Auto besitzen.", "b": "Weil es günstiger ist und die Parkplatzsuche wegfällt.", "c": "Weil das Wetter zu schlecht zum Fahren ist."},
+              "answer": "b",
+              "explanation": "Mit dem Einfach-Raus-Ticket ist der Zug günstiger, und sie müssen keinen Parkplatz suchen."
+            }
+          ],
+          "recording": [
+            {"speaker": "dialogue_male", "text": "Fahren wir am Sonntag mit dem Auto nach Melk?"},
+            {"speaker": "dialogue_female", "text": "Ehrlich gesagt wäre mir der Zug doch lieber. Mit dem Einfach-Raus-Ticket ist es deutlich günstiger, und wir sparen uns die lästige Parkplatzsuche im Zentrum."},
+            {"speaker": "dialogue_male", "text": "Stimmt eigentlich. Und wie weit ist es vom Bahnhof bis zur Altstadt?"},
+            {"speaker": "dialogue_female", "text": "Höchstens zehn Minuten zu Fuß. Wenn wir den Zug um halb neun nehmen, können wir dort ganz gemütlich frühstücken."}
+          ]
+        },
+        {
+          "numbers": [14, 15],
+          "questions": [
+            {
+              "number": 14,
+              "statement": "Der Mann möchte sein Geld für den Wintermantel zurückbekommen.",
+              "answer": "falsch",
+              "explanation": "Er will den Mantel nicht zurückgeben, sondern gegen eine größere Größe umtauschen."
+            },
+            {
+              "number": 15,
+              "question": "Was wünscht sich der Mann im Geschäft?",
+              "options": {"a": "Einen Preisnachlass.", "b": "Eine größere Größe.", "c": "Eine andere Farbe."},
+              "answer": "b",
+              "explanation": "Der Mantel gefällt ihm, ist aber über den Schultern zu eng; er möchte Größe L."
+            }
+          ],
+          "recording": [
+            {"speaker": "dialogue_male", "text": "Der neue Wintermantel gefällt mir wirklich gut, aber mit einem dicken Pullover darunter ist er an den Schultern zu eng."},
+            {"speaker": "dialogue_female", "text": "Dann bring ihn doch zurück und lass dir das Geld auszahlen."},
+            {"speaker": "dialogue_male", "text": "Nein, die Farbe und der Schnitt passen perfekt. Ich will ihn nur gegen Größe L umtauschen. Die Rechnung habe ich noch in der Tasche."},
+            {"speaker": "dialogue_female", "text": "Gute Idee. Falls Größe L dort ausverkauft ist, kannst du sicher in einer anderen Filiale nachfragen lassen."}
+          ]
+        },
+        {
+          "numbers": [16, 17],
+          "questions": [
+            {
+              "number": 16,
+              "statement": "Die Nachbarin will sofort die Hausverwaltung einschalten.",
+              "answer": "falsch",
+              "explanation": "Sie spricht zuerst direkt mit Herrn Steiner, damit es gar nicht erst zu einer Beschwerde kommt."
+            },
+            {
+              "number": 17,
+              "question": "Zu welcher Tageszeit stört der Lärm besonders?",
+              "options": {"a": "Am frühen Morgen.", "b": "Am Mittag.", "c": "Am späten Abend."},
+              "answer": "c",
+              "explanation": "Besonders abends nach zehn Uhr ist die Musik störend, weil ihre Tochter schlafen muss."
+            }
+          ],
+          "recording": [
+            {"speaker": "dialogue_female", "text": "Entschuldigen Sie, Herr Steiner, ich wollte das kurz direkt mit Ihnen besprechen, bevor wir die Hausverwaltung bemühen."},
+            {"speaker": "dialogue_male", "text": "Worum geht es denn? Geht es um meine Musik?"},
+            {"speaker": "dialogue_female", "text": "Ja. Am Morgen und zu Mittag stört es mich überhaupt nicht, aber nach zehn Uhr abends hört man den Bass sehr laut, und meine kleine Tochter kann dann nicht einschlafen."},
+            {"speaker": "dialogue_male", "text": "Oh, das tut mir leid! Ich stelle den Lautsprecher von der Wand weg und nutze ab neun Uhr Kopfhörer."}
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "topic": "Wie kommen Sie im Alltag am liebsten durch die Stadt?",
+      "options": {
+        "a": "Fährt vor allem der Umwelt zuliebe öffentlich.",
+        "b": "Findet Zeitkarten viel zu teuer.",
+        "c": "Braucht die U-Bahn für einen pünktlichen Arbeitsweg.",
+        "d": "Erledigt die meisten Wege am liebsten mit dem Fahrrad.",
+        "e": "Nutzt fast immer Carsharing.",
+        "f": "Geht grundsätzlich nur zu Fuß."
+      },
+      "example": {
+        "answer": "f",
+        "recording": [{"speaker": "opinion_mature", "text": "Ich wohne mitten im Zentrum und habe sowohl meinen Arbeitsplatz als auch den Supermarkt in fünf Minuten Entfernung. Deshalb lasse ich Bus und Rad stehen und gehe fast alle Wege einfach zu Fuß."}]
+      },
+      "tasks": [
+        {
+          "number": 18,
+          "answer": "c",
+          "explanation": "Die Sprecherin ist auf die U-Bahn angewiesen, um pünktlich um sieben Uhr im Betrieb zu sein.",
+          "recording": [{"speaker": "opinion_female", "text": "Ohne die U-Bahn käme ich morgens nie pünktlich in die Arbeit. Mein Dienst beginnt schon um sieben, und die Station liegt direkt vor dem Werkstor. Mit dem Auto stünde ich jeden Tag im Stau und würde ewig nach einem Parkplatz suchen. Die Jahreskarte kostet zwar Geld, aber sie ist für meinen Arbeitsweg einfach verlässlich."}]
+        },
+        {
+          "number": 19,
+          "answer": "a",
+          "explanation": "Der Sprecher wählt Bus und Straßenbahn bewusst aus Umweltschutzgründen.",
+          "recording": [{"speaker": "opinion_male", "text": "Ich benutze fast immer Bus und Straßenbahn, weil es schlicht besser für das Klima und die Luft in der Stadt ist. Wenn weniger Menschen für kurze Strecken allein ins Auto steigen, profitieren alle von weniger Lärm und Abgasen. Klar ist der Bus im Berufsverkehr manchmal voll, trotzdem fühle ich mich damit deutlich besser."}]
+        },
+        {
+          "number": 20,
+          "answer": "d",
+          "explanation": "Die Sprecherin erledigt fast alle Alltagswege mit dem Fahrrad und steigt nur bei starkem Regen um.",
+          "recording": [{"speaker": "opinion_mature", "text": "In meinem Bezirk sind fast alle Ziele gut über Radwege erreichbar. Deshalb nehme ich meistens das Fahrrad, egal ob zum Markt, zum Sport oder zur Arbeit. Nur bei starkem Regen oder Glatteis steige ich in die Straßenbahn um. Sonst bin ich mit dem Rad schneller, spare Geld und bleibe fit."}]
+        }
+      ]
+    }
+  ],
+  "review": {
+    "answer_key": {
+      "1": "c", "2": "a", "3": "a", "4": "b",
+      "5": "a", "6": "b", "7": "a", "8": "b", "9": "b",
+      "10": "falsch", "11": "a", "12": "falsch", "13": "b",
+      "14": "falsch", "15": "b", "16": "falsch", "17": "c",
+      "18": "c", "19": "a", "20": "d"
+    }
+  }
+}

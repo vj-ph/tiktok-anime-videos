@@ -37,9 +37,17 @@ def frame_plan(timeline):
 
 
 def sheets(paths, plan, destination, layout):
+    import os
     from PIL import Image, ImageDraw, ImageFont
     size = (480, 270) if layout == "landscape" else (300, 533)
-    font = ImageFont.truetype(r"C:\Windows\Fonts\arial.ttf", 16)
+    font = None
+    for candidate in (r"C:\Windows\Fonts\arial.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+                      "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"):
+        if os.path.exists(candidate):
+            font = ImageFont.truetype(candidate, 16)
+            break
+    if font is None:
+        font = ImageFont.load_default()
     result = []
     for page in range((len(paths) + 8) // 9):
         image = Image.new("RGB", (3 * (size[0] + 16), 3 * (size[1] + 50)), "#f2f6f1")

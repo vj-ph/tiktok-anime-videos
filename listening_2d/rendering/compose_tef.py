@@ -31,8 +31,8 @@ header { top:48px;height:96px; }
 .option > span:last-child { min-width:0;flex:1;overflow-wrap:break-word; }
 .letter { color:#8d172c; }
 .paired { grid-template-columns:1fr 1fr;gap:24px; }
-.paired .question h2 { font-size:33px;min-height:0;margin-bottom:12px; }
-.paired .option { font-size:31px;line-height:1.25;padding:9px 15px;margin-bottom:8px;gap:12px; }
+.paired .question h2 { font-size:33px;min-height:0;margin-bottom:8px; }
+.paired .option { font-size:31px;line-height:1.18;padding:7px 14px;margin-bottom:6px;gap:12px; }
 .pictures { display:grid;grid-template-columns:1fr 1fr;gap:16px; }
 .picture { position:relative;border:2px solid #b8c2ca;border-radius:16px;background:white;
   padding:12px;display:flex;align-items:center;gap:12px;min-width:0; }
@@ -65,10 +65,10 @@ html[data-resolution="portrait"] .main .instruction { font-size:41px;line-height
 html[data-resolution="portrait"] .eyebrow { font-size:29px;margin-bottom:18px; }
 html[data-resolution="portrait"] .question h2 { font-size:41px;margin-bottom:24px; }
 html[data-resolution="portrait"] .option { font-size:39px;padding:21px 20px;line-height:1.28;margin-bottom:16px; }
-html[data-resolution="portrait"] .paired { grid-template-columns:1fr;gap:20px; }
-html[data-resolution="portrait"] .paired .question h2 { font-size:33px;min-height:0;margin-bottom:12px; }
-html[data-resolution="portrait"] .paired .option { font-size:32px;padding:10px 16px;
-  margin-bottom:9px;line-height:1.25; }
+html[data-resolution="portrait"] .paired { grid-template-columns:1fr;gap:12px; }
+html[data-resolution="portrait"] .paired .question h2 { font-size:33px;min-height:0;margin-bottom:8px;line-height:1.18; }
+html[data-resolution="portrait"] .paired .option { font-size:32px;padding:7px 14px;
+  margin-bottom:6px;line-height:1.18; }
 html[data-resolution="portrait"] .picture img { height:300px; }
 html[data-resolution="portrait"] .picture .letter { font-size:40px; }
 html[data-resolution="portrait"] .phase { font-size:30px;margin-top:18px;padding-top:14px;min-height:58px; }

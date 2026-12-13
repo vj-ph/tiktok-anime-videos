@@ -34,6 +34,9 @@ exports/
 *.webm
 narration*.wav
 
+# Images
+*.jpg
+
 # Blender backups; authored .blend scenes remain trackable
 *.blend[0-9]*
 

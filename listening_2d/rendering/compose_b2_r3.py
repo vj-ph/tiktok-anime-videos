@@ -22,15 +22,15 @@ STYLES = """
       white-space:nowrap; }
     .statement-text { font-size:34px; line-height:1.16; }
     .statement-content { font-size:34px; line-height:1.16; }
-    .inline-answer { display:inline-block; width:3.5em; margin-left:0.2em;
+    .inline-answer { display:inline-block; width:4.2em; margin-left:0.2em;
       font-size:34px; line-height:1.16; font-weight:700; text-align:center;
       border-radius:8px; vertical-align:baseline; color:#215640; background:#e0f1e7; }
     .inline-answer.pending { visibility:hidden; }
     .dense .statement-board { grid-template-columns:repeat(2,minmax(0,1fr));
-      grid-template-rows:repeat(5,auto); grid-auto-flow:column; gap:4px 20px; }
-    .dense .statement-row { gap:8px; padding:3px; }
-    .dense .statement-number, .dense .statement-text { font-size:28px; }
-    .dense .statement-content, .dense .inline-answer { font-size:28px; }
+      grid-template-rows:repeat(5,auto); grid-auto-flow:column; gap:3px 16px; }
+    .dense .statement-row { gap:6px; padding:2px 6px; }
+    .dense .statement-number, .dense .statement-text { font-size:24px; line-height:1.12; }
+    .dense .statement-content, .dense .inline-answer { font-size:24px; line-height:1.12; }
     .statements .phase { margin-top:auto; }
     .statements > * { flex-shrink:0; }
     .single .statement-text, .single .statement-number { font-size:52px; }

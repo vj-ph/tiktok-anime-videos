@@ -278,6 +278,10 @@ def encoded(build, layout, validator=validate):
                 green = np.array([210, 233, 223])
                 pixels = np.asarray(native.convert("RGB")).astype(np.int16)
                 mask = np.max(np.abs(pixels - green), axis=2) < 12
+                if layout == "landscape":
+                    mask[:, 1350:] = False
+                else:
+                    mask[1380:, :] = False
                 if int(mask.sum()) < 50:
                     raise ValueError("A native opening word has no measurable highlight.")
 

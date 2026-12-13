@@ -1,0 +1,286 @@
+{
+  "schema": "oeif_a2_listening_v1",
+  "id": "oeif_a2_listening_02",
+  "status": "Revised after independent Claude Sonnet 5.5 review.",
+  "edition": {"month": "December", "year": 2026, "episode": 2},
+  "title": "ÖIF A2 Hören",
+  "level": "A2",
+  "practice_mode": "guided",
+  "source": {
+    "book": "../../../german_exam_books/a2/listening_oeif/book_no_toc.md",
+    "book_sha256": "8ea2a41789e88dad55149df865d69d9bab37d5c52f952e3c3afd69d18125cc4b",
+    "reference_lines": [[1192, 1331], [1976, 2050]],
+    "use": "Task structure and everyday listening skills adapted from Übungstest 2 (Wohnen und Behörde) with new names, addresses, times, numbers, scenarios and distractors."
+  },
+  "promotion": {
+    "amazon_url": "https://amzn.eu/d/0afqgrGT",
+    "cover_source": "../../../german_exam_books/a2/listening_oeif/oeif_a2_hoeren.jpg",
+    "cover_sha256": "28ae772c0e7fa4ed7704528a676a03bf1f7870177d37f5fb32b3d1c3abf193c5",
+    "book_title": "ÖIF A2 Hören – Übungsbuch mit Audio",
+    "youtube_label": "Amazon: Link in der Beschreibung 👇",
+    "social_label": "Amazon: Link in der Bio 👇",
+    "cta": "Mehr Hörübungen, Transkripte und Erklärungen finden Sie im Buch. Den Amazon-Link finden Sie in der Beschreibung oder in der Bio."
+  },
+  "audio": {
+    "atempo": 0.8,
+    "voice_locale": "de-AT",
+    "background_music": false,
+    "background_ambience": false
+  },
+  "timing": {
+    "fps": 24,
+    "sample_rate": 48000,
+    "initial_read_seconds_per_part": 30,
+    "between_replays_seconds": 5,
+    "answer_seconds_after_final_play": 10,
+    "between_parts_seconds": 5,
+    "reveal_seconds": 3
+  },
+  "opening": {
+    "display": "ÖIF A2 Hören",
+    "text": "Ö I F A zwei Hören.",
+    "speaker": "narrator"
+  },
+  "sections": [
+    {
+      "part": 1,
+      "label": "Teil 1 · Mobilbox-Nachricht",
+      "instruction": "In Teil eins hören Sie eine Nachricht auf der Mobilbox für Herrn Kovacs. Dazu gibt es sieben Fragen. Wählen Sie bei jeder Frage a, b oder c. Die Nachricht wird zweimal abgespielt. Lesen Sie jetzt alle sieben Fragen. Dafür haben Sie dreißig Sekunden Zeit.",
+      "plays": 2,
+      "groups": [
+        {
+          "id": "p1_voicemail",
+          "recording": [
+            {
+              "speaker": "service_female",
+              "text": "Guten Tag Herr Kovacs, hier ist die Hausverwaltung Lindenhof. Wegen der Kontrolle der Heizung in der Lindenstraße zwölf, Top vierzehn, kommt der Techniker nicht am Mittwoch, sondern erst am Freitag, dem elften Dezember, zwischen neun und zwölf Uhr. Bitte halten Sie alle Heizkörper frei. Jemand muss in der Wohnung sein. Falls Sie nicht zu Hause sein können, hinterlegen Sie den Schlüssel bitte bei Ihrem Nachbarn Herrn Gruber im zweiten Stock. Bei Rückfragen erreichen Sie unser Büro unter null eins, sechsunddreißig, vierzehn, achtzig. Ich wiederhole: null eins, sechsunddreißig, vierzehn, achtzig. Nennen Sie beim Rückruf bitte deutlich Ihren Namen und Ihre Türnummer."
+            }
+          ],
+          "questions": [
+            {
+              "number": 1,
+              "question": "Wer ruft an?",
+              "options": {"a": "Hausverwaltung", "b": "Gemeinde", "c": "Praxis"},
+              "answer": "a",
+              "explanation": "Die Anruferin meldet sich als Hausverwaltung Lindenhof."
+            },
+            {
+              "number": 2,
+              "question": "Adresse?",
+              "options": {"a": "Lindenstr. 21", "b": "Lindenstr. 12", "c": "Bergstr. 12"},
+              "answer": "b",
+              "explanation": "Der Termin findet in der Lindenstraße 12 statt."
+            },
+            {
+              "number": 3,
+              "question": "Wann kommt der Techniker?",
+              "options": {"a": "Mittwoch", "b": "Donnerstag", "c": "Freitag"},
+              "answer": "c",
+              "explanation": "Der Techniker kommt nicht am Mittwoch, sondern erst am Freitag, dem 11. Dezember."
+            },
+            {
+              "number": 4,
+              "question": "Türnummer?",
+              "options": {"a": "Top 4", "b": "Top 14", "c": "Top 24"},
+              "answer": "b",
+              "explanation": "Die Hausverwaltung nennt Top 14."
+            },
+            {
+              "number": 5,
+              "question": "Zeitraum?",
+              "options": {"a": "9–12 Uhr", "b": "8–11 Uhr", "c": "13–16 Uhr"},
+              "answer": "a",
+              "explanation": "Der Zeitraum ist zwischen 9 und 12 Uhr."
+            },
+            {
+              "number": 6,
+              "question": "Telefonnummer?",
+              "options": {"a": "01 364180", "b": "01 631480", "c": "01 361480"},
+              "answer": "c",
+              "explanation": "Die Telefonnummer lautet 01 36 14 80."
+            },
+            {
+              "number": 7,
+              "question": "Schlüssel abgeben bei …",
+              "options": {"a": "Hr. Gruber", "b": "Briefkasten", "c": "Fr. Novak"},
+              "answer": "a",
+              "explanation": "Der Schlüssel soll beim Nachbarn Herrn Gruber im zweiten Stock hinterlegt werden."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "label": "Teil 2 · Mobilbox-Nachrichten",
+      "instruction": "In Teil zwei hören Sie zwei Nachrichten. Zu jeder Nachricht gibt es eine Aufgabe. Wählen Sie a, b oder c. Jede Nachricht wird zweimal abgespielt. Lesen Sie zuerst beide Aufgaben. Dafür haben Sie dreißig Sekunden Zeit.",
+      "plays": 2,
+      "groups": [
+        {
+          "id": "p2_t8",
+          "recording": [
+            {
+              "speaker": "announcement_male",
+              "text": "Guten Tag Frau Demir, Sie haben eine Nachricht vom Bürgerservice der Gemeinde. Für die Anmeldung Ihres neuen Hauptwohnsitzes bringen Sie bitte Ihren Reisepass, den ausgefüllten Meldezettel und den aktuellen Mietvertrag mit. Ein Passfoto ist dafür nicht erforderlich. Bitte beachten Sie, dass unser Schalter ab dieser Woche nur am Vormittag von acht bis zwölf Uhr dreißig geöffnet ist."
+            }
+          ],
+          "questions": [
+            {
+              "number": 8,
+              "question": "Was braucht man für die Anmeldung NICHT?",
+              "options": {"a": "Den Reisepass", "b": "Ein Passfoto", "c": "Den Mietvertrag"},
+              "answer": "b",
+              "explanation": "Reisepass, Meldezettel und Mietvertrag werden benötigt; ein Passfoto ist nicht erforderlich."
+            }
+          ]
+        },
+        {
+          "id": "p2_t9",
+          "recording": [
+            {
+              "speaker": "service_female",
+              "text": "Liebe Hausbewohnerinnen und Hausbewohner, wegen der Renovierung im Innenhof ziehen die Tonnen für den Restmüll ab Montag um. Sie finden den Restmüll dann im abschließbaren Raum direkt neben dem Fahrradkeller. Altpapier und Altglas bleiben unverändert vorne beim Haupteingang stehen. Vielen Dank für Ihr Verständnis."
+            }
+          ],
+          "questions": [
+            {
+              "number": 9,
+              "question": "Wo stehen ab Montag die Tonnen für den Restmüll?",
+              "options": {"a": "Im Innenhof", "b": "Beim Haupteingang", "c": "Neben dem Fahrradkeller"},
+              "answer": "c",
+              "explanation": "Der Restmüll steht ab Montag im Raum direkt neben dem Fahrradkeller."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "label": "Teil 3 · Meldungen und Ansagen",
+      "instruction": "In Teil drei hören Sie drei kurze Meldungen oder Ansagen. Zu jeder Meldung gibt es eine Aufgabe. Wählen Sie a, b oder c. Sie hören jede Meldung einmal. Lesen Sie jetzt die Aufgaben zehn bis zwölf. Dafür haben Sie dreißig Sekunden Zeit.",
+      "plays": 1,
+      "groups": [
+        {
+          "id": "p3_t10",
+          "recording": [
+            {
+              "speaker": "announcement_male",
+              "text": "Achtung, eine wichtige Information für alle Haushalte im Block B: Heute Vormittag werden die Wasserleitungen geprüft. Der Strom funktioniert ganz normal, aber zwischen neun Uhr dreißig und zwölf Uhr dreißig gibt es in den Wohnungen kein Leitungswasser. Bitte füllen Sie vorher etwas Trinkwasser ab."
+            }
+          ],
+          "questions": [
+            {
+              "number": 10,
+              "question": "Was passiert heute Vormittag im Block B?",
+              "options": {"a": "Es gibt zeitweise kein Wasser.", "b": "Der Strom fällt aus.", "c": "Die Heizung wird abgestellt."},
+              "answer": "a",
+              "explanation": "Wegen der Prüfung der Wasserleitungen gibt es zwischen 9:30 und 12:30 kein Leitungswasser."
+            }
+          ]
+        },
+        {
+          "id": "p3_t11",
+          "recording": [
+            {
+              "speaker": "radio_female",
+              "text": "Hier eine Information des Bezirksamts: Das Bezirksamt hat am Dienstag wegen einer internen Fortbildung geschlossen. Am Mittwoch sind wir wieder zu den regulären Zeiten von acht bis vierzehn Uhr für Sie da. Wer ein dringendes Formular abgeben möchte, kann den Einwurfkasten rechts neben dem Eingang nutzen."
+            }
+          ],
+          "questions": [
+            {
+              "number": 11,
+              "question": "Wann öffnet das Bezirksamt wieder normal?",
+              "options": {"a": "Am Dienstag", "b": "Am Mittwoch", "c": "Am Donnerstag"},
+              "answer": "b",
+              "explanation": "Am Dienstag ist geschlossen; am Mittwoch ist wieder regulär geöffnet."
+            }
+          ]
+        },
+        {
+          "id": "p3_t12",
+          "recording": [
+            {
+              "speaker": "announcement_male",
+              "text": "Eine Bitte der Hausverwaltung an alle Mieterinnen und Mieter: Stellen Sie bitte keine Kinderwagen, Kartons oder Fahrräder im Stiegenhaus ab. Der Fluchtweg muss aus Sicherheitsgründen jederzeit frei bleiben. Für Kinderwagen steht der eigene Abstellraum im Erdgeschoss bereit."
+            }
+          ],
+          "questions": [
+            {
+              "number": 12,
+              "question": "Was muss im Haus jederzeit frei bleiben?",
+              "options": {"a": "Der Abstellraum", "b": "Der Innenhof", "c": "Der Fluchtweg"},
+              "answer": "c",
+              "explanation": "Im Stiegenhaus dürfen keine Gegenstände stehen, damit der Fluchtweg frei bleibt."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 4,
+      "label": "Teil 4 · Gespräche",
+      "instruction": "In Teil vier hören Sie drei kurze Gespräche. Entscheiden Sie bei den Aufgaben dreizehn bis fünfzehn: Ist die Aussage richtig oder falsch? Sie hören jedes Gespräch einmal. Lesen Sie jetzt alle drei Aussagen. Dafür haben Sie dreißig Sekunden Zeit.",
+      "plays": 1,
+      "groups": [
+        {
+          "id": "p4_t13",
+          "recording": [
+            {"speaker": "dialogue_male", "text": "Grüß Gott, mein Haustürschlüssel sperrt seit heute Morgen nicht mehr."},
+            {"speaker": "dialogue_female", "text": "Das stimmt, wir haben gestern Nachmittag ein neues Sicherheitsschloss eingebaut."},
+            {"speaker": "dialogue_male", "text": "Ach so! Wo bekomme ich denn den neuen Schlüssel?"},
+            {"speaker": "dialogue_female", "text": "Im Büro im Erdgeschoss. Heute ist die Ausgabe leider schon vorbei, aber morgen ab neun Uhr können Sie ihn mit Ihrem Ausweis abholen."}
+          ],
+          "questions": [
+            {
+              "number": 13,
+              "question": "Der Mann kann den neuen Schlüssel morgen mit einem Ausweis abholen.",
+              "options": {"richtig": "Richtig", "falsch": "Falsch"},
+              "answer": "richtig",
+              "explanation": "Die Mitarbeiterin sagt, dass er den neuen Schlüssel morgen ab neun Uhr mit seinem Ausweis abholen kann."
+            }
+          ]
+        },
+        {
+          "id": "p4_t14",
+          "recording": [
+            {"speaker": "dialogue_female", "text": "Guten Tag, ich bin letzte Woche umgezogen und möchte meine neue Adresse melden."},
+            {"speaker": "dialogue_male", "text": "Gern. Ich trage die neue Straße und die Türnummer sofort im System ein. Hat sich Ihre Handynummer auch geändert?"},
+            {"speaker": "dialogue_female", "text": "Nein, die Handynummer ist genau gleich geblieben, nur die Wohnadresse ist neu."},
+            {"speaker": "dialogue_male", "text": "Wunderbar, dann lasse ich Ihre alte Nummer unverändert stehen."}
+          ],
+          "questions": [
+            {
+              "number": 14,
+              "question": "Die Frau meldet eine neue Handynummer.",
+              "options": {"richtig": "Richtig", "falsch": "Falsch"},
+              "answer": "falsch",
+              "explanation": "Sie meldet nur ihre neue Wohnadresse; die Handynummer bleibt unverändert."
+            }
+          ]
+        },
+        {
+          "id": "p4_t15",
+          "recording": [
+            {"speaker": "dialogue_male", "text": "Entschuldigung, darf ich Sie kurz um etwas bitten? Es ist schon fast halb elf und der Fernseher ist ziemlich laut."},
+            {"speaker": "dialogue_female", "text": "Oh, das tut mir leid! Wir haben gar nicht gemerkt, wie spät es schon ist."},
+            {"speaker": "dialogue_male", "text": "Meine Kinder schlafen direkt nebenan und müssen morgen früh in die Schule."},
+            {"speaker": "dialogue_female", "text": "Verstehe ich völlig. Ich drehe den Ton sofort leiser. Gute Nacht!"}
+          ],
+          "questions": [
+            {
+              "number": 15,
+              "question": "Der Nachbar bittet am späten Abend um mehr Ruhe.",
+              "options": {"richtig": "Richtig", "falsch": "Falsch"},
+              "answer": "richtig",
+              "explanation": "Es ist fast halb elf und der Nachbar bittet darum, den Fernseher leiser zu stellen, weil seine Kinder schlafen."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "heading": "Lösungen · Übersicht",
+    "seconds": 15
+  }
+}

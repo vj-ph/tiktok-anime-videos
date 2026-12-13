@@ -1,0 +1,30 @@
+{
+  "model": "gemini-nano-banana-2.1",
+  "job_name": "batches/0sy4o57owvsawkybmudwnv8vx5mfafgrl4oj",
+  "ids": [
+    "fide_ep02_q07",
+    "fide_ep02_q08",
+    "fide_ep02_q09",
+    "fide_ep02_q10",
+    "fide_ep02_q11",
+    "fide_ep02_q12",
+    "tef_ep02_p01",
+    "tef_ep02_p02"
+  ],
+  "response": {
+    "name": "batches/0sy4o57owvsawkybmudwnv8vx5mfafgrl4oj",
+    "metadata": {
+      "@type": "type.googleapis.com/google.ai.generativelanguage.v1main.GenerateContentBatch",
+      "model": "models/gemini-nano-banana-2.1",
+      "displayName": "december-2026-fide-tef-listening-images",
+      "createTime": "2026-12-04T11:05:46.990334030Z",
+      "updateTime": "2026-12-04T11:05:46.990334030Z",
+      "batchStats": {
+        "requestCount": "8",
+        "pendingRequestCount": "8"
+      },
+      "state": "BATCH_STATE_PENDING",
+      "name": "batches/0sy4o57owvsawkybmudwnv8vx5mfafgrl4oj"
+    }
+  }
+}

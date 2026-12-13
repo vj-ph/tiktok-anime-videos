@@ -1,0 +1,252 @@
+{
+  "schema": "fide_a2_b1_listening_v1",
+  "id": "fide_a2_b1_listening_02",
+  "language": "de",
+  "voice_locale": "de-CH",
+  "title": "fide A2-B1 Verstehen Prüfungssimulation · Dezember",
+  "opening": {
+    "text": "fide A zwei B eins Verstehen. Prüfungssimulation.",
+    "display_text": "fide A2-B1 Verstehen Prüfungssimulation",
+    "display_word_groups": [[0], [1, 2, 3, 4], [5], [6]]
+  },
+  "setup": "Willkommen zur Dezember-Ausgabe unserer Hörübung für den fide-Test. Wir starten mit A zwei und machen danach mit B eins weiter. Das Sprechtempo ist zum Üben leicht verlangsamt. Sie hören jeden Text einmal. Wenn Sie ihn ein zweites Mal hören möchten, springen Sie zum Anfang des Hörtextes zurück. Wenn Sie mehr Zeit zum Antworten brauchen, pausieren Sie einfach das Video. Die Lösungen folgen nach allen Aufgaben.",
+  "a2_instruction": "Im A zwei Teil sehen Sie zu jeder Aufgabe drei Bilder. Zuerst hören Sie die Frage. Danach haben Sie fünf Sekunden Zeit, die Bilder genau anzusehen. Dann folgt ein kurzer Hörtext und noch einmal die Frage. Zeigen Sie auf das richtige Bild oder nennen Sie A, B oder C. Zum Antworten haben Sie zehn Sekunden Zeit.",
+  "transition": {
+    "heading": "B1 · Verstehen",
+    "text": "Der A zwei Teil ist beendet. Jetzt folgt B eins. Sie hören wieder kurze Texte. Diesmal gibt es keine Bilder. Beantworten Sie die Fragen bitte mündlich. Wenn Sie mehr Zeit brauchen, pausieren Sie das Video.",
+    "display_text": "Der A2-Teil ist beendet. Jetzt folgt B1. Sie hören wieder kurze Texte. Diesmal gibt es keine Bilder. Beantworten Sie die Fragen bitte mündlich. Wenn Sie mehr Zeit brauchen, pausieren Sie das Video.",
+    "display_word_groups": [[0], [1, 2, 3], [4], [5], [6], [7], [8, 9], [10], [11], [12], [13], [14], [15], [16], [17], [18], [19], [20], [21], [22], [23], [24], [25], [26], [27], [28], [29], [30], [31], [32], [33], [34]]
+  },
+  "b1_instruction": "Auch bei B eins hören Sie die Frage vor und nach jedem Hörtext. Antworten Sie danach laut. Kurze Antworten mit den wichtigsten Informationen genügen. Sie haben jeweils zwanzig Sekunden Zeit.",
+  "end_test": "Damit ist die Hörübung beendet. Jetzt folgen die Lösungen und mögliche Antworten. Vergleichen Sie die wichtigsten Punkte mit Ihren eigenen Antworten.",
+  "solutions_instruction": "Zuerst sehen Sie die sechs Lösungen zu A zwei. Danach hören Sie mögliche Antworten zu B eins. Auch andere Formulierungen sind richtig, wenn der Inhalt stimmt. Dies ist eine selbstständige Übung und keine offizielle Prüfung.",
+  "timing": {
+    "fps": 24,
+    "sample_rate": 48000,
+    "speech_tempo": 0.8,
+    "recording_plays": 1,
+    "a2_picture_seconds": 5,
+    "a2_answer_seconds": 10,
+    "b1_answer_seconds": 20,
+    "solution_padding_seconds": 2,
+    "opening_padding_seconds": 0.5,
+    "outro_seconds": 3,
+    "provenance": "December 2026 episode adapting unused A2 Übungssatz 2 and B1 Übungssätze 1 & 3."
+  },
+  "promotion": {
+    "cover": "../../pilot_3d/assets/fide_a2_b1_complete.png",
+    "cover_sha256": "1d2413431f416b0db424366265ef90bd5fb05c25f32ac197d8194cca6014dc44",
+    "amazon_url": "https://amzn.eu/d/0cFUP7BV",
+    "book_title": "fide A2-B1 Komplettband · Sprechen + Schreiben + Hören",
+    "cta": "Mehr Hörübungen, Transkripte und Modelldialoge finden Sie in unserem fide A zwei B eins Komplettband: Sprechen, Schreiben und Hören. Den Amazon Link finden Sie in der Beschreibung oder in der Bio."
+  },
+  "source": {
+    "a2_component": "../../../german_exam_books/a2/listening_fide_v2/book_with_images.md",
+    "b1_component": "../../../german_exam_books/b1/listening_fide/book_no_toc.md",
+    "use": "Adapted from unused A2 Übungssatz 2 (Wohnen) and B1 Übungssätze 1 & 3 (Arbeit, Schule) with revised names, wording and distractors."
+  },
+  "situations": [
+    {
+      "id": "a2_besichtigung",
+      "level": "A2",
+      "field": "Wohnen",
+      "heading": "A2 · Situation 1",
+      "introduction": "Sie suchen eine neue Wohnung und hören drei kurze Nachrichten zur Wohnungsbesichtigung.",
+      "source": "Adapted from A2 Übungssatz 2, Situation 1, Aufgaben 1-3",
+      "items": [
+        {
+          "number": 7,
+          "question": "Wann können Sie die Wohnung anschauen?",
+          "speaker": "service",
+          "recording": "Grüezi, hier ist die Immobilienverwaltung Limmat. Am Dienstag um siebzehn Uhr sind schon alle Plätze vergeben, und am Freitagmorgen haben wir eine Sitzung. Sie können die Wohnung aber am Mittwoch um achtzehn Uhr besichtigen. Melden Sie sich kurz, falls etwas dazwischenkommt.",
+          "image": "../assets/december_images/generated/fide_ep02_q07.jpg",
+          "options": ["Dienstag 17:00", "Mittwoch 18:00", "Freitag 09:00"],
+          "answer": "B",
+          "solution": "Bei Frage sieben ist B richtig: Mittwoch um achtzehn Uhr. Am Dienstag ist kein Platz mehr frei und am Freitagmorgen findet eine Sitzung statt.",
+          "source_item": "a2_uebungssatz_02_aufgabe_01",
+          "adaptations": ["Changed management name to Immobilienverwaltung Limmat and added Swiss greeting Grüezi; removed Klingel detail to keep focus on appointment time."]
+        },
+        {
+          "number": 8,
+          "question": "Wo warten Sie vor der Besichtigung?",
+          "speaker": "service",
+          "recording": "Kommen Sie bitte pünktlich und warten Sie direkt vor dem Hauseingang. Unsere Mitarbeiterin öffnet dort die Tür und führt die Gruppe gemeinsam nach oben. Den Keller schauen wir erst am Schluss an, und vom Bahnhof sind es etwa zehn Minuten zu Fuss.",
+          "image": "../assets/december_images/generated/fide_ep02_q08.jpg",
+          "options": ["im Keller", "vor dem Haus", "am Bahnhof"],
+          "answer": "B",
+          "solution": "Bei Frage acht ist B richtig: vor dem Haus. Die Mitarbeiterin holt alle Interessierten direkt am Hauseingang ab.",
+          "source_item": "a2_uebungssatz_02_aufgabe_02",
+          "adaptations": ["Added station distance as natural distractor while keeping meeting point clearly at the entrance."]
+        },
+        {
+          "number": 9,
+          "question": "Welches Dokument sollen Sie mitnehmen?",
+          "speaker": "service",
+          "recording": "Wenn Sie sich nach dem Rundgang direkt bewerben möchten, bringen Sie bitte einen aktuellen Betreibungsauszug mit. Ein Zugbillet oder spezielle Turnschuhe brauchen Sie natürlich nicht. Mit dem Auszug kann die Verwaltung Ihr Dossier rasch prüfen.",
+          "image": "../assets/december_images/generated/fide_ep02_q09.jpg",
+          "options": ["Zugbillet", "Turnschuhe", "Betreibungsauszug"],
+          "answer": "C",
+          "solution": "Bei Frage neun ist C richtig: der Betreibungsauszug. Damit kann die Verwaltung das Bewerbungsdossier schnell prüfen.",
+          "source_item": "a2_uebungssatz_02_aufgabe_03",
+          "adaptations": ["Used Swiss-standard Dossier/rasch phrasing and clarified immediate application context."]
+        }
+      ]
+    },
+    {
+      "id": "a2_hauswart",
+      "level": "A2",
+      "field": "Wohnen",
+      "heading": "A2 · Situation 2",
+      "introduction": "In Ihrer Wohnung gibt es ein technisches Problem. Sie hören drei kurze Nachrichten vom Hauswart.",
+      "source": "Adapted from A2 Übungssatz 2, Situation 2, Aufgaben 4-6",
+      "items": [
+        {
+          "number": 10,
+          "question": "Was muss der Hauswart reparieren?",
+          "speaker": "neighbour",
+          "recording": "Guten Tag, hier spricht Herr Keller, der Hauswart. Ich habe Ihre Meldung wegen der Dusche gesehen. Das Wasser läuft bei Ihnen nur sehr langsam ab. Das Fenster im Wohnzimmer und die Lampe im Flur sind in Ordnung, die schaue ich heute nicht an.",
+          "image": "../assets/december_images/generated/fide_ep02_q10.jpg",
+          "options": ["Dusche", "Fenster", "Lampe"],
+          "answer": "A",
+          "solution": "Bei Frage zehn ist A richtig: die Dusche. Dort läuft das Wasser nur langsam ab.",
+          "source_item": "a2_uebungssatz_02_aufgabe_04",
+          "adaptations": ["Named the caretaker Herr Keller and added room details for the non-broken items."]
+        },
+        {
+          "number": 11,
+          "question": "Um welche Uhrzeit kommt der Hauswart?",
+          "speaker": "neighbour",
+          "recording": "Am Morgen um acht Uhr habe ich schon eine Kontrolle im Nachbarhaus, und am Abend um neunzehn Uhr bin ich nicht mehr im Dienst. Ich komme deshalb um vierzehn Uhr bei Ihnen vorbei. Bitte bleiben Sie am frühen Nachmittag kurz in der Wohnung.",
+          "image": "../assets/december_images/generated/fide_ep02_q11.jpg",
+          "options": ["08:00", "14:00", "19:00"],
+          "answer": "B",
+          "solution": "Bei Frage elf ist B richtig: vierzehn Uhr. Am Morgen und am Abend hat der Hauswart keine Zeit.",
+          "source_item": "a2_uebungssatz_02_aufgabe_05",
+          "adaptations": ["Explicitly contrasted 08:00 and 19:00 distractors with the 14:00 appointment."]
+        },
+        {
+          "number": 12,
+          "question": "Was soll für die Reparatur offen bleiben?",
+          "speaker": "neighbour",
+          "recording": "Lassen Sie bitte die Badezimmertür offen, damit ich gleich mit meinem Werkzeug hinein kann. Den Briefkasten unten und die Fenster müssen Sie nicht öffnen. Bitte stellen Sie auch keine Taschen oder Körbe direkt in den Eingang vom Bad.",
+          "image": "../assets/december_images/generated/fide_ep02_q12.jpg",
+          "options": ["Briefkasten", "Fenster", "Badezimmertür"],
+          "answer": "C",
+          "solution": "Bei Frage zwölf ist C richtig: die Badezimmertür. So kann der Hauswart direkt mit dem Werkzeug arbeiten.",
+          "source_item": "a2_uebungssatz_02_aufgabe_06",
+          "adaptations": ["Added practical tool/bathmat detail while keeping the open-door requirement clear."]
+        }
+      ]
+    },
+    {
+      "id": "b1_arbeit",
+      "level": "B1",
+      "field": "Familie und Beruf",
+      "heading": "B1 · Situation 1",
+      "introduction": "Eine Mitarbeiterin einer Bäckerei hinterlässt am frühen Morgen drei Nachrichten für ihren Chef.",
+      "source": "Adapted from B1 Übungssatz 1, Situation 1, Aufgaben 1-3",
+      "items": [
+        {
+          "number": 13,
+          "question": "Warum kann die Mitarbeiterin heute nicht pünktlich beginnen?",
+          "speaker": "resident",
+          "recording": "Guten Morgen Herr Frei, hier ist Nadia Moser aus dem Verkauf. Es tut mir leid, aber ich schaffe die Frühschicht um sechs Uhr heute nicht. Meine kleine Tochter hat in der Nacht hohes Fieber bekommen, und ich muss zuerst um acht Uhr mit ihr in die Kinderarztpraxis. Eine Nachbarin konnte heute Morgen leider nicht einspringen.",
+          "solution": "Sie kann nicht pünktlich kommen, weil ihre Tochter in der Nacht hohes Fieber bekommen hat und sie zuerst mit ihr zum Kinderarzt muss.",
+          "accepted": [
+            "Ihre Tochter hat Fieber und sie muss zum Kinderarzt.",
+            "Ihr Kind ist krank geworden, deshalb geht sie zuerst in die Kinderarztpraxis.",
+            "Wegen des kranken Kindes und des Kinderarzttermins schafft sie die Frühschicht nicht."
+          ],
+          "essential": "Daughter got a fever overnight and she must take her to the pediatrician first.",
+          "source_item": "b1_uebungssatz_01_sit1_01",
+          "adaptations": ["Changed names (Nadia Moser, Herr Frei), child (Tochter), and shift time (6 Uhr) while preserving the B1 reason-for-delay structure."]
+        },
+        {
+          "number": 14,
+          "question": "Unter welcher Bedingung kann sie am Nachmittag arbeiten?",
+          "speaker": "resident",
+          "recording": "Falls die Ärztin sagt, dass es nichts Ernstes ist und nur Ruhe hilft, bringt mein Bruder meine Tochter ab elf Uhr zu sich nach Hause. Dann könnte ich ab halb eins die Nachmittagsschicht übernehmen und beim Einräumen für den Abend in der Filiale helfen.",
+          "solution": "Wenn es nichts Ernstes ist, passt ihr Bruder auf die Tochter auf, sodass sie ab halb eins die Nachmittagsschicht übernehmen kann.",
+          "accepted": [
+            "Wenn die Ärztin sagt, dass es nichts Ernstes ist, und ihr Bruder das Kind betreut.",
+            "Wenn ihr Bruder die Tochter ab elf Uhr nimmt, arbeitet sie ab halb eins.",
+            "Falls nichts Ernstes vorliegt, übernimmt ihr Bruder die Betreuung für den Nachmittag."
+          ],
+          "essential": "If the doctor says it is nothing serious and her brother takes care of the child, she can work from 12:30.",
+          "source_item": "b1_uebungssatz_01_sit1_02",
+          "adaptations": ["Focused question on the condition and aligned start time at halb eins."]
+        },
+        {
+          "number": 15,
+          "question": "Welche Rückmeldung wünscht sie sich vom Chef?",
+          "speaker": "resident",
+          "recording": "Bitte schreiben Sie mir kurz oder rufen Sie zurück, ob ein Start ab halb eins für die Filiale sinnvoll ist oder ob Sie für den ganzen Tag schon eine Aushilfe organisiert haben. Ich möchte den Ablauf im Team heute nicht zusätzlich erschweren.",
+          "solution": "Sie möchte wissen, ob sie ab halb eins noch zur Arbeit kommen soll oder ob der Chef bereits für den ganzen Tag eine Aushilfe organisiert hat.",
+          "accepted": [
+            "Ob sie ab halb eins kommen soll oder ob schon eine Aushilfe da ist.",
+            "Der Chef soll sagen, ob ein späterer Beginn sinnvoll ist oder ob sie ganz zu Hause bleiben soll.",
+            "Sie braucht Bescheid, ob sie ab halb eins in der Filiale gebraucht wird."
+          ],
+          "essential": "Clear confirmation whether starting at 12:30 is useful or a substitute already covers the whole day.",
+          "source_item": "b1_uebungssatz_01_sit1_03",
+          "adaptations": ["Aligned start time to halb eins and reframed decision around substitute coverage."]
+        }
+      ]
+    },
+    {
+      "id": "b1_schule",
+      "level": "B1",
+      "field": "Familie und Beruf",
+      "heading": "B1 · Situation 2",
+      "introduction": "Die Klassenlehrerin Ihres Kindes spricht drei kurze Nachrichten auf Ihren Telefonbeantworter.",
+      "source": "Adapted from B1 Übungssatz 3, Situation 1, Aufgaben 1-3",
+      "items": [
+        {
+          "number": 16,
+          "question": "Warum muss die Lehrerin das Elterngespräch verschieben?",
+          "speaker": "service",
+          "recording": "Grüezi Frau Alimi, hier ist Frau Baumann von der Primarschule. Unser Elterngespräch am Dienstag um sechzehn Uhr muss ich leider absagen. Mein Kollege aus der Parallelklasse hat sich heute krankgemeldet, und ich übernehme morgen Nachmittag seinen Unterricht. Es tut mir leid, dass die Änderung so kurzfristig kommt.",
+          "solution": "Sie muss das Gespräch verschieben, weil ein Kollege aus der Parallelklasse krank ist und sie morgen Nachmittag seinen Unterricht übernimmt.",
+          "accepted": [
+            "Ein Kollege ist krank und sie muss seinen Unterricht übernehmen.",
+            "Sie vertritt morgen Nachmittag einen kranken Kollegen in der Parallelklasse.",
+            "Wegen einer Krankmeldung übernimmt sie den Unterricht der Parallelklasse."
+          ],
+          "essential": "Colleague is sick and she has to cover his class tomorrow afternoon.",
+          "source_item": "b1_uebungssatz_03_sit1_01",
+          "adaptations": ["Changed names (Frau Alimi, Frau Baumann), named Dienstag and Elterngespräch explicitly."]
+        },
+        {
+          "number": 17,
+          "question": "Welche zwei neuen Möglichkeiten schlägt die Lehrerin vor?",
+          "speaker": "service",
+          "recording": "Als Ersatz kann ich Ihnen zwei klare Möglichkeiten anbieten: Entweder telefonieren wir am Dienstagabend um achtzehn Uhr dreissig kurz miteinander, oder wir treffen uns am Donnerstag nach Schulschluss um fünfzehn Uhr dreissig persönlich im Schulzimmer. Geben Sie mir bitte kurz Bescheid, was Ihnen besser passt.",
+          "solution": "Sie schlägt vor, entweder am Dienstagabend um achtzehn Uhr dreissig zu telefonieren oder sich am Donnerstag um fünfzehn Uhr dreissig persönlich im Schulzimmer zu treffen.",
+          "accepted": [
+            "Am Dienstagabend um 18:30 telefonieren oder am Donnerstag um 15:30 im Schulzimmer treffen.",
+            "Ein Telefonat am Dienstagabend oder ein persönliches Treffen am Donnerstag nach der Schule.",
+            "Entweder Dienstagabend telefonisch oder Donnerstag nach Schulschluss vor Ort."
+          ],
+          "essential": "Both alternatives: phone call Tuesday evening (18:30) OR in-person meeting Thursday after school (15:30).",
+          "source_item": "b1_uebungssatz_03_sit1_02",
+          "adaptations": ["Updated day/times to Thursday 15:30 and tomorrow 18:30 with Swiss Schulzimmer wording."]
+        },
+        {
+          "number": 18,
+          "question": "Worüber möchte die Lehrerin im Gespräch sprechen?",
+          "speaker": "service",
+          "recording": "Mir ist wichtig, dass wir gemeinsam schauen, wie wir Ihren Sohn beim Verfassen längerer Texte unterstützen können. Im mündlichen Unterricht beteiligt er sich sehr aktiv und hat tolle Ideen, aber bei schriftlichen Aufsätzen verliert er nach wenigen Sätzen die Konzentration und gibt rasch auf.",
+          "solution": "Sie möchte besprechen, wie man den Sohn beim Schreiben längerer Texte unterstützen kann, weil er mündlich stark ist, aber bei schriftlichen Aufsätzen schnell die Konzentration verliert.",
+          "accepted": [
+            "Wie der Sohn beim Schreiben längerer Texte unterstützt werden kann.",
+            "Er ist mündlich sehr aktiv, verliert aber beim Schreiben schnell die Konzentration.",
+            "Unterstützung bei schriftlichen Aufsätzen, weil er dort rasch aufgibt."
+          ],
+          "essential": "Supporting the son with longer writing tasks, contrasting strong oral participation with losing focus in written essays.",
+          "source_item": "b1_uebungssatz_03_sit1_03",
+          "adaptations": ["Refined phrasing around Aufsätzen and Konzentration while preserving the B1 contrast."]
+        }
+      ]
+    }
+  ]
+}

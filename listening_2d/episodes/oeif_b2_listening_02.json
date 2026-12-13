@@ -1,0 +1,478 @@
+{
+  "schema": "oeif_b2_listening_v1",
+  "id": "oeif_b2_listening_02",
+  "status": "Revised after independent Claude Sonnet 5.5 review (PASS).",
+  "edition": {
+    "month": "December",
+    "year": 2026,
+    "episode": 2
+  },
+  "title": "ÖIF B2 Hören",
+  "level": "B2",
+  "practice_mode": "guided",
+  "interview_page2_at": "interview_q51",
+  "source": {
+    "book": "../../../german_exam_books/b2/listening_oeif/book_no_toc.md",
+    "book_sha256": "b89aff1d59fc7ccab95a3793e712e698a8022adb98676e50c64a0a5986ae24b9",
+    "model_transcript": {
+      "path": "../assets/model_oeif_b2.txt",
+      "sha256": "d890ef0408667d61624e8ab6a715d5fb4a802c4c7654c9207a1f6d73d01e14f2"
+    },
+    "reference_lines": [
+      [
+        2184,
+        2388
+      ]
+    ],
+    "use": "Three-part B2 task structure (5/10/5 true/false) with completely fresh Austrian scenarios on regional coworking hubs, municipal services, and everyday announcements."
+  },
+  "promotion": {
+    "amazon_url": "https://amzn.eu/d/07GfdR1Q",
+    "cover_source": "../../../german_exam_books/b2/listening_oeif/oeif_b2_hoeren.jpg",
+    "cover_sha256": "f60fa10df27f7f12f00e839e8d22c1cf95b8b918b06f95455acf04336c97317d",
+    "book_title": "ÖIF B2 Hören – Übungsbuch",
+    "youtube_label": "Amazon: Link in der Beschreibung 👇",
+    "social_label": "Amazon: Link in der Bio 👇",
+    "cta": "Mehr Hörübungen, Transkripte und Erklärungen finden Sie im Buch. Den Amazon-Link finden Sie in der Beschreibung oder in der Bio."
+  },
+  "audio": {
+    "atempo": 0.8,
+    "voice_locale": "de-AT",
+    "background_music": false,
+    "background_ambience": false,
+    "recording_plays": 1
+  },
+  "timing": {
+    "sequence_profile": "oeif_b2_user_sequence_2026_11_12_guided",
+    "fps": 24,
+    "sample_rate": 48000,
+    "reveal_seconds": 3,
+    "between_parts_added_silence_seconds": 0,
+    "part_1": {
+      "read_seconds": 30,
+      "answer_seconds": 15
+    },
+    "part_2": {
+      "read_seconds": 60,
+      "check_seconds": 30
+    },
+    "part_3": {
+      "answer_seconds_per_recording": 15,
+      "initial_read_seconds": 0
+    }
+  },
+  "opening": {
+    "display": "ÖIF B2 Hören",
+    "text": "Ö I F B zwei Hören.",
+    "speaker": "narrator"
+  },
+  "sections": [
+    {
+      "part": 1,
+      "label": "Teil 1 · Nachrichtensendung",
+      "instruction": "Teil eins. Sie hören eine Nachrichtensendung mit sechs Meldungen und bearbeiten dazu fünf Aussagen. Die Sendung wird einmal abgespielt. Entscheiden Sie bei den Nummern einundvierzig bis fünfundvierzig jeweils: richtig oder falsch. Lesen Sie die fünf Aussagen jetzt durch. Dafür haben Sie dreißig Sekunden.",
+      "plays": 1,
+      "ending": "Ende von Teil eins.",
+      "groups": [
+        {
+          "id": "p1_news",
+          "recording": [
+            {
+              "id": "news_intro",
+              "speaker": "radio_female",
+              "text": "Österreich aktuell, die Kurznachrichten zur vollen Stunde."
+            },
+            {
+              "id": "news_1",
+              "speaker": "radio_female",
+              "text": "In Oberösterreich startet eine neue Beratungsstelle für Erwachsene, die ihren Lehrabschluss nachholen wollen. Das erste Orientierungsgespräch ist kostenlos, eine Finanzierung der Vorbereitungskurse ist damit aber nicht automatisch verbunden. Beraterinnen prüfen im Einzelfall, welche Landesförderungen infrage kommen."
+            },
+            {
+              "id": "news_2",
+              "speaker": "radio_female",
+              "text": "Mehrere Gemeinden im Salzkammergut testen digitale Anzeigen an gut besuchten Wanderparkplätzen. Die Tafeln melden in Echtzeit, ob noch freie Plätze vorhanden sind, bieten jedoch keine Möglichkeit zur Vorabreservierung. Wer bei voller Belegung eintrifft, wird direkt auf umliegende Busverbindungen hingewiesen."
+            },
+            {
+              "id": "news_3",
+              "speaker": "radio_female",
+              "text": "In Villach sammelt eine gemeinnützige Initiative ausgemusterte Firmenlaptops für Schülerinnen und Schüler. Alle Geräte werden vor der Weitergabe technisch geprüft und erst dann ausgegeben, wenn sämtliche alten Daten zuverlässig gelöscht werden können. Defekte Rechner werden fachgerecht recycelt."
+            },
+            {
+              "id": "news_4",
+              "speaker": "radio_female",
+              "text": "Das Landestheater führt bei ausgewählten Abendvorstellungen deutsche Übertitel ein. Diese bilden nicht jedes einzelne gesprochene Wort ab, sondern verdichten zentrale Aussagen, um das Verständnis für gehörlose Menschen und Deutschlernende zu erleichtern."
+            },
+            {
+              "id": "news_5",
+              "speaker": "radio_female",
+              "text": "Die Stadtbibliothek passt ab Jänner ihre Gebührenordnung für verlorene Medien an. Wer einen Verlust vor Ablauf der Leihfrist meldet, muss den Wiederbeschaffungswert zwar dennoch erstatten, erspart sich aber die sonst üblichen Mahngebühren."
+            },
+            {
+              "id": "news_6",
+              "speaker": "radio_female",
+              "text": "Zum Wetter: Morgen ziehen im Osten Österreichs kräftige Windböen durch. Auf offenen Brücken und entlang von Waldrändern ist beim Radfahren besondere Vorsicht geboten; der Bahnverkehr rollt nach derzeitigem Stand planmäßig."
+            }
+          ],
+          "questions": [
+            {
+              "number": 41,
+              "question": "Das erste Beratungsgespräch zum nachgeholten Lehrabschluss ist gebührenpflichtig.",
+              "answer": false,
+              "evidence_turn": "news_1",
+              "explanation": "Das erste Orientierungsgespräch ist kostenlos; lediglich die Kurse werden nicht automatisch finanziert.",
+              "listening_focus": "Distinguish free initial advice from conditional course funding."
+            },
+            {
+              "number": 42,
+              "question": "Über die digitalen Parkplatzanzeigen lassen sich Stellplätze im Voraus buchen.",
+              "answer": false,
+              "evidence_turn": "news_2",
+              "explanation": "Die Anzeigen zeigen nur freie Plätze in Echtzeit, bieten aber keine Vorabreservierung.",
+              "listening_focus": "Separate real-time status reporting from reservation functionality."
+            },
+            {
+              "number": 43,
+              "question": "Gespendete Laptops werden nur dann weitergegeben, wenn alte Daten sicher entfernt wurden.",
+              "answer": true,
+              "evidence_turn": "news_3",
+              "explanation": "Geräte werden erst nach zuverlässiger Löschung sämtlicher alten Daten ausgegeben.",
+              "listening_focus": "Verify conditional clause on data erasure."
+            },
+            {
+              "number": 44,
+              "question": "Die Übertitel im Landestheater geben den gesprochenen Text vollständig wieder.",
+              "answer": false,
+              "evidence_turn": "news_4",
+              "explanation": "Sie bilden nicht jedes einzelne Wort ab, sondern verdichten zentrale Aussagen.",
+              "listening_focus": "Contrast verbatim transcription with condensed summary."
+            },
+            {
+              "number": 45,
+              "question": "Wer ein verlorenes Medium rechtzeitig meldet, vermeidet zusätzliche Mahngebühren.",
+              "answer": true,
+              "evidence_turn": "news_5",
+              "explanation": "Der Ersatzwert bleibt fällig, doch die sonst üblichen Mahngebühren entfallen bei rechtzeitiger Meldung.",
+              "listening_focus": "Distinguish replacement cost from avoidable late fees."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 2,
+      "label": "Teil 2 · Rundfunkinterview",
+      "instruction": "Teil zwei. Sie hören ein Rundfunkinterview. Dazu gibt es zehn Aussagen, Nummern sechsundvierzig bis fünfundfünfzig. Entscheiden Sie jeweils: richtig oder falsch. Sie hören das Gespräch einmal. Lesen Sie zuerst die zehn Aussagen. Dafür haben Sie sechzig Sekunden Zeit.",
+      "checking_instruction": "Prüfen Sie jetzt Ihre Antworten zu diesem Gespräch. Dafür stehen Ihnen dreißig Sekunden zur Verfügung.",
+      "plays": 1,
+      "ending": "Ende von Teil zwei.",
+      "groups": [
+        {
+          "id": "p2_interview",
+          "recording": [
+            {
+              "id": "interview_intro",
+              "speaker": "announcement_male",
+              "text": "Willkommen bei Arbeit und Region. Immer mehr Pendlerinnen und Pendler nutzen gemeinsame Arbeitsräume in Kleinstädten, statt täglich in die Großstadt zu fahren. Zu Gast ist heute Regionalplanerin Katrin Berger, die seit fünf Jahren solche Standorte begleitet. Frau Berger, was war damals der Auslöser für Ihr erstes Projekt?"
+            },
+            {
+              "id": "interview_q46",
+              "speaker": "dialogue_female",
+              "text": "Viele Berufstätige aus unserer Gemeinde verbrachten täglich mehr als zwei Stunden im Auto oder im Zug. Zuerst dachten wir, schnelles Internet zu Hause würde das Problem allein lösen. In Gesprächen stellte sich jedoch rasch heraus, dass vielen im Homeoffice ein ruhiger Arbeitsplatz und der fachliche Austausch fehlten."
+            },
+            {
+              "id": "interview_q47",
+              "speaker": "announcement_male",
+              "text": "Sind diese Arbeitsräume also für alle Berufsgruppen gleichermaßen nutzbar?"
+            },
+            {
+              "id": "interview_a47",
+              "speaker": "dialogue_female",
+              "text": "Das wäre schön, aber so einfach ist es nicht. Wer in der Pflege, im Handwerk oder im Verkauf arbeitet, muss selbstverständlich vor Ort sein. Aber für Beschäftigte mit Büro- und Projektaufgaben können schon zwei Tage pro Woche im regionalen Arbeitsraum eine spürbare Entlastung bringen."
+            },
+            {
+              "id": "interview_q48",
+              "speaker": "announcement_male",
+              "text": "Übernehmen die Arbeitgeber üblicherweise automatisch die gesamten Kosten für einen solchen Platz?"
+            },
+            {
+              "id": "interview_a48",
+              "speaker": "dialogue_female",
+              "text": "Nur selten pauschal. Meist vereinbaren Unternehmen und Mitarbeitende klare Regeln dazu, an welchen Tagen der Standort genutzt wird und welcher Anteil erstattet wird. Gerade für kleinere Firmen sind flexible Tagespässe deutlich realistischer als teure Jahresverträge."
+            },
+            {
+              "id": "interview_q49",
+              "speaker": "announcement_male",
+              "text": "Wie reagieren lokale Geschäfte und Gasthäuser auf die neuen Arbeitsräume?"
+            },
+            {
+              "id": "interview_a49",
+              "speaker": "dialogue_female",
+              "text": "Anfangs waren einige skeptisch, ob überhaupt genug Leute kommen. Inzwischen merken Bäckereien, Buchhandlungen und kleine Lokale im Ortszentrum sehr deutlich, dass mittags wieder mehr Kundschaft unterwegs ist. Das belebt Straßen, die früher tagsüber fast leer waren."
+            },
+            {
+              "id": "interview_q50",
+              "speaker": "announcement_male",
+              "text": "Entstehen in diesen Räumen auch Probleme beim Datenschutz oder bei vertraulichen Telefonaten?"
+            },
+            {
+              "id": "interview_a50",
+              "speaker": "dialogue_female",
+              "text": "Das muss von Beginn an ernst genommen werden. Ohne schalldichte Telefonkabinen und verbindliche Regeln zum Umgang mit Bildschirmen würden viele Firmen ihre Beschäftigten gar nicht dort arbeiten lassen. Gute Raumplanung ist dafür wichtiger als schickes Design."
+            },
+            {
+              "id": "interview_q51",
+              "speaker": "announcement_male",
+              "text": "Reicht es aus, leere Büroräume mit Schreibtischen auszustatten, damit ein Standort funktioniert?"
+            },
+            {
+              "id": "interview_a51",
+              "speaker": "dialogue_female",
+              "text": "Keinesfalls. Ein Raum allein schafft noch keine Gemeinschaft. Entscheidend ist eine verlässliche Ansprechperson vor Ort, die Technikprobleme löst, neue Gäste begrüßt und gelegentlich kurze Austauschrunden organisiert."
+            },
+            {
+              "id": "interview_q52",
+              "speaker": "announcement_male",
+              "text": "Was passiert, wenn ein neu eröffneter Standort im ersten Jahr weniger ausgelastet ist als erhofft?"
+            },
+            {
+              "id": "interview_a52",
+              "speaker": "dialogue_female",
+              "text": "Wir schließen dann nicht sofort wieder zu. Stattdessen werten wir aus, ob Öffnungszeiten, Anbindung an den Bahnhof oder Tarifmodelle nicht gepasst haben. Oft reichen abendliche Kurse oder kombinierte Vereinsnutzung, um den Betrieb stabil aufzustellen."
+            },
+            {
+              "id": "interview_q53",
+              "speaker": "announcement_male",
+              "text": "Ersetzt der regionale Arbeitsraum irgendwann die persönliche Zusammenarbeit im Stammbetrieb?"
+            },
+            {
+              "id": "interview_a53",
+              "speaker": "dialogue_female",
+              "text": "Nein, das sollte auch gar nicht das Ziel sein. Für gemeinsame Planung, Einarbeitung neuer Kolleginnen und schwierige Entscheidungen bleibt das persönliche Treffen im eigenen Team unverzichtbar. Der Arbeitsraum im Ort ist eine Ergänzung, kein vollständiger Ersatz."
+            },
+            {
+              "id": "interview_q54",
+              "speaker": "announcement_male",
+              "text": "Was raten Sie Gemeinden, die ein ähnliches Angebot planen?"
+            },
+            {
+              "id": "interview_a54",
+              "speaker": "dialogue_female",
+              "text": "Zuerst sollten sie den tatsächlichen Bedarf bei Pendlerinnen und örtlichen Betrieben erheben, statt vorschnell große Flächen anzumieten. Ein kleiner, zentral gelegener Start in Bahnhofsnähe senkt das finanzielle Risiko erheblich."
+            },
+            {
+              "id": "interview_q55",
+              "speaker": "announcement_male",
+              "text": "Und welche Rolle spielen Förderungen von Land und Bund dabei?"
+            },
+            {
+              "id": "interview_a55",
+              "speaker": "dialogue_female",
+              "text": "Anschubfinanzierungen helfen beim Umbau und bei der technischen Ausstattung. Langfristig sollte sich ein Standort aber über faire Nutzungsgebühren und Gemeindepartnerschaften selbst tragen können, statt dauerhaft von Einzelförderungen abhängig zu bleiben."
+            },
+            {
+              "id": "interview_outro",
+              "speaker": "announcement_male",
+              "text": "Vielen Dank für das Gespräch, Frau Berger."
+            }
+          ],
+          "questions": [
+            {
+              "number": 46,
+              "question": "Frau Berger stellte fest, dass schnelles Internet zu Hause allein genügte.",
+              "answer": false,
+              "evidence_turn": "interview_q46",
+              "explanation": "Sie dachten das zuerst, doch im Homeoffice fehlten vielen ein ruhiger Platz und fachlicher Austausch.",
+              "listening_focus": "Track initial assumption vs. actual finding."
+            },
+            {
+              "number": 47,
+              "question": "Frau Berger betont, dass regionale Arbeitsräume für alle Berufsgruppen gleichermaßen geeignet sind.",
+              "answer": false,
+              "evidence_turn": "interview_a47",
+              "explanation": "Pflege, Handwerk und Verkauf erfordern Präsenz vor Ort; die Räume entlasten vor allem Büro- und Projekttätigkeiten.",
+              "listening_focus": "Catch explicit qualification across professions."
+            },
+            {
+              "number": 48,
+              "question": "Unternehmen übernehmen in der Regel pauschal sämtliche Kosten für solche Arbeitsplätze.",
+              "answer": false,
+              "evidence_turn": "interview_a48",
+              "explanation": "Eine pauschale Übernahme ist selten; meist werden Tage und Erstattungsanteile konkret vereinbart.",
+              "listening_focus": "Contrast 'nur selten pauschal' with absolute claim."
+            },
+            {
+              "number": 49,
+              "question": "Geschäfte im Ortszentrum profitieren inzwischen mittags von zusätzlicher Kundschaft.",
+              "answer": true,
+              "evidence_turn": "interview_a49",
+              "explanation": "Bäckereien, Buchhandlungen und Lokale spüren mittags deutlich mehr Kundschaft.",
+              "listening_focus": "Follow shift from initial skepticism to observed impact."
+            },
+            {
+              "number": 50,
+              "question": "Für den Datenschutz hält Frau Berger schalldichte Telefonkabinen und klare Regeln für notwendig.",
+              "answer": true,
+              "evidence_turn": "interview_a50",
+              "explanation": "Ohne schalldichte Kabinen und verbindliche Bildschirmregeln würden viele Firmen die Nutzung ablehnen.",
+              "listening_focus": "Identify necessary condition for employer acceptance."
+            },
+            {
+              "number": 51,
+              "question": "Nach Ansicht von Frau Berger genügt eine gute Möbelausstattung, damit ein Standort erfolgreich läuft.",
+              "answer": false,
+              "evidence_turn": "interview_a51",
+              "explanation": "Sie widerspricht ausdrücklich: entscheidend ist eine verlässliche Ansprechperson vor Ort.",
+              "listening_focus": "Catch strong negation ('Keinesfalls')."
+            },
+            {
+              "number": 52,
+              "question": "Bei schwacher Auslastung im ersten Jahr wird zunächst nach den Ursachen gesucht.",
+              "answer": true,
+              "evidence_turn": "interview_a52",
+              "explanation": "Man schließt nicht sofort, sondern wertet Ursachen aus und prüft zusätzliche Nutzungen.",
+              "listening_focus": "Distinguish immediate closure from iterative adjustment."
+            },
+            {
+              "number": 53,
+              "question": "Frau Berger sieht den regionalen Arbeitsraum als Ergänzung, nicht als Ersatz für Treffen im Stammbetrieb.",
+              "answer": true,
+              "evidence_turn": "interview_a53",
+              "explanation": "Persönliche Treffen im eigenen Team bleiben unverzichtbar; der Raum im Ort ist eine Ergänzung.",
+              "listening_focus": "Match paraphrase of 'Ergänzung, kein vollständiger Ersatz'."
+            },
+            {
+              "number": 54,
+              "question": "Gemeinden sollten vor dem Anmieten großer Flächen zunächst den tatsächlichen Bedarf prüfen.",
+              "answer": true,
+              "evidence_turn": "interview_a54",
+              "explanation": "Sie rät dazu, zuerst den Bedarf zu erheben und klein in Bahnhofsnähe zu starten.",
+              "listening_focus": "Recognize recommended sequencing."
+            },
+            {
+              "number": 55,
+              "question": "Die Förderungen sollen vor allem den Start erleichtern, nicht den Dauerbetrieb sichern.",
+              "answer": true,
+              "evidence_turn": "interview_a55",
+              "explanation": "Förderungen helfen beim Start, langfristig sollen sich Standorte aber selbst tragen.",
+              "listening_focus": "Contrast startup funding with long-term self-sustainability."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part": 3,
+      "label": "Teil 3 · Fünf kurze Texte",
+      "instruction": "Teil drei. Sie hören fünf kurze Texte. Zu jedem Text gibt es eine Aussage, Nummern sechsundfünfzig bis sechzig. Entscheiden Sie nach jedem Text: richtig oder falsch. Sie hören jeden Text einmal.",
+      "plays": 1,
+      "ending": "Ende des Subtests Hören.",
+      "groups": [
+        {
+          "id": "p3_t56",
+          "number_cue": "Nummer sechsundfünfzig.",
+          "recording": [
+            {
+              "id": "t56_rec",
+              "speaker": "announcement_male",
+              "text": "Information des Bürgerbüros: Fertige Reisepässe können in dieser Woche ausschließlich nach vorheriger Terminvereinbarung abgeholt werden. Neue Anträge nehmen wir hingegen weiterhin auch ohne Termin entgegen, wobei längere Wartezeiten möglich sind. Bringen Sie zur Abholung bitte unbedingt einen gültigen Lichtbildausweis mit. Eine Freigabe per einfacher E-Mail ist leider nicht möglich."
+            }
+          ],
+          "questions": [
+            {
+              "number": 56,
+              "question": "Fertige Reisepässe werden diese Woche auch ohne Termin ausgegeben.",
+              "answer": false,
+              "evidence_turn": "t56_rec",
+              "explanation": "Nur neue Anträge gehen ohne Termin; fertige Reisepässe erfordern diese Woche einen Termin.",
+              "listening_focus": "Separate pickup rule from new-application rule."
+            }
+          ]
+        },
+        {
+          "id": "p3_t57",
+          "number_cue": "Nummer siebenundfünfzig.",
+          "recording": [
+            {
+              "id": "t57_rec",
+              "speaker": "service_female",
+              "text": "Mitteilung der Volkshochschule: Der Kurs Professionell Präsentieren startet wegen einer Erkrankung der Kursleitung erst eine Woche später. Bereits angemeldete Teilnehmende behalten automatisch ihren Fixplatz und müssen keine neue Buchung vornehmen. Dauer und Inhalte der Einheiten bleiben unverändert. Wer am neuen Starttermin verhindert ist, meldet sich bitte rechtzeitig im Sekretariat."
+            }
+          ],
+          "questions": [
+            {
+              "number": 57,
+              "question": "Nach der Verschiebung müssen sich alle Teilnehmenden neu für den Kurs anmelden.",
+              "answer": false,
+              "evidence_turn": "t57_rec",
+              "explanation": "Bereits angemeldete Personen behalten automatisch ihren Platz ohne neue Buchung.",
+              "listening_focus": "Confirm automatic retention of booking."
+            }
+          ]
+        },
+        {
+          "id": "p3_t58",
+          "number_cue": "Nummer achtundfünfzig.",
+          "recording": [
+            {
+              "id": "t58_rec",
+              "speaker": "announcement_male",
+              "text": "Hinweis für alle Ausstellerinnen und Aussteller beim Stadtflohmarkt am Sonntag: Der Aufbau ist ab sieben Uhr morgens möglich. Sobald Ihre Ware ausgeladen ist, müssen sämtliche Fahrzeuge den Hauptplatz verlassen; ein Parken hinter den Ständen ist aus Sicherheitsgründen untersagt. Erst nach Ende des Marktes um siebzehn Uhr dürfen Autos wieder zum Einladen vorfahren."
+            }
+          ],
+          "questions": [
+            {
+              "number": 58,
+              "question": "Beim Flohmarkt dürfen Autos nach dem Ausladen hinter den Ständen parken.",
+              "answer": false,
+              "evidence_turn": "t58_rec",
+              "explanation": "Alle Fahrzeuge müssen nach dem Ausladen vom Hauptplatz wegfahren.",
+              "listening_focus": "Identify explicit prohibition after unloading."
+            }
+          ]
+        },
+        {
+          "id": "p3_t59",
+          "number_cue": "Nummer neunundfünfzig.",
+          "recording": [
+            {
+              "id": "t59_rec",
+              "speaker": "service_female",
+              "text": "Die Stadtgärtnerei gibt am Samstag wieder kostenlose Gartenerde aus regionalem Kompost ab. Das Angebot gilt ausschließlich für Privathaushalte mit Hauptwohnsitz im Stadtgebiet; als Nachweis genügen ein Lichtbildausweis oder eine aktuelle Meldebestätigung. Betriebe und gewerbliche Abholungen sind von der Aktion ausgeschlossen."
+            }
+          ],
+          "questions": [
+            {
+              "number": 59,
+              "question": "Auch Unternehmen dürfen die kostenlose Gartenerde abholen.",
+              "answer": false,
+              "evidence_turn": "t59_rec",
+              "explanation": "Die Ausgabe gilt ausschließlich für Privathaushalte im Stadtgebiet; Betriebe sind ausgeschlossen.",
+              "listening_focus": "Verify exclusion of commercial pickups."
+            }
+          ]
+        },
+        {
+          "id": "p3_t60",
+          "number_cue": "Nummer sechzig.",
+          "recording": [
+            {
+              "id": "t60_rec",
+              "speaker": "opinion_male",
+              "text": "Das Jugendradio sucht für die neue Reihe Mein erster Job Beiträge von jungen Menschen zwischen fünfzehn und fünfundzwanzig Jahren. Eingereicht werden können maximal dreiminütige Aufnahmen, egal ob klassische Reportagen, kurze Interviews oder frei gesprochene Erfahrungsberichte. Wichtig ist vor allem, dass keine geschützte Hintergrundmusik verwendet wird."
+            }
+          ],
+          "questions": [
+            {
+              "number": 60,
+              "question": "Beim Jugendradio dürfen neben Reportagen auch andere gesprochene Formate eingereicht werden.",
+              "answer": true,
+              "evidence_turn": "t60_rec",
+              "explanation": "Neben Reportagen sind ausdrücklich auch kurze Interviews und frei gesprochene Erfahrungsberichte zugelassen.",
+              "listening_focus": "Verify inclusive phrasing ('egal ob ... oder')."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

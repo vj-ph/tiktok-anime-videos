@@ -100,8 +100,8 @@ def plan(episode):
           seconds=episode["timing"]["opening_padding_seconds"])
     for ident, text in (("setup", episode["setup"]), ("a2_instruction", episode["a2_instruction"])):
         speech(ident, text, ident, "Anleitung", visible=True)
-    for situation in episode["situations"]:
-        if situation["id"] == "b1_verwaltung":
+    for idx, situation in enumerate(episode["situations"]):
+        if idx == 2:
             speech("transition", episode["transition"]["text"], "transition", "Nächste Stufe",
                    visible=True, block=episode["transition"])
             speech("b1_instruction", episode["b1_instruction"], "b1_instruction", "Anleitung", visible=True)

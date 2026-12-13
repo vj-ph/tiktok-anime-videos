@@ -10,7 +10,18 @@ from listening_2d.preparation.prepare_fide import EPISODE, ROOT, approved_episod
 from align_words import validate_words
 
 CROP_BOTTOM = {"E042.png": 410, "E043.png": 540, "E044.png": 305,
-               "E045.png": 465, "E046.png": 425, "E047.png": 380}
+               "E045.png": 465, "E046.png": 425, "E047.png": 380,
+               "E024.png": 461, "E025.png": 462, "E026.png": 463,
+               "E027.png": 529, "E028.png": 571, "E029.png": 412,
+               "fide_ep02_q07.jpg": 617, "fide_ep02_q08.jpg": 599,
+               "fide_ep02_q09.jpg": 572, "fide_ep02_q10.jpg": 598,
+               "fide_ep02_q11.jpg": 625, "fide_ep02_q12.jpg": 553}
+AMAZON_ARROW_SVG = (
+    '<svg viewBox="0 0 24 24" aria-hidden="true" '
+    'style="display:inline-block;width:0.95em;height:0.95em;vertical-align:-0.16em;margin-right:4px;">'
+    '<path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" '
+    'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+)
 STYLES = """
 body { background:#f2f6f1; }
 .flag, html[data-resolution="portrait"] .flag {
@@ -35,8 +46,8 @@ body { background:#f2f6f1; }
 .option-number { font-size:50px; }
 .oral { align-items:center;text-align:center;gap:34px; }
 .oral svg { width:140px;height:140px;color:#8f2d35; }
-.correct-picture { height:280px;max-width:620px;align-self:center;object-fit:contain; }
-.solution-answer { padding:22px;border:2px solid #44806d;border-radius:18px;background:#e0f1e7;color:#215640; }
+.correct-picture { height:245px;max-width:620px;align-self:center;object-fit:contain; }
+.solution-answer { padding:16px 20px;border:2px solid #44806d;border-radius:18px;background:#e0f1e7;color:#215640; }
 .main .note { font-size:28px;line-height:1.3;color:#536861; }
 aside { top:230px;height:620px;padding:24px; }
 .cover { width:180px;height:240px;margin-bottom:12px; }
@@ -82,7 +93,8 @@ def word_mapping(turn):
 def option_markup(item):
     result = []
     for index, letter in enumerate("ABC"):
-        numeric = item["options"][index].split()[-1] if item["number"] in (8, 10) else ""
+        last = item["options"][index].split()[-1]
+        numeric = last if last.isdigit() else ""
         number = f'<span class="option-number">{numeric}</span>' if numeric else ""
         result.append(f'<div class="picture-option"><span class="option-label">{letter}{number}</span>'
                       f'<img src="assets/item-{item["number"]}-{letter}.png" alt="Bild {letter}"></div>')
@@ -208,7 +220,7 @@ def compose(build, *, episode=None, fonts=None):
             "{{INSTRUCTION_WORDS}}": json.dumps(highlights, ensure_ascii=False),
             "{{EXTRA_STYLES}}": STYLES, "{{SCOPE_LABEL}}": "A2 · 7–12 / B1 · 13–18",
             "{{FOOTER_NOTE}}": "",
-            "{{AMAZON}}": "👇 Amazon: Link in der Beschreibung" if layout == "landscape" else "Amazon: Bio / Beschreibung",
+            "{{AMAZON}}": f"{AMAZON_ARROW_SVG}Amazon: Link in der Beschreibung" if layout == "landscape" else f"{AMAZON_ARROW_SVG}Amazon: Bio / Beschreibung",
         }
         document = template
         for key, value in replacements.items():

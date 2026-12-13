@@ -1,15 +1,30 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const os = require("node:os");
 const { pathToFileURL } = require("node:url");
 const puppeteer = require("puppeteer-core");
+
+function browserPath() {
+  if (process.env.HYPERFRAMES_BROWSER_PATH) return process.env.HYPERFRAMES_BROWSER_PATH;
+  const windows = path.join(process.env.PROGRAMFILES || "C:\\Program Files",
+    "Google", "Chrome", "Application", "chrome.exe");
+  if (fs.existsSync(windows)) return windows;
+  const cache = path.join(os.homedir(), ".cache", "hyperframes", "chrome", "chrome-headless-shell");
+  if (fs.existsSync(cache)) {
+    for (const version of fs.readdirSync(cache).sort().reverse()) {
+      const candidate = path.join(cache, version, "chrome-headless-shell-linux64", "chrome-headless-shell");
+      if (fs.existsSync(candidate)) return candidate;
+    }
+  }
+  throw new Error("Set HYPERFRAMES_BROWSER_PATH to a verified headless browser.");
+}
 
 (async () => {
   const portrait = process.argv[4] === "portrait";
   const browser = await puppeteer.launch({
-    executablePath: path.join(process.env.PROGRAMFILES || "C:\\Program Files",
-      "Google", "Chrome", "Application", "chrome.exe"),
+    executablePath: browserPath(),
     headless: true,
-    args: ["--disable-gpu", "--allow-file-access-from-files"],
+    args: ["--no-sandbox", "--disable-gpu", "--allow-file-access-from-files"],
   });
   try {
     const page = await browser.newPage();

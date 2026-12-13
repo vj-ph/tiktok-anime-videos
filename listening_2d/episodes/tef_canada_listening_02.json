@@ -1,0 +1,51 @@
+{
+  "schema": "tef_canada_reduced_listening_v1",
+  "id": "tef_canada_listening_02",
+  "mock_id": "M02",
+  "language": "fr",
+  "fps": 24,
+  "duration_limit_seconds": 900,
+  "answer_reveal": "after_exercise",
+  "reveal_chime": true,
+  "book_root": "../../../../french/french_exam_books/tef_canada/listening",
+  "manuscript": "../../../../french/french_exam_books/tef_canada/listening/book.md",
+  "instruction_bank": "../../.github/skills/tef-canada-video-gen/references/listening_instructions.json",
+  "narrator_voice": "fr_ca_qc_narrator_f01",
+  "title": "TEF Canada. Compréhension orale. Épisode deux : seize questions, huit types d’exercices.",
+  "setup": "Bienvenue dans ce deuxième entraînement réduit qui couvre les huit types d’exercices. Écoutez chaque enregistrement une seule fois. La correction apparaît après chaque exercice, à la fin du temps de réponse. Pour les enregistrements à deux questions, les deux réponses apparaissent ensemble. Les temps de pause respectent ceux des exemples officiels.",
+  "cta": "Continuez votre préparation avec notre livre TEF Canada : Compréhension orale, par French Compass. Découvrez-le sur Amazon.",
+  "outro_seconds": 3,
+  "groups": [
+    {"family": "picture_dialogue", "heading": "Dialogues avec illustrations", "source_questions": [1, 4]},
+    {"family": "public_announcement", "heading": "Annonces publiques", "source_questions": [5, 8]},
+    {"family": "voicemail", "heading": "Messages sur répondeur", "source_questions": [9, 13]},
+    {"family": "street_interview", "heading": "Micro-trottoirs", "source_questions": [16, 17, 18]},
+    {"family": "radio_chronicle", "heading": "Chronique radio", "source_questions": [22]},
+    {"family": "interview", "heading": "Interview radio", "source_questions": [23, 24]},
+    {"family": "reportage", "heading": "Reportage radio", "source_questions": [29, 30]},
+    {"family": "varied_document", "heading": "Documents audio variés", "source_questions": [32, 34]}
+  ],
+  "explanations": {
+    "1": "La cliente passe à la caisse libre-service et refuse de prendre un sac.",
+    "4": "Le résident utilise un casier pour récupérer son colis en l’absence du concierge.",
+    "5": "Un dégât d’eau oblige à déplacer l’atelier de reliure au sous-sol.",
+    "8": "Le code reçu par courriel remplace le billet papier à l’entrée.",
+    "9": "Le nettoyage du tapis est reporté parce que la machine doit être réparée.",
+    "13": "À cause de la pluie, le cours de yoga est déplacé dans la salle deux du centre culturel.",
+    "16": "Cet espace de travail près de son domicile lui évite un long trajet certains jours.",
+    "17": "Elle préfère échanger des livres entre voisins plutôt que de les jeter.",
+    "18": "Il appuie la réduction de la vitesse devant l’école, mais refuse la fermeture complète de la rue.",
+    "22": "La bibliothèque veut encourager le retour des documents sans décourager les lecteurs occasionnels.",
+    "23": "Le déneigement laisse aux producteurs plus de temps pour installer leurs stands en toute sécurité.",
+    "24": "Le nouvel horaire semble prolonger les visites, sans promettre d’augmentation des ventes.",
+    "29": "La clinique mobile s’arrête en priorité près des écoles sans accès régulier à un dentiste.",
+    "30": "Pour un traitement complet, la famille est orientée vers un professionnel partenaire.",
+    "32": "Les membres sont invités à vérifier leur consommation d’eau sur le portail et à signaler seulement les valeurs inhabituelles.",
+    "34": "Le prochain traversier, prévu à quatorze heures, est retardé de trente minutes : il partira à quatorze heures trente."
+  },
+  "authorization": {
+    "date": "2026-12-03",
+    "user_request": "December 2026 TEF Canada full listening video using unused Mock M02 exercises with inline reveal chime.",
+    "scope": "Fresh December edition using Mock M02 (16 questions / 14 recordings across all 8 families), strictly under 15 minutes."
+  }
+}
