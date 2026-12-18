@@ -379,6 +379,22 @@ short comedy/practice adaptation, not a change to the full-practice default.
 
 ## Publication tasks
 
+### December 2026 Live2D Publishing & Automation (recorded December 18, 2026)
+
+- [x] **German December Shorts · Batch 1 (`buffer-german` · Instagram `deutschkompass_ig` & TikTok `deutschlernenkompass`):** Fixed Dec 18 ÖIF B1 Amazon link (`https://amzn.eu/d/04TAwoKL`), moved Dec 19–20 morning posts to `13:00 CET`, prepended 3-frame (`0.125s`) editorial `cover.jpg` openers at `t = 0`, and scheduled 6 clips (12 posts, `thumbnailOffset: 0`) through **Dec 23 `13:00 CET`** (10/10 Buffer Free queue full).
+- [ ] **German December Shorts · Batch 2 (`buffer-german` refill on ~Dec 23, 2026):** Upload and schedule the 10 pre-built cover-prepended MP4s (`thumbnailOffset: 0`, `shouldShareToFeed: true`, `type: "reel"` on IG) to Instagram (`69b8738f7be9f8b1716213af`) and TikTok (`69b874af7be9f8b171621938`) in `buffer-german` ("My Organization", org `69b80c4eaf64324f8528b25b`):
+  1. `2026-12-23T18:30:00+01:00` — **ÖIF B1 Hören #09:** `posts/listening_2026_12_ep02/oeif_b1_listening_2026_12_ep02/reels/09_teil4_aufgaben_18_20/09_teil4_aufgaben_18_20.mp4` (`https://amzn.eu/d/04TAwoKL`)
+  2. `2026-12-24T18:30:00+01:00` — **fide Sprechen #03:** `posts/speaking_2026_12_ep02/fide_a2_b1_speaking_2026_12_ep02/reels/03_b1_gespraech_weiterbildung/03_b1_gespraech_weiterbildung.mp4` (`https://amzn.eu/d/0cFUP7BV`)
+  3. `2026-12-25T18:30:00+01:00` — **ÖIF B1 Sprechen #01:** `posts/speaking_2026_12_ep02/oeif_b1_speaking_2026_12_ep02/reels/01_teil1_sich_vorstellen/01_teil1_sich_vorstellen.mp4` (`https://amzn.eu/d/04TAwoKL`)
+  4. `2026-12-26T13:00:00+01:00` — **ÖIF A2 Hören #01:** `posts/listening_2026_12_ep02/oeif_a2_listening_2026_12_ep02/reels/01_teil1_mobilbox_1_7/01_teil1_mobilbox_1_7.mp4` (`https://amzn.eu/d/0afqgrGT`)
+  5. `2026-12-26T18:30:00+01:00` — **ÖIF B1 Sprechen #02:** `posts/speaking_2026_12_ep02/oeif_b1_speaking_2026_12_ep02/reels/02_teil2_bildbeschreibung/02_teil2_bildbeschreibung.mp4` (`https://amzn.eu/d/04TAwoKL`)
+  6. `2026-12-27T13:00:00+01:00` — **ÖIF A2 Hören #04:** `posts/listening_2026_12_ep02/oeif_a2_listening_2026_12_ep02/reels/04_teil3_meldungen_10_12/04_teil3_meldungen_10_12.mp4` (`https://amzn.eu/d/0afqgrGT`)
+  7. `2026-12-27T18:30:00+01:00` — **ÖIF B1 Sprechen #03:** `posts/speaking_2026_12_ep02/oeif_b1_speaking_2026_12_ep02/reels/03_teil3_gemeinsam_planen/03_teil3_gemeinsam_planen.mp4` (`https://amzn.eu/d/04TAwoKL`)
+  8. `2026-12-28T18:30:00+01:00` — **ÖIF B2 Hören #01:** `posts/listening_2026_12_ep02/oeif_b2_listening_2026_12_ep02/reels/01_teil1_nachrichten_41_45/01_teil1_nachrichten_41_45.mp4` (`https://amzn.eu/d/07GfdR1Q`)
+  9. `2026-12-29T18:30:00+01:00` — **ÖIF B2 Hören #02:** `posts/listening_2026_12_ep02/oeif_b2_listening_2026_12_ep02/reels/02_teil2_interview_46_50/02_teil2_interview_46_50.mp4` (`https://amzn.eu/d/07GfdR1Q`)
+  10. `2026-12-30T18:30:00+01:00` — **ÖIF B2 Hören #04:** `posts/listening_2026_12_ep02/oeif_b2_listening_2026_12_ep02/reels/04_teil3_kurztexte_56_57/04_teil3_kurztexte_56_57.mp4` (`https://amzn.eu/d/07GfdR1Q`)
+- [x] **YouTube Data API v3 Uploader & Comment-Reply Tool (`tools/youtube_cli.py`):** Configured free Google Cloud Desktop OAuth client (`.youtube_auth/client_secret.json`, gitignored) and verified all 3 YouTube accounts (`german`: Deutsch Kompass, `french`: French Compass, `third`: Alex Wong | VoiceLadder) with 100 free uploads/day, scheduled Shorts (`publishAt`), long-form thumbnails/playlists, and viewer comment reading/replying.
+
 Items marked closed at the user's request on October 26, 2026 were not independently verified; closure alone does not establish production, publication or approval.
 
 - [x] Record a [TEF Canada publication proposal for 2026-2027](tef_canada_publication_plan_2026_2027.md) with a proposed four-week speaking/listening queue, Canadian seasonal opportunities, existing asset readiness, source-backed event dates and separate preview/production/publication gates.

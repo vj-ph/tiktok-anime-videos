@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>ÖIF B1 Sprechen · Live2D Lea Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1280px; height: 720px; overflow: hidden; background: #f6e7cf;
+      font-family: 'Segoe UI', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; }
+    #stage { position: relative; width: 1280px; height: 720px; overflow: hidden; }
+    canvas#bg3d { position: absolute; inset: 0; width: 1280px; height: 720px; display: block; z-index: 1; }
+    canvas#live2d { position: absolute; inset: 0; width: 1280px; height: 720px; display: block; z-index: 12; pointer-events: none; }
+
+    #topbar {
+      position: absolute; top: 14px; left: 24px; right: 24px;
+      display: flex; align-items: center; justify-content: space-between; z-index: 25;
+    }
+    .left-pills { display: flex; align-items: center; gap: 10px; }
+    .brand-pill {
+      display: flex; align-items: center; gap: 9px;
+      background: rgba(255, 252, 245, 0.94); color: #1f3a36;
+      padding: 7px 15px 7px 9px; border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.14); font-weight: 800; font-size: 17px;
+    }
+    .brand-pill img { width: 30px; height: 30px; border-radius: 50%; object-fit: contain; }
+    .flag-at {
+      width: 26px; height: 17px; border-radius: 3px; display: inline-block;
+      background: linear-gradient(#e32934 0 33.3%, #fff 33.3% 66.6%, #e32934 66.6%);
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.14);
+    }
+    .topic-pill {
+      background: rgba(24, 44, 42, 0.88); color: #f8f2e4;
+      padding: 8px 18px; border-radius: 999px; font-weight: 700; font-size: 17px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+    }
+    #book-dock {
+      display: flex; align-items: center; gap: 11px;
+      background: rgba(255, 252, 246, 0.96); color: #1a312e;
+      padding: 6px 14px 6px 8px; border-radius: 14px;
+      border: 2px solid rgba(44, 110, 92, 0.28);
+      box-shadow: 0 8px 22px rgba(14, 24, 24, 0.22);
+    }
+    #book-dock img {
+      width: 44px; height: 64px; object-fit: cover; border-radius: 5px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.22);
+    }
+    .dock-text { display: flex; flex-direction: column; gap: 2px; line-height: 1.18; }
+    .dock-title { font-size: 14px; font-weight: 800; color: #162b2a; }
+    .dock-cta {
+      font-size: 13px; font-weight: 800; color: #fff;
+      background: #2c6e5c; padding: 3px 9px; border-radius: 6px;
+      display: inline-block; width: fit-content; margin-top: 2px;
+    }
+
+    #photo-card {
+      position: absolute; left: 32px; top: 102px; width: 690px; height: 472px;
+      border-radius: 22px; overflow: hidden; z-index: 10;
+      border: 6px solid rgba(255, 252, 246, 0.96);
+      box-shadow: 0 20px 48px rgba(24, 20, 16, 0.26);
+      background: #fff;
+    }
+    #photo-card img { width: 100%; height: 100%; object-fit: cover; transform-origin: center center; }
+
+    #subtitle-wrap {
+      position: absolute; left: 32px; right: 32px; bottom: 20px; z-index: 20;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #subtitle-box {
+      width: 100%; background: rgba(255, 252, 246, 0.96); color: #172a36;
+      padding: 15px 28px; border-radius: 18px; text-align: center;
+      font-size: 30px; font-weight: 700; line-height: 1.35;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      border: 2px solid rgba(44, 110, 92, 0.22);
+    }
+    .role-prefix {
+      display: inline-block; margin-right: 10px; padding: 2px 12px; border-radius: 9px;
+      background: #c86333; color: #fff; font-size: 22px; vertical-align: middle;
+    }
+    .w-tok { display: inline-block; padding: 1px 5px; border-radius: 7px; }
+    .w-tok.active {
+      background: #f5cc72; color: #142422;
+      box-shadow: 0 2px 6px rgba(180, 120, 20, 0.26);
+    }
+    .w-tok.spoken { color: #2b4e49; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="bg3d" width="1280" height="720"></canvas>
+    <div id="photo-card"><img id="photo-img" src="assets/bild_01.jpg" alt="" /></div>
+    <canvas id="live2d" width="1280" height="720"></canvas>
+    <div id="topbar">
+      <div class="left-pills">
+        <div class="brand-pill">
+          <img src="assets/logo.png" alt="" />
+          <span class="flag-at"></span>
+          <span>DeutschKompass · Live2D</span>
+        </div>
+        <div class="topic-pill">ÖIF B1 · Bildbeschreibung mit Lea</div>
+      </div>
+      <div id="book-dock">
+        <img src="assets/cover_speaking.jpg" alt="" />
+        <div class="dock-text">
+          <span class="dock-title">ÖIF B1 Sprechen + Schreiben</span>
+          <span class="dock-cta">→ Amazon: Link in Beschreibung</span>
+        </div>
+      </div>
+    </div>
+    <div id="subtitle-wrap">
+      <div id="subtitle-box"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { Studio3DBackground } from './shared/scenes3d.mjs';
+    import { Live2DPlayer, evaluateVisemeWeights } from './shared/live2d_player.mjs';
+
+    const data = await fetch('build/lea_demo/data.json').then(r => r.json());
+    await Promise.all(['assets/logo.png', 'assets/cover_speaking.jpg', 'assets/bild_01.jpg'].map(src => new Promise(res => {
+      const img = new Image(); img.onload = res; img.onerror = res; img.src = src;
+    })));
+
+    const bg = new Studio3DBackground(document.getElementById('bg3d'), 1280, 720);
+    const live2d = new Live2DPlayer(document.getElementById('live2d'), 1280, 720);
+    await live2d.loadRig('characters/rig/lea');
+    // Deterministic 60Hz Physics3 pre-simulation across the entire clip
+    live2d.preSimulatePhysics(data.duration);
+
+    const photoImg = document.getElementById('photo-img');
+    const subBox = document.getElementById('subtitle-box');
+    const subWrap = document.getElementById('subtitle-wrap');
+
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderWordCue(cue, localT) {
+      if (!cue || !cue.words) return '';
+      return '<span class="role-prefix">Lea</span>' + cue.words.map(w => {
+        const cls = (localT >= w.s && localT <= w.e)
+          ? 'w-tok active'
+          : (localT > w.e ? 'w-tok spoken' : 'w-tok');
+        return `<span class="${cls}">${esc(w.w)}</span>`;
+      }).join(' ');
+    }
+
+    window.DUR = data.duration;
+    window.FPS = data.fps;
+    window.render = (t) => {
+      bg.render('cafe', t);
+
+      const zoom = 1.0 + 0.035 * (0.5 + 0.5 * Math.sin(t * 0.28));
+      photoImg.style.transform = `scale(${zoom.toFixed(4)})`;
+
+      const ev = data.events.find(e => t >= e.start && t < e.end);
+      let speaking = false;
+      let loudness = 0;
+      let visemeWeights = { C: 1, A: 0, I: 0, U: 0, O: 0 };
+
+      if (ev) {
+        speaking = true;
+        const localT = Math.max(0, t - ev.start);
+        const idx = Math.min((ev.lip_env?.length || 1) - 1, Math.max(0, Math.floor(localT * data.fps)));
+        loudness = ev.lip_env ? ev.lip_env[idx] : 0;
+        visemeWeights = evaluateVisemeWeights(ev.phonemes, localT, loudness);
+
+        const cue = ev.cues.find(c => localT >= c.start && localT < c.end) || ev.cues[ev.cues.length - 1];
+        subWrap.style.display = 'flex';
+        subBox.innerHTML = renderWordCue(cue, localT);
+      } else {
+        subWrap.style.display = 'none';
+      }
+
+      live2d.render({
+        t,
+        centerX: 995,
+        topY: 74,
+        scale: 0.44,
+        speaking,
+        loudness,
+        visemeWeights,
+      });
+    };
+
+    window.READY = true;
+  </script>
+</body>
+</html>

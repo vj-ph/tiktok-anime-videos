@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="de" data-layout="landscape">
+<head>
+  <meta charset="UTF-8" />
+  <title>December Listening Live2D Studio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { overflow: hidden; background: #f4ede1;
+      font-family: 'Segoe UI', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; color: #1b302e; }
+    html[data-layout="landscape"], html[data-layout="landscape"] body, html[data-layout="landscape"] #stage {
+      width: 1280px; height: 720px;
+    }
+    html[data-layout="portrait"], html[data-layout="portrait"] body, html[data-layout="portrait"] #stage {
+      width: 720px; height: 1280px;
+    }
+    #stage { position: relative; overflow: hidden; }
+    canvas#bg3d { position: absolute; inset: 0; display: block; z-index: 1; }
+    canvas#live2d { position: absolute; inset: 0; display: block; z-index: 12; pointer-events: none; }
+
+    /* ---------- LANDSCAPE TOPBAR ---------- */
+    #topbar {
+      position: absolute; top: 14px; left: 26px; right: 26px;
+      display: flex; align-items: center; justify-content: space-between; z-index: 25;
+    }
+    .left-pills { display: flex; align-items: center; gap: 10px; }
+    .brand-pill {
+      display: flex; align-items: center; gap: 9px;
+      background: rgba(255, 253, 249, 0.95); padding: 7px 16px 7px 10px;
+      border-radius: 999px; font-weight: 800; font-size: 17px; color: #1d3533;
+      box-shadow: 0 5px 16px rgba(0,0,0,0.09);
+    }
+    .brand-pill img.brand-logo { width: 30px; height: 30px; border-radius: 50%; object-fit: contain; }
+    .flag-box {
+      width: 26px; height: 18px; border-radius: 3px; display: inline-flex;
+      align-items: center; justify-content: center; overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.14); flex-shrink: 0;
+    }
+    .flag-at { background: linear-gradient(#e32934 0 33.3%, #fff 33.3% 66.6%, #e32934 66.6%); }
+    .flag-ch {
+      width: 20px; height: 20px; background: #d52b1e; position: relative; border-radius: 3px;
+    }
+    .flag-ch::before, .flag-ch::after {
+      content: ''; position: absolute; background: #fff; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    }
+    .flag-ch::before { width: 12px; height: 4px; }
+    .flag-ch::after { width: 4px; height: 12px; }
+    .flag-box img { width: 100%; height: 100%; object-fit: cover; }
+
+    .part-pill {
+      background: #2b3d4a; color: #fff; font-weight: 800; font-size: 17px;
+      padding: 8px 18px; border-radius: 999px; box-shadow: 0 5px 14px rgba(0,0,0,0.12);
+      white-space: nowrap;
+    }
+
+    /* ---------- PERSISTENT COMPACT BOOK DOCK ---------- */
+    #book-dock {
+      display: flex; align-items: center; gap: 11px;
+      background: rgba(255, 253, 248, 0.96); color: #1a312e;
+      padding: 6px 14px 6px 8px; border-radius: 14px;
+      border: 2px solid rgba(43, 61, 74, 0.25);
+      box-shadow: 0 8px 20px rgba(20, 36, 34, 0.14);
+      z-index: 25;
+    }
+    #book-dock.hidden { display: none; }
+    #book-dock img {
+      width: 44px; height: 64px; object-fit: contain; border-radius: 5px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.18); background: #fff;
+    }
+    .dock-text { display: flex; flex-direction: column; gap: 2px; line-height: 1.18; }
+    .dock-title { font-size: 14px; font-weight: 800; color: #162b2a; }
+    .dock-cta {
+      font-size: 13px; font-weight: 800; color: #fff;
+      background: #245c4e; padding: 3px 9px; border-radius: 6px;
+      display: inline-block; width: fit-content; margin-top: 2px;
+    }
+
+    /* ---------- LANDSCAPE CARD AREA ---------- */
+    #card-area {
+      position: absolute; top: 100px; left: 28px; right: 28px; bottom: 24px; z-index: 10;
+      display: flex; align-items: stretch;
+    }
+    #card-area.with-host { right: 472px; }
+
+    .main-card {
+      flex: 1; background: rgba(255, 253, 248, 0.96);
+      border-radius: 26px; padding: 26px 38px 20px;
+      border: 2px solid rgba(196, 152, 106, 0.34);
+      box-shadow: 0 18px 46px rgba(30, 36, 40, 0.14);
+      display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; --fs: 1;
+    }
+    .card-body {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      min-height: 0;
+    }
+    .eyebrow {
+      color: #2c6e5c; font-size: calc(20px * var(--fs)); font-weight: 800; letter-spacing: 0.6px;
+      text-transform: uppercase; margin-bottom: calc(12px * var(--fs));
+    }
+    h1 { font-size: calc(64px * var(--fs)); line-height: 1.14; color: #1c2c38; margin-bottom: calc(16px * var(--fs)); }
+    h2 { font-size: calc(44px * var(--fs)); line-height: 1.22; color: #1c2c38; margin-bottom: calc(18px * var(--fs)); }
+    p.lead { font-size: calc(30px * var(--fs)); line-height: 1.4; color: #3d525c; margin-bottom: calc(12px * var(--fs)); }
+    p.instruction { font-size: calc(35px * var(--fs)); line-height: 1.44; color: #1f333b; font-weight: 600; }
+
+    .w-tok { display: inline-block; padding: 1px 5px; border-radius: 7px; }
+    .w-tok.active {
+      background: #f5cc72; color: #16242c;
+      box-shadow: 0 2px 6px rgba(180, 120, 20, 0.24);
+    }
+    .w-tok.spoken { color: #2a534c; }
+
+    /* Standard MC options — huge, airy, mobile-first! */
+    .options { display: flex; flex-direction: column; gap: calc(14px * var(--fs)); }
+    .option {
+      display: flex; align-items: center; gap: calc(18px * var(--fs));
+      padding: calc(18px * var(--fs)) calc(24px * var(--fs)); border-radius: 16px;
+      border: 2px solid #c6d6ce; background: #fcfefd;
+      font-size: calc(36px * var(--fs)); line-height: 1.24; font-weight: 600; color: #1a2d33;
+    }
+    .option .letter { color: #245c4e; font-weight: 800; min-width: calc(32px * var(--fs)); }
+    .option.correct {
+      background: #dff2e7; border-color: #2c7a5f; color: #154534;
+      box-shadow: 0 4px 14px rgba(44, 122, 95, 0.16);
+    }
+
+    /* ÖIF A2 compact multi-question grid (up to 7 items cleanly!) */
+    .compact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: calc(10px * var(--fs)); }
+    .compact-item {
+      background: #f8fbf9; border: 1.5px solid #d2e0d8; border-radius: 12px;
+      padding: calc(10px * var(--fs)) calc(14px * var(--fs));
+    }
+    .compact-item h3 { font-size: calc(21px * var(--fs)); color: #1c2c38; margin-bottom: calc(6px * var(--fs)); }
+    .compact-opts { display: flex; flex-wrap: wrap; gap: calc(6px * var(--fs)); }
+    .compact-opt {
+      font-size: calc(18px * var(--fs)); padding: calc(5px * var(--fs)) calc(9px * var(--fs)); border-radius: 8px;
+      flex: 1; min-width: 110px; border: 1.5px solid #c8d8cf; background: #fff; font-weight: 600;
+    }
+    .compact-opt.correct { background: #dff2e7; border-color: #2c7a5f; color: #154534; font-weight: 800; }
+
+    /* Overview list (ÖIF A2 Part 2/3/4 reading) */
+    .overview-list { display: flex; flex-direction: column; gap: calc(12px * var(--fs)); }
+    .overview-row {
+      background: #f8fbf9; border: 2px solid #d1dfd7; border-radius: 14px;
+      padding: calc(14px * var(--fs)) calc(18px * var(--fs));
+      font-size: calc(26px * var(--fs)); font-weight: 600; color: #1b2f35; line-height: 1.3;
+    }
+    .overview-row strong { color: #245c4e; margin-right: 8px; }
+    .overview-sub { font-size: calc(21px * var(--fs)); color: #46605c; margin-top: 5px; font-weight: 500; }
+
+    /* Pair (ÖIF B1 Teil 3 & TEF 2-question pairs) */
+    .pair-wrap { display: flex; flex-direction: column; gap: calc(12px * var(--fs)); }
+    .pair-block h2 { font-size: calc(27px * var(--fs)); margin-bottom: calc(8px * var(--fs)); }
+    .pair-block .options { gap: calc(7px * var(--fs)); }
+    .pair-block .option { font-size: calc(23px * var(--fs)); padding: calc(10px * var(--fs)) calc(15px * var(--fs)); }
+    .binary-row { display: flex; gap: calc(14px * var(--fs)); }
+    .binary-row .option { flex: 1; justify-content: center; }
+
+    /* Matching (ÖIF B1 Teil 4 with Beispiel grey-out) */
+    .matching-wrap h2 { font-size: calc(29px * var(--fs)); margin-bottom: calc(10px * var(--fs)); }
+    .matching-wrap .options { gap: calc(7px * var(--fs)); }
+    .matching-wrap .option { font-size: calc(24px * var(--fs)); padding: calc(10px * var(--fs)) calc(18px * var(--fs)); }
+    .option.used-example { opacity: 0.42; background: #f2f4f2; border-style: dashed; color: #5c6b68; }
+    .option .tag-ex {
+      margin-left: auto; font-size: calc(15px * var(--fs)); font-weight: 800; text-transform: uppercase;
+      background: #dce3df; color: #475855; padding: 3px 9px; border-radius: 7px;
+    }
+
+    /* fide B1 oral_response & solution highlight */
+    .oral-box {
+      background: #f4f9f6; border: 2px solid #c6dcd1; border-radius: 18px;
+      padding: calc(26px * var(--fs)) calc(30px * var(--fs)); margin-top: calc(14px * var(--fs));
+      font-size: calc(34px * var(--fs)); line-height: 1.42; color: #1a3330;
+    }
+    .oral-box.solution { background: #dff2e7; border-color: #2c7a5f; color: #154534; font-weight: 700; }
+
+    /* ÖIF B2 true/false statements */
+    .stmt-list { display: flex; flex-direction: column; gap: calc(10px * var(--fs)); }
+    .stmt-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      background: #f9fbfa; border: 2px solid #d1dfd7; border-radius: 14px;
+      padding: calc(12px * var(--fs)) calc(18px * var(--fs));
+    }
+    .stmt-text { font-size: calc(24px * var(--fs)); font-weight: 600; color: #1b2f35; flex: 1; line-height: 1.26; }
+    .stmt-badges { display: flex; gap: 8px; flex-shrink: 0; }
+    .tf-pill {
+      padding: calc(7px * var(--fs)) calc(15px * var(--fs)); border-radius: 9px; border: 1.5px solid #bdd0c6;
+      background: #fff; font-size: calc(19px * var(--fs)); font-weight: 700; color: #36504d;
+    }
+    .tf-pill.correct { background: #dff2e7; border-color: #2c7a5f; color: #154534; }
+
+    /* fide picture_choice */
+    .fide-wrap { display: flex; flex-direction: column; gap: calc(14px * var(--fs)); align-items: center; }
+    .fide-img {
+      width: 100%; max-height: calc(270px * var(--fs)); object-fit: contain; border-radius: 16px;
+      border: 3px solid #dce6e0; background: #fff;
+    }
+    .fide-choices { display: flex; gap: 14px; width: 100%; }
+    .fide-choices .option { flex: 1; justify-content: center; font-size: calc(28px * var(--fs)); padding: calc(14px * var(--fs)) 14px; }
+
+    /* TEF 4-illustration grid */
+    .tef-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .tef-tile {
+      background: #fff; border: 3px solid #cbd9d2; border-radius: 16px; padding: 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .tef-tile.correct { background: #dff2e7; border-color: #2c7a5f; box-shadow: 0 6px 18px rgba(44, 122, 95, 0.22); }
+    .tef-tile img { width: 100%; height: 220px; object-fit: contain; border-radius: 10px; }
+    .tef-letter { font-size: calc(26px * var(--fs)); font-weight: 800; color: #245c4e; }
+    .tef-expl {
+      margin-top: calc(10px * var(--fs)); padding: calc(10px * var(--fs)) calc(16px * var(--fs)); border-radius: 12px;
+      background: #e2f2e9; color: #154534; font-size: calc(22px * var(--fs)); font-weight: 700;
+    }
+
+    /* CTA layout */
+    .cta-grid { display: flex; align-items: center; gap: 28px; margin: auto 0; }
+    .cta-grid img {
+      width: 205px; height: 298px; object-fit: contain; border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.18); background: #fff; flex-shrink: 0;
+    }
+    .cta-amazon {
+      display: inline-block; margin-top: calc(16px * var(--fs)); background: #245c4e; color: #fff;
+      font-size: calc(23px * var(--fs)); font-weight: 800; padding: calc(12px * var(--fs)) calc(22px * var(--fs)); border-radius: 12px;
+    }
+
+    /* Footer phase + countdown + progress bar */
+    .phase-bar { border-top: 2px solid #dce3de; padding-top: 12px; margin-top: 12px; }
+    .phase-row {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 21px; font-weight: 800;
+    }
+    .phase-label { color: #9c5b2e; }
+    .phase-label.reveal { color: #1e6b4f; }
+    .countdown { font-size: 28px; color: #245c4e; font-variant-numeric: tabular-nums; }
+    .progress-track {
+      height: 10px; background: #dce8e1; border-radius: 999px; margin-top: 8px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, #2c7a5f, #5aa68c);
+      border-radius: 999px; transform-origin: left center;
+    }
+
+    #host-badge {
+      position: absolute; right: 160px; bottom: 26px; z-index: 20;
+      background: rgba(43, 61, 74, 0.92); color: #fff; font-weight: 800; font-size: 18px;
+      padding: 6px 22px; border-radius: 999px; box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+      display: none;
+    }
+    #host-badge.show { display: block; }
+
+    /* ============================================================
+       PORTRAIT 9:16 (720 x 1280) — Strict TikTok / IG Reels Safe Zone
+       (Scaled from 1080x1920 safe zone: top>=180px, bottom>=325px, right>=168px rail, left>=63px)
+       ============================================================ */
+    html[data-layout="portrait"] #topbar {
+      top: 120px; left: 42px; right: 68px;
+    }
+    html[data-layout="portrait"] .brand-pill { font-size: 15px; padding: 6px 12px 6px 8px; gap: 7px; }
+    html[data-layout="portrait"] .brand-pill img.brand-logo { width: 26px; height: 26px; }
+    html[data-layout="portrait"] .part-pill { font-size: 15px; padding: 6px 13px; }
+
+    /* Portrait persistent Book Dock strictly above bottom caption/audio zone & clear of right rail! */
+    html[data-layout="portrait"] #book-dock {
+      position: absolute; left: 42px; right: 112px; bottom: 218px;
+      padding: 8px 14px 8px 10px; border-radius: 16px;
+      justify-content: flex-start; gap: 12px;
+    }
+    html[data-layout="portrait"] #book-dock img { width: 46px; height: 66px; }
+    html[data-layout="portrait"] .dock-title { font-size: 16px; }
+    html[data-layout="portrait"] .dock-cta { font-size: 14px; padding: 4px 10px; }
+
+    /* Portrait Card Area: strictly inside safe box [x: 42..608, y: 178..958] */
+    html[data-layout="portrait"] #card-area {
+      top: 178px; left: 42px; right: 112px; bottom: 322px;
+    }
+    html[data-layout="portrait"] #card-area.with-host {
+      right: 112px; bottom: 695px;
+    }
+    html[data-layout="portrait"] #card-area.with-host.is-cta {
+      bottom: 585px;
+    }
+    html[data-layout="portrait"] .main-card { padding: 20px 22px 16px; border-radius: 22px; }
+    html[data-layout="portrait"] .eyebrow { font-size: calc(17px * var(--fs)); margin-bottom: calc(8px * var(--fs)); }
+    html[data-layout="portrait"] h1 { font-size: calc(48px * var(--fs)); margin-bottom: calc(10px * var(--fs)); }
+    html[data-layout="portrait"] h2 { font-size: calc(32px * var(--fs)); margin-bottom: calc(12px * var(--fs)); }
+    html[data-layout="portrait"] p.lead { font-size: calc(24px * var(--fs)); margin-bottom: calc(10px * var(--fs)); }
+    html[data-layout="portrait"] p.instruction { font-size: calc(27px * var(--fs)); line-height: 1.38; }
+    html[data-layout="portrait"] .option { font-size: calc(27px * var(--fs)); padding: calc(17px * var(--fs)) calc(18px * var(--fs)); gap: 12px; }
+    html[data-layout="portrait"] .options { gap: calc(12px * var(--fs)); }
+    html[data-layout="portrait"] .phase-bar { padding-top: 9px; margin-top: 10px; }
+    html[data-layout="portrait"] .phase-row { font-size: 19px; }
+    html[data-layout="portrait"] .countdown { font-size: 26px; }
+    html[data-layout="portrait"] .compact-grid { grid-template-columns: 1fr; gap: calc(7px * var(--fs)); }
+    html[data-layout="portrait"] .compact-item { padding: calc(8px * var(--fs)) calc(11px * var(--fs)); }
+    html[data-layout="portrait"] .compact-item h3 { font-size: calc(17px * var(--fs)); margin-bottom: calc(4px * var(--fs)); }
+    html[data-layout="portrait"] .compact-opts { flex-direction: row; flex-wrap: nowrap; gap: 5px; }
+    html[data-layout="portrait"] .compact-opt { font-size: calc(15px * var(--fs)); padding: calc(4px * var(--fs)) 6px; flex: 1; min-width: 0; }
+    html[data-layout="portrait"] .overview-row { font-size: calc(22px * var(--fs)); padding: calc(11px * var(--fs)) 14px; }
+    html[data-layout="portrait"] .overview-sub { font-size: calc(18px * var(--fs)); }
+    html[data-layout="portrait"] .pair-block h2 { font-size: calc(22px * var(--fs)); margin-bottom: calc(6px * var(--fs)); }
+    html[data-layout="portrait"] .pair-block .option { font-size: calc(19px * var(--fs)); padding: calc(9px * var(--fs)) 12px; }
+    html[data-layout="portrait"] .matching-wrap h2 { font-size: calc(24px * var(--fs)); margin-bottom: calc(8px * var(--fs)); }
+    html[data-layout="portrait"] .matching-wrap .option { font-size: calc(20px * var(--fs)); padding: calc(10px * var(--fs)) 13px; }
+    html[data-layout="portrait"] .oral-box { font-size: calc(27px * var(--fs)); padding: calc(20px * var(--fs)) calc(22px * var(--fs)); }
+    html[data-layout="portrait"] .stmt-list { gap: calc(9px * var(--fs)); }
+    html[data-layout="portrait"] .stmt-row { flex-direction: column; align-items: stretch; gap: calc(7px * var(--fs)); padding: calc(11px * var(--fs)) 14px; }
+    html[data-layout="portrait"] .stmt-text { font-size: calc(20px * var(--fs)); }
+    html[data-layout="portrait"] .tf-pill { font-size: calc(17px * var(--fs)); padding: calc(5px * var(--fs)) 10px; }
+    html[data-layout="portrait"] .stmt-badges .tf-pill { flex: 1; text-align: center; }
+    html[data-layout="portrait"] .tef-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    html[data-layout="portrait"] .tef-tile { padding: 7px; gap: 5px; }
+    html[data-layout="portrait"] .tef-tile img { height: 185px; }
+    html[data-layout="portrait"] .tef-letter { font-size: calc(22px * var(--fs)); }
+    html[data-layout="portrait"] .tef-expl { font-size: calc(19px * var(--fs)); padding: calc(10px * var(--fs)) 13px; }
+    html[data-layout="portrait"] .fide-img { max-height: calc(300px * var(--fs)); }
+    html[data-layout="portrait"] .fide-choices { flex-direction: column; gap: calc(10px * var(--fs)); }
+    html[data-layout="portrait"] .fide-choices .option {
+      justify-content: flex-start; font-size: calc(25px * var(--fs)); padding: calc(13px * var(--fs)) 18px;
+    }
+    html[data-layout="portrait"] .cta-grid { gap: 18px; }
+    html[data-layout="portrait"] .cta-grid img { width: 145px; height: 210px; }
+    html[data-layout="portrait"] .cta-amazon { font-size: calc(19px * var(--fs)); padding: calc(10px * var(--fs)) 16px; margin-top: 12px; }
+    html[data-layout="portrait"] #host-badge {
+      right: auto; left: 325px; transform: translateX(-50%); bottom: 318px; font-size: 16px; padding: 5px 18px;
+    }
+    html[data-layout="portrait"] #host-badge.on-cta { bottom: 222px; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="bg3d"></canvas>
+    <div id="card-area"><div class="main-card" id="main-card"></div></div>
+    <canvas id="live2d"></canvas>
+    <div id="host-badge">Prüferin</div>
+
+    <div id="topbar">
+      <div class="left-pills">
+        <div class="brand-pill">
+          <img class="brand-logo" id="brand-logo" src="assets/logo.png" alt="" />
+          <span class="flag-box" id="flag-box"></span>
+          <span id="brand-name">DeutschKompass</span>
+        </div>
+        <div class="part-pill" id="part-pill">Hören</div>
+      </div>
+      <div id="book-dock-slot"></div>
+    </div>
+
+    <div id="book-dock">
+      <img id="dock-cover" src="assets/cover_hoeren.jpg" alt="" />
+      <div class="dock-text">
+        <span class="dock-title" id="dock-title">Übungsbuch</span>
+        <span class="dock-cta" id="dock-cta">→ Amazon</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { Studio3DBackground } from './shared/scenes3d.mjs';
+    import { Live2DPlayer, evaluateVisemeWeights } from './shared/live2d_player.mjs';
+
+    const params = new URLSearchParams(location.search);
+    const exam = params.get('exam') || 'oeif_b1';
+    const mode = params.get('mode') === 'full' ? 'full' : 'preview';
+    const layout = params.get('layout') === 'portrait' ? 'portrait' : 'landscape';
+    const W = layout === 'portrait' ? 720 : 1280;
+    const H = layout === 'portrait' ? 1280 : 720;
+
+    document.documentElement.setAttribute('data-layout', layout);
+    const bgCanvas = document.getElementById('bg3d');
+    const l2dCanvas = document.getElementById('live2d');
+    bgCanvas.width = W; bgCanvas.height = H; bgCanvas.style.width = `${W}px`; bgCanvas.style.height = `${H}px`;
+    l2dCanvas.width = W; l2dCanvas.height = H; l2dCanvas.style.width = `${W}px`; l2dCanvas.style.height = `${H}px`;
+
+    // Place #book-dock inside #topbar for landscape, or directly on #stage bottom safe-zone for portrait
+    const bookDock = document.getElementById('book-dock');
+    if (layout === 'landscape') {
+      document.getElementById('book-dock-slot').replaceWith(bookDock);
+    }
+
+    const dataPrefix = mode === 'full' ? `build/dec_full_${exam}` : `build/dec_${exam}`;
+    const data = await fetch(`${dataPrefix}/data.json`).then(r => r.json());
+
+    // Configure brand, flag, book dock
+    document.getElementById('brand-logo').src = data.logo;
+    document.getElementById('brand-name').textContent = data.brand;
+    document.getElementById('dock-cover').src = data.book_cover;
+    document.getElementById('dock-title').textContent = data.book_title;
+    document.getElementById('dock-cta').textContent = `→ ${data.amazon_label}`;
+    const hostBadge = document.getElementById('host-badge');
+    hostBadge.textContent = data.host_label || 'Prüferin';
+
+    const flagBox = document.getElementById('flag-box');
+    if (data.flag === 'at') {
+      flagBox.className = 'flag-box flag-at';
+    } else if (data.flag === 'ch') {
+      flagBox.className = 'flag-box flag-ch';
+    } else {
+      flagBox.className = 'flag-box';
+      flagBox.innerHTML = '<img src="assets/dec/flag_ca.png" alt="" />';
+    }
+
+    // Preload all referenced images
+    const preloadUrls = [data.logo, data.book_cover];
+    if (data.flag === 'ca') preloadUrls.push('assets/dec/flag_ca.png');
+    for (const c of Object.values(data.cards || {})) {
+      if (c.image) preloadUrls.push(c.image);
+      if (c.images) preloadUrls.push(...Object.values(c.images));
+    }
+    await Promise.all(preloadUrls.map(src => new Promise(res => {
+      const img = new Image(); img.onload = res; img.onerror = res; img.src = src;
+    })));
+
+    const bg = new Studio3DBackground(bgCanvas, W, H);
+    const live2d = new Live2DPlayer(l2dCanvas, W, H);
+    await live2d.loadRig('characters/rig/prueferin');
+    live2d.preSimulatePhysics(data.duration);
+
+    const cardArea = document.getElementById('card-area');
+    const mainCard = document.getElementById('main-card');
+    const partPill = document.getElementById('part-pill');
+
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function findEvent(t) {
+      for (const ev of data.events) {
+        if (t >= ev.start && t < ev.end) return ev;
+      }
+      return data.events[data.events.length - 1];
+    }
+
+    function buildQuestionCard(c, reveal, ev) {
+      if (c.type === 'compact') {
+        const items = c.questions.map(q => {
+          const opts = Object.entries(q.options).map(([k, v]) => {
+            const cls = reveal && k === q.answer ? 'compact-opt correct' : 'compact-opt';
+            return `<div class="${cls}"><strong>${esc(k)}.</strong> ${esc(v)}</div>`;
+          }).join('');
+          return `<div class="compact-item"><h3>${q.number}. ${esc(q.question)}</h3><div class="compact-opts">${opts}</div></div>`;
+        }).join('');
+        return `<div><div class="eyebrow">${esc(c.label)}</div><div class="compact-grid">${items}</div></div>`;
+      }
+      if (c.type === 'overview') {
+        const rows = c.questions.map(q => {
+          const optsStr = q.options
+            ? Object.entries(q.options).map(([k, v]) => `${k}) ${v}`).join('  ·  ')
+            : '';
+          return `<div class="overview-row"><strong>${q.number}.</strong>${esc(q.question)}${optsStr ? `<div class="overview-sub">${esc(optsStr)}</div>` : ''}</div>`;
+        }).join('');
+        return `<div><div class="eyebrow">${esc(c.label)}</div><div class="overview-list">${rows}</div></div>`;
+      }
+      if (c.type === 'binary') {
+        const q = c.questions[0];
+        const ans = String(q.answer).toLowerCase();
+        const btns = ['richtig', 'falsch'].map(opt => {
+          const cls = reveal && opt === ans ? 'option correct' : 'option';
+          return `<div class="${cls}">${opt[0].toUpperCase() + opt.slice(1)}</div>`;
+        }).join('');
+        return `<div><div class="eyebrow">${esc(c.label)}</div><h2>${q.number ? `${q.number}. ` : ''}${esc(q.question || q.statement)}</h2><div class="binary-row">${btns}</div></div>`;
+      }
+      if (c.type === 'pair') {
+        const blocks = c.questions.map(q => {
+          const num = q.number ? `${q.number}. ` : '';
+          if (q.statement) {
+            const btns = ['richtig', 'falsch'].map(opt => {
+              const cls = reveal && opt === String(q.answer).toLowerCase() ? 'option correct' : 'option';
+              return `<div class="${cls}">${opt[0].toUpperCase() + opt.slice(1)}</div>`;
+            }).join('');
+            return `<div class="pair-block"><h2>${num}${esc(q.statement)}</h2><div class="binary-row">${btns}</div></div>`;
+          }
+          const opts = Object.entries(q.options || {}).map(([k, v]) => {
+            const cls = reveal && k === q.answer ? 'option correct' : 'option';
+            return `<div class="${cls}"><span class="letter">${esc(k)}.</span><span>${esc(v)}</span></div>`;
+          }).join('');
+          return `<div class="pair-block"><h2>${num}${esc(q.question)}</h2><div class="options">${opts}</div></div>`;
+        }).join('');
+        const expl = reveal && c.explanation ? `<div class="tef-expl">${esc(c.explanation)}</div>` : '';
+        return `<div class="pair-wrap"><div class="eyebrow">${esc(c.label)}</div>${blocks}${expl}</div>`;
+      }
+      if (c.type === 'matching') {
+        const q = c.questions[0];
+        const prefix = q.number ? `Aufgabe ${q.number}: ` : '';
+        const greyEx = c.grey_example || null;
+        const opts = Object.entries(q.options || {}).map(([k, v]) => {
+          const isRight = reveal && k === q.answer;
+          const isUsed = greyEx && k === greyEx;
+          const cls = isRight ? 'option correct' : isUsed ? 'option used-example' : 'option';
+          const badge = isUsed ? '<span class="tag-ex">Beispiel</span>' : '';
+          return `<div class="${cls}"><span class="letter">${esc(k)}.</span><span>${esc(v)}</span>${badge}</div>`;
+        }).join('');
+        return `<div class="matching-wrap"><div class="eyebrow">${esc(c.label)}</div><h2>${prefix}${esc(q.question)}</h2><div class="options">${opts}</div></div>`;
+      }
+      if (c.type === 'oral_response') {
+        const box = reveal && c.model_answer
+          ? `<div class="oral-box solution">Lösung: ${esc(c.model_answer)}</div>`
+          : `<div class="oral-box">Hören Sie genau zu und antworten Sie mündlich auf Deutsch.</div>`;
+        return `<div><div class="eyebrow">${esc(c.label)}</div><h2>${c.number ? `${c.number}. ` : ''}${esc(c.question)}</h2>${box}</div>`;
+      }
+      if (c.type === 'statements') {
+        const rows = c.questions.map(q => {
+          const rCls = reveal && (q.answer === true || q.answer === 'richtig') ? 'tf-pill correct' : 'tf-pill';
+          const fCls = reveal && (q.answer === false || q.answer === 'falsch') ? 'tf-pill correct' : 'tf-pill';
+          return `<div class="stmt-row"><span class="stmt-text">${q.number}. ${esc(q.question)}</span><div class="stmt-badges"><span class="${rCls}">Richtig</span><span class="${fCls}">Falsch</span></div></div>`;
+        }).join('');
+        return `<div><div class="eyebrow">${esc(c.label)}</div><div class="stmt-list">${rows}</div></div>`;
+      }
+      if (c.type === 'picture_choice') {
+        const letters = ['A', 'B', 'C', 'D'];
+        const rawEntries = Array.isArray(c.options)
+          ? c.options.map((v, i) => [letters[i], typeof v === 'string' ? v : (v.label || v.text || String(v))])
+          : Object.entries(c.options);
+        const ansUpper = String(c.answer).toUpperCase();
+        const opts = rawEntries.map(([k, v]) => {
+          const isRight = k.toUpperCase() === ansUpper || String(v).toUpperCase() === ansUpper;
+          const cls = reveal && isRight ? 'option correct' : 'option';
+          return `<div class="${cls}"><span class="letter">${esc(k)}.</span><span>${esc(v)}</span></div>`;
+        }).join('');
+        return `<div class="fide-wrap"><div style="width:100%;"><div class="eyebrow">${esc(c.label)}</div><h2 style="margin-bottom:8px;">${esc(c.question)}</h2></div><img class="fide-img" src="${c.image}" alt="" /><div class="fide-choices">${opts}</div></div>`;
+      }
+      if (c.type === 'picture_grid4') {
+        const tiles = Object.entries(c.images).map(([k, src]) => {
+          const cls = reveal && k === c.answer ? 'tef-tile correct' : 'tef-tile';
+          return `<div class="${cls}"><img src="${src}" alt="" /><span class="tef-letter">${esc(k)}</span></div>`;
+        }).join('');
+        const expl = reveal && c.explanation ? `<div class="tef-expl">Réponse ${esc(c.answer)} — ${esc(c.explanation)}</div>` : '';
+        return `<div><div class="eyebrow">${esc(c.label)}</div><h2>${esc(c.question)}</h2><div class="tef-grid">${tiles}</div>${expl}</div>`;
+      }
+      // Default MC (3 or 4 options, optional explanation on reveal)
+      const q = c.questions ? c.questions[0] : c;
+      const opts = Object.entries(q.options || {}).map(([k, v]) => {
+        const cls = reveal && k === q.answer ? 'option correct' : 'option';
+        return `<div class="${cls}"><span class="letter">${esc(k)}.</span><span>${esc(v)}</span></div>`;
+      }).join('');
+      const expl = reveal && (q.explanation || c.explanation) && data.show_explanation_on_reveal
+        ? `<div class="tef-expl">Réponse ${esc(q.answer)} — ${esc(q.explanation || c.explanation)}</div>`
+        : '';
+      return `<div><div class="eyebrow">${esc(c.label)}</div><h2>${q.number && !String(c.label).includes(String(q.number)) ? `${q.number}. ` : ''}${esc(q.question)}</h2><div class="options">${opts}</div>${expl}</div>`;
+    }
+
+    function buildCardHtml(ev) {
+      const reveal = ev.kind === 'reveal';
+      let inner = '';
+      if (ev.card === 'title') {
+        const spans = (ev.words || []).map((w, i) => `<span class="w-tok" id="w-${i}">${esc(w.w)}</span>`).join(' ');
+        inner = `
+          <div style="margin:auto 0;">
+            <div class="eyebrow">${esc(ev.eyebrow)}</div>
+            <h1>${spans}</h1>
+            <p class="lead" style="font-weight:800;color:#245c4e;">${esc(ev.subtitle)}</p>
+          </div>`;
+      } else if (ev.card === 'instruction') {
+        const spans = (ev.words || []).map((w, i) => `<span class="w-tok" id="w-${i}">${esc(w.w)}</span>`).join(' ');
+        inner = `
+          <div style="margin:auto 0;">
+            <div class="eyebrow">${esc(ev.eyebrow)}</div>
+            <h2>${esc(ev.heading)}</h2>
+            <p class="instruction">${spans}</p>
+          </div>`;
+      } else if (ev.card === 'cta') {
+        const spans = (ev.words || []).map((w, i) => `<span class="w-tok" id="w-${i}">${esc(w.w)}</span>`).join(' ');
+        inner = `
+          <div class="cta-grid">
+            <img src="${data.book_cover}" alt="" />
+            <div>
+              <div class="eyebrow">${esc(ev.eyebrow)}</div>
+              <h2 style="margin-bottom:10px;">${esc(data.cta_heading)}</h2>
+              <p class="lead" style="line-height:1.38;">${spans}</p>
+              <div class="cta-amazon">→ ${esc(data.amazon_label)}</div>
+            </div>
+          </div>`;
+      } else if (data.cards[ev.card]) {
+        inner = buildQuestionCard(data.cards[ev.card], reveal);
+      }
+
+      const isSilence = ev.kind === 'silence';
+      const phaseCls = reveal ? 'phase-label reveal' : 'phase-label';
+      const footer = `
+        <div class="phase-bar">
+          <div class="phase-row">
+            <span class="${phaseCls}">${esc(ev.phase)}</span>
+            ${isSilence ? `<span class="countdown" id="countdown-val">${Math.ceil(ev.duration)} s</span>` : ''}
+          </div>
+          ${isSilence ? '<div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>' : ''}
+        </div>`;
+      return `<div class="card-body">${inner}</div>` + footer;
+    }
+
+    /**
+     * Deterministic auto-fit typography: starts at big mobile-first hero sizes (--fs: 1)
+     * and scales down ONLY if the card content would overflow vertically!
+     */
+    function fitCardTypography() {
+      let scale = 1.0;
+      mainCard.style.setProperty('--fs', '1');
+      const body = mainCard.querySelector('.card-body');
+      while (scale > 0.50) {
+        const cardOver = mainCard.scrollHeight > mainCard.clientHeight + 1 || mainCard.scrollWidth > mainCard.clientWidth + 1;
+        const bodyOver = body && (body.scrollHeight > body.clientHeight + 1 || body.scrollWidth > body.clientWidth + 1);
+        if (!cardOver && !bodyOver) break;
+        scale = Math.round((scale - 0.03) * 100) / 100;
+        mainCard.style.setProperty('--fs', String(scale));
+      }
+    }
+
+    let lastEvId = null;
+
+    window.DUR = data.duration;
+    window.FPS = data.fps;
+
+    window.stateKey = (t) => {
+      const ev = findEvent(t);
+      if (ev.prueferin) return `host_${Math.floor(t * 12)}`;
+      if (ev.kind === 'silence') return `sil_${ev.id}_${Math.floor((t - ev.start) * 4)}`;
+      // Static listening/reveal cards cache 1 JPEG per event -> renders 18-min full videos in ~2 min!
+      return `card_${ev.id}`;
+    };
+
+    let bgStaticDone = false;
+    window.render = (t) => {
+      const ev = findEvent(t);
+      const showHost = Boolean(ev.prueferin);
+      if (showHost || !bgStaticDone) {
+        bg.render('exam_studio', t);
+        bgStaticDone = true;
+      }
+      const isCta = ev.card === 'cta';
+      cardArea.classList.toggle('with-host', showHost);
+      cardArea.classList.toggle('is-cta', isCta);
+      hostBadge.classList.toggle('show', showHost);
+      hostBadge.classList.toggle('on-cta', isCta);
+      l2dCanvas.classList.toggle('on-cta', isCta);
+      bookDock.classList.toggle('hidden', isCta);
+      l2dCanvas.style.display = showHost ? 'block' : 'none';
+
+      if (ev.id !== lastEvId) {
+        lastEvId = ev.id;
+        partPill.textContent = ev.part_label || data.title_short;
+        mainCard.innerHTML = buildCardHtml(ev);
+        fitCardTypography();
+      }
+
+      if (showHost) {
+        const speechT = t - ev.start - (ev.speech_offset || 0);
+        const speaking = speechT >= 0 && speechT < (ev.lip_env?.length || 0) / data.fps;
+        let loudness = 0;
+        let visemeWeights = { C: 1, A: 0, I: 0, U: 0, O: 0 };
+        if (speaking) {
+          const idx = Math.min(ev.lip_env.length - 1, Math.max(0, Math.floor(speechT * data.fps)));
+          loudness = ev.lip_env[idx] || 0;
+          visemeWeights = evaluateVisemeWeights(ev.phonemes, speechT, loudness);
+        }
+
+        (ev.words || []).forEach((w, i) => {
+          const el = document.getElementById(`w-${i}`);
+          if (!el) return;
+          el.classList.toggle('active', speechT >= w.s && speechT <= w.e);
+          el.classList.toggle('spoken', speechT > w.e);
+        });
+
+        if (layout === 'portrait') {
+          live2d.render({
+            t,
+            centerX: 325,
+            topY: isCta ? 625 : 535,
+            scale: isCta ? 0.37 : 0.39,
+            speaking,
+            loudness,
+            visemeWeights,
+          });
+        } else {
+          live2d.render({
+            t,
+            centerX: 1038,
+            topY: 82,
+            scale: 0.44,
+            speaking,
+            loudness,
+            visemeWeights,
+          });
+        }
+      }
+
+      if (ev.kind === 'silence') {
+        const rem = Math.max(0, ev.end - t);
+        const frac = Math.max(0, Math.min(1, rem / Math.max(0.001, ev.duration)));
+        const cd = document.getElementById('countdown-val');
+        const fill = document.getElementById('progress-fill');
+        if (cd) cd.textContent = `${Math.ceil(rem)} s`;
+        if (fill) fill.style.transform = `scaleX(${frac.toFixed(4)})`;
+      }
+    };
+
+    window.READY = true;
+  </script>
+</body>
+</html>

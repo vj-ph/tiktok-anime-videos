@@ -45,12 +45,19 @@ Never produce generic AI-looking thumbnails. Follow these rules on every cover:
 Every generated cover set must output a `proof-sheet.jpg` containing:
 1. Full `16:9` YouTube thumbnail with timestamp/chapter safe-zone indicators,
 2. `168×94 px` mobile squint-test thumbnail + grayscale B&W contrast check,
-3. `9:16` portrait cover with `1:1` square, `zoomed_square`, `4:5`, and Reels right-rail overlay guides.
+3. **YouTube Feed Test** (adapted from MIT-licensed `beyondtahir/beyondartist`): our thumbnail paired with its exact duration badge and mobile-truncated primary title next to neighboring YouTube feed cards so stopping power and title–thumbnail complementarity are verified in context,
+4. `9:16` portrait cover with `1:1` square, `zoomed_square`, `4:5`, and Reels right-rail overlay guides.
+
+Pair thumbnail generation with `.github/skills/youtube-seo-packaging/SKILL.md` so titles, first-150-character search snippets, chapters, tags, and A/B variants never duplicate the on-image headline.
 
 Visually inspect `proof-sheet.jpg` before sign-off. Generating covers and post descriptions never modifies frozen video/audio builds and never uploads automatically.
 
-## 4. Command (run from repository root)
+## 4. Commands (run from repository root)
 
 ```bash
+# Legacy 2D listening pipeline
 node listening_2d/publishing/editorial_thumbnails.mjs
+
+# Live2D December listening studio packages
+node oeif_b1_web_studio/generate_december_posts_thumbnails.mjs
 ```

@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="de" data-layout="landscape">
+<head>
+  <meta charset="UTF-8" />
+  <title>December Speaking Live2D Studio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      overflow: hidden; background: #f4ede1;
+      font-family: 'Ubuntu Sans', 'Segoe UI', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif;
+      color: #1b2c34;
+    }
+    html[data-layout="landscape"], html[data-layout="landscape"] body, html[data-layout="landscape"] #stage {
+      width: 1280px; height: 720px;
+    }
+    html[data-layout="portrait"], html[data-layout="portrait"] body, html[data-layout="portrait"] #stage {
+      width: 720px; height: 1280px;
+    }
+    #stage { position: relative; overflow: hidden; }
+    canvas#bg3d { position: absolute; inset: 0; display: block; z-index: 1; }
+    canvas.l2d-layer {
+      position: absolute; inset: 0; display: block; pointer-events: none;
+    }
+    canvas#l2d-prueferin { z-index: 10; }
+    canvas#l2d-lea       { z-index: 11; }
+    canvas#l2d-samir     { z-index: 12; }
+    canvas.l2d-layer.active-spk { z-index: 14; opacity: 1; filter: none; }
+    /* Keep idle listener 100% opaque (never semi-transparent!) with only subtle warm depth */
+    canvas.l2d-layer.idle-spk   { z-index: 10; opacity: 1; filter: brightness(0.93) saturate(0.90); }
+    canvas.l2d-layer.hidden     { display: none; }
+
+    /* ---------- TOPBAR ---------- */
+    #topbar {
+      position: absolute; top: 14px; left: 26px; right: 26px;
+      display: flex; align-items: center; justify-content: space-between; z-index: 26;
+    }
+    .left-pills { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-pill {
+      display: inline-flex; align-items: center; gap: 9px; flex-shrink: 0;
+      background: rgba(255, 253, 249, 0.96); padding: 7px 15px 7px 9px;
+      border-radius: 999px; font-weight: 800; font-size: 16px; color: #1d3533;
+      box-shadow: 0 5px 16px rgba(0,0,0,0.10);
+    }
+    .brand-pill img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+    .flag-slot { display: inline-flex; align-items: center; flex-shrink: 0; }
+    .part-pill {
+      background: #1f3240; color: #fff; font-weight: 800; font-size: 16px;
+      padding: 8px 18px; border-radius: 999px; box-shadow: 0 5px 14px rgba(0,0,0,0.14);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 540px;
+    }
+
+    /* ---------- PERSISTENT COMPACT BOOK DOCK ---------- */
+    #book-dock {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(255, 253, 248, 0.97); color: #1a312e;
+      padding: 6px 14px 6px 8px; border-radius: 14px;
+      border: 2px solid rgba(31, 50, 64, 0.22);
+      box-shadow: 0 8px 20px rgba(20, 36, 34, 0.16);
+      z-index: 26; flex-shrink: 0;
+    }
+    #book-dock.hidden { display: none; }
+    #book-dock img {
+      width: 42px; height: 60px; object-fit: contain; border-radius: 5px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.18); background: #fff;
+    }
+    .dock-text { display: flex; flex-direction: column; gap: 2px; line-height: 1.18; }
+    .dock-title { font-size: 13px; font-weight: 800; color: #162b2a; }
+    .dock-cta {
+      font-size: 12px; font-weight: 800; color: #fff;
+      background: var(--accent, #245c4e); padding: 3px 9px; border-radius: 6px;
+      display: inline-block; width: fit-content; margin-top: 2px;
+    }
+
+    /* ---------- CARD AREA (title / stichpunkte / annonce / topic_choice / cta) ---------- */
+    #card-area {
+      position: absolute; top: 96px; left: 28px; right: 446px; bottom: 152px; z-index: 16;
+      display: none; align-items: stretch;
+    }
+    #card-area.show { display: flex; }
+
+    .main-card {
+      flex: 1; background: rgba(255, 253, 248, 0.97);
+      border-radius: 24px; padding: 24px 34px 20px;
+      border: 2px solid rgba(196, 152, 106, 0.36);
+      box-shadow: 0 18px 46px rgba(24, 32, 38, 0.16);
+      display: flex; flex-direction: column; justify-content: center;
+      overflow: hidden; --fs: 1;
+    }
+    .card-body {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      min-height: 0; overflow: hidden;
+    }
+    .eyebrow {
+      color: var(--accent, #b91c2e); font-size: calc(18px * var(--fs)); font-weight: 900;
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: calc(8px * var(--fs));
+    }
+    .main-card h1 {
+      font-size: calc(54px * var(--fs)); font-weight: 900; line-height: 1.08;
+      color: #162530; letter-spacing: -0.02em; margin-bottom: calc(12px * var(--fs));
+    }
+    .main-card h2 {
+      font-size: calc(34px * var(--fs)); font-weight: 900; line-height: 1.16;
+      color: #162530; margin-bottom: calc(12px * var(--fs));
+    }
+    .sub-lead {
+      font-size: calc(24px * var(--fs)); font-weight: 600; color: #435763; line-height: 1.32;
+      margin-bottom: calc(14px * var(--fs));
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: calc(10px * var(--fs)); margin-top: calc(6px * var(--fs)); }
+    .chip {
+      padding: calc(10px * var(--fs)) calc(16px * var(--fs)); border-radius: 12px;
+      background: #f2ece0; border: 2px solid #d7cab5;
+      font-size: calc(20px * var(--fs)); font-weight: 800; color: #1b2e38;
+    }
+    .bullets { list-style: none; display: flex; flex-direction: column; gap: calc(9px * var(--fs)); }
+    .bullets li {
+      font-size: calc(23px * var(--fs)); font-weight: 700; line-height: 1.24;
+      padding: calc(10px * var(--fs)) calc(16px * var(--fs)); border-radius: 12px;
+      background: #f2f6f4; border-left: 6px solid var(--accent-soft, #245c4e); color: #1a2f33;
+    }
+    .hint-bar {
+      margin-top: calc(12px * var(--fs)); padding: calc(9px * var(--fs)) calc(14px * var(--fs));
+      border-radius: 10px; background: #fff4df; border: 1.5px solid #e6c487;
+      font-size: calc(18px * var(--fs)); font-weight: 800; color: #7a4818;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .annonce-banner {
+      width: 100%; height: calc(156px * var(--fs)); object-fit: cover; border-radius: 14px;
+      margin-bottom: calc(12px * var(--fs)); border: 2px solid #dfd4c2; display: block;
+    }
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: calc(14px * var(--fs)); margin-top: calc(8px * var(--fs)); }
+    .choice-box {
+      padding: calc(16px * var(--fs)) calc(18px * var(--fs)); border-radius: 16px;
+      border: 2.5px solid #d4cab9; background: #faf7f0;
+      display: flex; flex-direction: column; gap: calc(6px * var(--fs));
+    }
+    .choice-box.selected {
+      border-color: var(--accent, #d52b1e); background: #fff5f3;
+      box-shadow: 0 8px 20px rgba(213, 43, 30, 0.14);
+    }
+    .choice-tag {
+      font-size: calc(14px * var(--fs)); font-weight: 900; letter-spacing: 0.07em;
+      color: var(--accent, #d52b1e);
+    }
+    .choice-box:not(.selected) .choice-tag { color: #5b6a75; }
+    .choice-title { font-size: calc(25px * var(--fs)); font-weight: 900; color: #172630; line-height: 1.18; }
+    .choice-desc { font-size: calc(18px * var(--fs)); font-weight: 600; color: #4a5c68; line-height: 1.28; }
+
+    /* CTA card layout */
+    .cta-layout { display: flex; align-items: center; gap: calc(28px * var(--fs)); }
+    .cta-cover {
+      width: calc(195px * var(--fs)); height: calc(282px * var(--fs)); object-fit: contain;
+      border-radius: 12px; background: #fff; padding: 6px;
+      border: 2px solid #dcd1be; box-shadow: 0 14px 28px rgba(0,0,0,0.18); flex-shrink: 0;
+    }
+    .cta-pill {
+      display: inline-block; margin-top: calc(12px * var(--fs));
+      padding: calc(12px * var(--fs)) calc(20px * var(--fs)); border-radius: 12px;
+      background: var(--accent, #b91c2e); color: #fff;
+      font-size: calc(21px * var(--fs)); font-weight: 900;
+    }
+
+    /* ---------- PHOTO STAGE (Bildbeschreibung) ---------- */
+    #photo-stage {
+      position: absolute; top: 96px; left: 28px; right: 432px; bottom: 146px; z-index: 16;
+      display: none;
+    }
+    #photo-stage.show { display: block; }
+    #photo-frame {
+      width: 100%; height: 100%; border-radius: 22px; overflow: hidden;
+      background: #1a2228; border: 5px solid #fffdf9;
+      box-shadow: 0 18px 44px rgba(24, 34, 36, 0.22); position: relative;
+    }
+    #photo-img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: center center; }
+    #pause-banner {
+      position: absolute; left: 16px; right: 16px; bottom: 14px;
+      padding: 10px 18px; border-radius: 12px;
+      background: rgba(24, 36, 46, 0.90); color: #fde68a;
+      font-size: 20px; font-weight: 800; display: none;
+      align-items: center; justify-content: space-between;
+    }
+    #pause-banner.show { display: flex; }
+
+    /* ---------- FLOATING MINI-CARD IN DIALOGUE MODE ---------- */
+    #mini-card {
+      position: absolute; top: 92px; left: 50%; transform: translateX(-50%); width: 444px; z-index: 18;
+      background: rgba(255, 253, 248, 0.96); border-radius: 18px;
+      padding: 14px 18px; border: 2px solid rgba(196, 152, 106, 0.48);
+      box-shadow: 0 12px 28px rgba(18, 28, 34, 0.16);
+      display: none;
+    }
+    #mini-card.show { display: block; }
+    .mini-inner { display: flex; flex-direction: column; gap: 8px; }
+    .mini-banner {
+      width: 100%; height: 152px; object-fit: cover; border-radius: 11px;
+      border: 1.5px solid #ddd2be; display: none;
+    }
+    .mini-banner.show { display: block; }
+    .mini-text { min-width: 0; }
+    .mini-title {
+      font-size: 17px; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase;
+      color: var(--accent, #b91c2e); margin-bottom: 6px;
+    }
+    .mini-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .mini-list li {
+      font-size: 20px; font-weight: 700; color: #1c2f38; line-height: 1.24;
+      padding-left: 14px; position: relative;
+    }
+    .mini-list li::before {
+      content: ''; position: absolute; left: 0; top: 9px; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--accent-soft, #245c4e);
+    }
+
+    /* ---------- SUBTITLE BAR WITH WHISPERX WORD HIGHLIGHTING ---------- */
+    #subtitle-wrap {
+      position: absolute; left: 28px; right: 28px; bottom: 14px; z-index: 24;
+      display: none; flex-direction: column; align-items: stretch; gap: 6px;
+    }
+    #subtitle-wrap.show { display: flex; }
+    #subtitle-wrap.narrow { right: 446px; }
+    #subtitle-box {
+      width: 100%; background: rgba(255, 253, 248, 0.98); color: #162830;
+      padding: 14px 24px; border-radius: 18px; text-align: left;
+      font-size: 32px; font-weight: 700; line-height: 1.32;
+      box-shadow: 0 12px 30px rgba(15, 24, 30, 0.20);
+      border: 2px solid rgba(36, 92, 78, 0.24);
+      overflow: hidden; max-height: 132px;
+    }
+    #subtitle-box.question {
+      background: rgba(238, 244, 252, 0.98); border-color: #9cb8d9; color: #162a42;
+    }
+    .role-badge {
+      display: inline-block; margin-right: 10px; padding: 3px 12px; border-radius: 8px;
+      background: #23384a; color: #fff; font-size: 0.76em; font-weight: 900;
+      vertical-align: middle; letter-spacing: 0.02em;
+    }
+    .role-badge.lea { background: #c4582d; }
+    .role-badge.samir { background: #1e665a; }
+    .role-badge.prueferin { background: #23384a; }
+    .w-tok { display: inline-block; padding: 0 3px; border-radius: 6px; }
+    .w-tok.active {
+      background: #f6cd70; color: #132129;
+      box-shadow: 0 2px 5px rgba(180, 120, 20, 0.22);
+    }
+    .w-tok.spoken { color: #244b45; }
+
+    /* ===================================================================== */
+    /* PORTRAIT LAYOUT (720x1280) — STRICT TIKTOK / INSTAGRAM REELS SAFE ZONE */
+    /* ===================================================================== */
+    html[data-layout="portrait"] #topbar {
+      top: 118px; left: 36px; right: 108px;
+      flex-direction: row; align-items: center; gap: 8px;
+    }
+    html[data-layout="portrait"] .left-pills { flex-wrap: nowrap; gap: 7px; width: 100%; }
+    html[data-layout="portrait"] .brand-pill { font-size: 14px; padding: 5px 11px 5px 7px; }
+    html[data-layout="portrait"] .brand-pill img { width: 22px; height: 22px; }
+    html[data-layout="portrait"] .part-pill { font-size: 14px; padding: 6px 12px; max-width: 340px; }
+
+    /* Floating Book Dock at bottom safe line (bottom: 218px, z-index 26 over lower torso!) */
+    html[data-layout="portrait"] #book-dock {
+      position: fixed; left: 36px; right: 112px; bottom: 218px;
+      padding: 7px 14px 7px 9px;
+    }
+    html[data-layout="portrait"] #book-dock img { width: 40px; height: 58px; }
+    html[data-layout="portrait"] .dock-title { font-size: 15px; }
+    html[data-layout="portrait"] .dock-cta { font-size: 13px; }
+
+    /* Card / CTA safe upper area (y = 172..566, 394px tall) -> clean 230px window for host face/shoulders! */
+    html[data-layout="portrait"] #card-area {
+      top: 172px; left: 36px; right: 110px; bottom: 714px;
+    }
+    html[data-layout="portrait"] .main-card { padding: 16px 20px 14px; border-radius: 22px; }
+    html[data-layout="portrait"] .main-card h1 { font-size: calc(44px * var(--fs)); }
+    html[data-layout="portrait"] .main-card h2 { font-size: calc(28px * var(--fs)); }
+    html[data-layout="portrait"] .sub-lead { font-size: calc(20px * var(--fs)); margin-bottom: calc(10px * var(--fs)); }
+    html[data-layout="portrait"] .bullets li { font-size: calc(20px * var(--fs)); padding: calc(8px * var(--fs)) calc(12px * var(--fs)); }
+    html[data-layout="portrait"] .annonce-banner { height: calc(118px * var(--fs)); }
+    html[data-layout="portrait"] .choice-grid { grid-template-columns: 1fr; gap: calc(10px * var(--fs)); }
+    html[data-layout="portrait"] .cta-layout { gap: calc(16px * var(--fs)); }
+    html[data-layout="portrait"] .cta-cover { width: calc(132px * var(--fs)); height: calc(190px * var(--fs)); }
+
+    /* Photo stage safe upper area (y = 172..546, 374px tall) -> full face/mouth/shoulders visible below! */
+    html[data-layout="portrait"] #photo-stage {
+      top: 172px; left: 36px; right: 110px; bottom: 734px;
+    }
+    html[data-layout="portrait"] #pause-banner { font-size: 15px; padding: 7px 12px; }
+
+    /* Mini-card in dialogue portrait mode: large readable text + optional TEF photo on left */
+    html[data-layout="portrait"] #mini-card {
+      top: 168px; left: 36px; right: 110px; width: auto; transform: none;
+      padding: 11px 15px; border-radius: 16px;
+    }
+    html[data-layout="portrait"] .mini-inner { flex-direction: row; align-items: center; gap: 12px; }
+    html[data-layout="portrait"] .mini-banner {
+      width: 152px; height: 118px; flex-shrink: 0; border-radius: 10px;
+    }
+    html[data-layout="portrait"] .mini-title { font-size: 16px; margin-bottom: 5px; }
+    html[data-layout="portrait"] .mini-list { display: flex; flex-direction: column; gap: 4px; }
+    html[data-layout="portrait"] .mini-list li { font-size: 18px; line-height: 1.22; padding-left: 13px; }
+    html[data-layout="portrait"] .mini-list li::before { top: 8px; width: 6px; height: 6px; }
+
+    /* Subtitle bar strictly inside TikTok/Reels safe zone above Book Dock (y >= 818..982) */
+    html[data-layout="portrait"] #subtitle-wrap,
+    html[data-layout="portrait"] #subtitle-wrap.narrow {
+      left: 36px; right: 110px; bottom: 298px;
+    }
+    html[data-layout="portrait"] #subtitle-box {
+      font-size: 27px; padding: 13px 18px; line-height: 1.30;
+      max-height: 166px;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="bg3d"></canvas>
+    <canvas id="l2d-prueferin" class="l2d-layer hidden"></canvas>
+    <canvas id="l2d-lea" class="l2d-layer hidden"></canvas>
+    <canvas id="l2d-samir" class="l2d-layer hidden"></canvas>
+
+    <div id="topbar">
+      <div class="left-pills">
+        <div class="brand-pill">
+          <img id="brand-logo" src="" alt="" />
+          <span id="brand-name"></span>
+        </div>
+        <span id="flag-slot" class="flag-slot"></span>
+        <div id="part-pill" class="part-pill"></div>
+      </div>
+      <div id="book-dock">
+        <img id="dock-cover" src="" alt="" />
+        <div class="dock-text">
+          <div id="dock-title" class="dock-title"></div>
+          <div id="dock-cta" class="dock-cta"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="card-area">
+      <div id="main-card" class="main-card">
+        <div id="card-body" class="card-body"></div>
+      </div>
+    </div>
+
+    <div id="photo-stage">
+      <div id="photo-frame">
+        <img id="photo-img" src="" alt="" />
+        <div id="pause-banner">
+          <span id="pause-text"></span>
+          <span id="pause-sec"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="mini-card">
+      <div class="mini-inner">
+        <img id="mini-banner" class="mini-banner" src="" alt="" />
+        <div class="mini-text">
+          <div id="mini-title" class="mini-title"></div>
+          <ul id="mini-list" class="mini-list"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="subtitle-wrap">
+      <div id="subtitle-box"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { Studio3DBackground } from './shared/scenes3d.mjs';
+    import { Live2DPlayer } from './shared/live2d_player.mjs';
+
+    const params = new URLSearchParams(location.search);
+    const exam = params.get('exam') || 'oeif_b1';
+    const layout = params.get('layout') || 'landscape';
+    const isPortrait = layout === 'portrait';
+    document.documentElement.dataset.layout = layout;
+
+    const W = isPortrait ? 720 : 1280;
+    const H = isPortrait ? 1280 : 720;
+
+    const FLAGS = {
+      AT: `<svg viewBox="0 0 36 24" width="32" height="22" style="border-radius:4px;border:1px solid rgba(0,0,0,0.18);display:block;"><rect width="36" height="8" y="0" fill="#C8102E"/><rect width="36" height="8" y="8" fill="#FFFFFF"/><rect width="36" height="8" y="16" fill="#C8102E"/></svg>`,
+      CH: `<svg viewBox="0 0 28 28" width="24" height="24" style="border-radius:4px;display:block;"><rect width="28" height="28" rx="3" fill="#D52B1E"/><rect x="11.2" y="5.5" width="5.6" height="17" fill="#FFFFFF"/><rect x="5.5" y="11.2" width="17" height="5.6" fill="#FFFFFF"/></svg>`,
+      CA: `<svg viewBox="0 0 36 24" width="32" height="22" style="border-radius:4px;border:1px solid rgba(0,0,0,0.18);display:block;"><rect width="9" height="24" x="0" fill="#C8102E"/><rect width="18" height="24" x="9" fill="#FFFFFF"/><rect width="9" height="24" x="27" fill="#C8102E"/><path d="M18 4.6l1.3 3.4 2.2-.8-.7 2.8 2.6-.5-.7 1.9 1.6.9-1.2 1.3.5 1.7-4.5-.5.3 3.8h-2.8l.3-3.8-4.5.5.5-1.7-1.2-1.3 1.6-.9-.7-1.9 2.6.5-.7-2.8 2.2.8z" fill="#C8102E"/></svg>`,
+    };
+
+    const data = await fetch(`build/dec_spk_${exam}/data.json`).then(r => r.json());
+    document.documentElement.style.setProperty('--accent', data.accent || '#b91c2e');
+    document.documentElement.style.setProperty('--accent-soft', data.accent_soft || '#245c4e');
+    document.getElementById('brand-logo').src = data.logo;
+    document.getElementById('brand-name').textContent = data.brand;
+    document.getElementById('flag-slot').innerHTML = FLAGS[data.flag] || '';
+    document.getElementById('dock-cover').src = data.book_cover;
+    document.getElementById('dock-title').textContent = data.book_title;
+    document.getElementById('dock-cta').textContent = data.book_cta;
+
+    // Move book-dock outside topbar in portrait so it floats cleanly at bottom: 218px
+    if (isPortrait) {
+      document.getElementById('stage').appendChild(document.getElementById('book-dock'));
+    }
+
+    const bgCanvas = document.getElementById('bg3d');
+    bgCanvas.width = W; bgCanvas.height = H;
+    const bg3d = new Studio3DBackground(bgCanvas, W, H);
+
+    // Load only the Live2D rigs used in this exam
+    const usedChars = new Set();
+    for (const ev of data.events) {
+      if (ev.speaker) usedChars.add(ev.speaker);
+      if (ev.left_char) usedChars.add(ev.left_char);
+      if (ev.right_char) usedChars.add(ev.right_char);
+    }
+
+    const players = {};
+    const charCanvases = {};
+    for (const name of ['prueferin', 'lea', 'samir']) {
+      const c = document.getElementById(`l2d-${name}`);
+      c.width = W; c.height = H;
+      charCanvases[name] = c;
+      if (usedChars.has(name)) {
+        const pl = new Live2DPlayer(c, W, H);
+        await pl.loadRig(`characters/rig/${name}`);
+        pl.preSimulatePhysics(data.duration + 2.0);
+        players[name] = pl;
+      }
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function sampleVisemeWeights(charName, t, loudness) {
+      const w = { C: 0, A: 0, I: 0, U: 0, O: 0 };
+      if (loudness < 0.03) { w.C = 1; return w; }
+      const segs = data.visemes?.[charName] || [];
+      const half = 0.042;
+      let total = 0;
+      // Binary search near t
+      let lo = 0, hi = segs.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (segs[mid].e < t - half) lo = mid + 1;
+        else hi = mid;
+      }
+      for (let i = Math.max(0, lo - 1); i < segs.length; i++) {
+        const s = segs[i];
+        if (s.s > t + half) break;
+        const ov = Math.min(t + half, s.e) - Math.max(t - half, s.s);
+        if (ov > 0) {
+          const key = s.v === 'E' ? 'I' : (s.v in w ? s.v : 'A');
+          w[key] += ov;
+          total += ov;
+        }
+      }
+      if (total <= 1e-5) { w.C = 1; return w; }
+      for (const k of Object.keys(w)) w[k] /= total;
+      return w;
+    }
+
+    function sampleLoudness(charName, t) {
+      const arr = data.lip?.[charName];
+      if (!arr || !arr.length) return 0;
+      const idx = Math.max(0, Math.min(arr.length - 1, Math.round(t * data.fps)));
+      return arr[idx] || 0;
+    }
+
+    const mainCard = document.getElementById('main-card');
+    const cardBody = document.getElementById('card-body');
+    const cardArea = document.getElementById('card-area');
+    const photoStage = document.getElementById('photo-stage');
+    const photoImg = document.getElementById('photo-img');
+    const pauseBanner = document.getElementById('pause-banner');
+    const pauseText = document.getElementById('pause-text');
+    const pauseSec = document.getElementById('pause-sec');
+    const miniCard = document.getElementById('mini-card');
+    const miniBanner = document.getElementById('mini-banner');
+    const miniTitle = document.getElementById('mini-title');
+    const miniList = document.getElementById('mini-list');
+    const subWrap = document.getElementById('subtitle-wrap');
+    const subBox = document.getElementById('subtitle-box');
+    const partPill = document.getElementById('part-pill');
+    const bookDock = document.getElementById('book-dock');
+
+    function fitCardTypography() {
+      let lo = 0.50, hi = 1.18, best = 0.72;
+      const fits = (s) => {
+        mainCard.style.setProperty('--fs', s.toFixed(3));
+        return (
+          mainCard.scrollHeight <= mainCard.clientHeight + 1 &&
+          mainCard.scrollWidth <= mainCard.clientWidth + 1 &&
+          cardBody.scrollHeight <= cardBody.clientHeight + 1 &&
+          cardBody.scrollWidth <= cardBody.clientWidth + 1
+        );
+      };
+      for (let i = 0; i < 12; i++) {
+        const mid = (lo + hi) * 0.5;
+        if (fits(mid)) { best = mid; lo = mid; }
+        else hi = mid;
+      }
+      mainCard.style.setProperty('--fs', best.toFixed(3));
+    }
+
+    function fitSubtitleTypography() {
+      const maxFs = isPortrait ? 27 : 32;
+      const minFs = 17;
+      let fs = maxFs;
+      subBox.style.fontSize = `${fs}px`;
+      while (fs > minFs && (subBox.scrollHeight > subBox.clientHeight + 1 || subBox.scrollWidth > subBox.clientWidth + 1)) {
+        fs -= 1;
+        subBox.style.fontSize = `${fs}px`;
+      }
+    }
+
+    /**
+     * Split long spoken turns into natural 1-2 line subtitle pages (by sentence punctuation
+     * and comfortable character budget) so subtitles stay huge and readable — never a dense block.
+     */
+    const pageCache = new Map();
+    function getSubtitlePages(ev, narrow) {
+      const key = `${ev.id}_${narrow ? 'n' : 'w'}`;
+      if (pageCache.has(key)) return pageCache.get(key);
+      const words = ev.words || [];
+      if (!words.length) return [[]];
+      const maxChars = isPortrait ? 76 : (narrow ? 88 : 118);
+      const maxWords = isPortrait ? 13 : (narrow ? 14 : 19);
+
+      // First group into natural sentence clauses at . ! ?
+      const sentences = [];
+      let cur = [];
+      for (const w of words) {
+        cur.push(w);
+        if (/[.!?…]$/.test(w.w)) {
+          sentences.push(cur);
+          cur = [];
+        }
+      }
+      if (cur.length) sentences.push(cur);
+
+      // Merge short consecutive sentences if they comfortably fit, or split long clauses at , ; : —
+      const pages = [];
+      const charLen = (arr) => arr.reduce((a, x) => a + x.w.length + 1, 0);
+
+      for (const sent of sentences) {
+        if (pages.length && charLen(pages[pages.length - 1]) + charLen(sent) <= maxChars * 0.88 &&
+            pages[pages.length - 1].length + sent.length <= maxWords) {
+          pages[pages.length - 1].push(...sent);
+          continue;
+        }
+        if (charLen(sent) <= maxChars && sent.length <= maxWords) {
+          pages.push([...sent]);
+          continue;
+        }
+        // Split a long sentence cleanly at clause punctuation (, ; : —) or balanced midpoint
+        let chunk = [];
+        for (let i = 0; i < sent.length; i++) {
+          chunk.push(sent[i]);
+          const rem = sent.length - 1 - i;
+          const isClauseEnd = /[,;:—–]$/.test(sent[i].w);
+          const nearLimit = charLen(chunk) >= maxChars * 0.72 || chunk.length >= Math.floor(maxWords * 0.75);
+          const atLimit = charLen(chunk) >= maxChars || chunk.length >= maxWords;
+          if ((isClauseEnd && nearLimit && rem >= 3) || (atLimit && rem >= 2)) {
+            pages.push(chunk);
+            chunk = [];
+          }
+        }
+        if (chunk.length) {
+          if (pages.length && chunk.length <= 3 && charLen(pages[pages.length - 1]) + charLen(chunk) <= maxChars * 1.12) {
+            pages[pages.length - 1].push(...chunk);
+          } else {
+            pages.push(chunk);
+          }
+        }
+      }
+      pageCache.set(key, pages);
+      return pages;
+    }
+
+    function renderWordsHtml(ev, t, narrow) {
+      const badge = `<span class="role-badge ${ev.speaker}">${esc(ev.role_label)}</span>`;
+      const pages = getSubtitlePages(ev, narrow);
+      let activePage = pages[0] || [];
+      for (let i = 0; i < pages.length; i++) {
+        const p = pages[i];
+        const pStart = p[0]?.s ?? ev.start;
+        const nextStart = i + 1 < pages.length ? (pages[i + 1][0]?.s ?? ev.end) : ev.end + 1;
+        if (t >= pStart - 0.03 && t < nextStart - 0.03) {
+          activePage = p;
+          break;
+        }
+        if (t >= nextStart - 0.03) activePage = pages[i + 1];
+      }
+      const tokens = activePage.map(w => {
+        let cls = 'w-tok';
+        if (t >= w.s && t <= w.e + 0.04) cls += ' active';
+        else if (t > w.e + 0.04) cls += ' spoken';
+        return `<span class="${cls}">${esc(w.w)}</span>`;
+      }).join(' ');
+      return badge + tokens;
+    }
+
+    let lastCardId = null;
+    let lastPhotoSrc = null;
+
+    function buildCardHtml(ev) {
+      if (ev.mode === 'cta') {
+        return `
+          <div class="cta-layout">
+            <img class="cta-cover" src="${esc(data.book_cover)}" alt="" />
+            <div>
+              <div class="eyebrow">${esc(data.brand)}</div>
+              <h2>${esc(ev.heading)}</h2>
+              <div class="sub-lead">${esc(ev.subheading)}</div>
+              <div class="cta-pill">${esc(ev.cta_badge)}</div>
+            </div>
+          </div>`;
+      }
+      if (ev.card_kind === 'title') {
+        return `
+          <div class="eyebrow">${esc(ev.eyebrow)}</div>
+          <h1>${esc(ev.heading)}</h1>
+          <div class="sub-lead">${esc(ev.subheading)}</div>
+          <div class="chip-row">${(ev.chips || []).map(c => `<div class="chip">${esc(c)}</div>`).join('')}</div>`;
+      }
+      if (ev.card_kind === 'stichpunkte') {
+        return `
+          <div class="eyebrow">${esc(ev.eyebrow)}</div>
+          <h2>${esc(ev.heading)}</h2>
+          <ul class="bullets">${(ev.bullets || []).map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+          ${ev.hint ? `<div class="hint-bar"><span>${esc(ev.hint)}</span><span id="card-pause-cd"></span></div>` : ''}`;
+      }
+      if (ev.card_kind === 'annonce') {
+        return `
+          <div class="eyebrow">${esc(ev.eyebrow)}</div>
+          <h2>${esc(ev.heading)}</h2>
+          ${ev.banner ? `<img class="annonce-banner" src="${esc(ev.banner)}" alt="" />` : ''}
+          <ul class="bullets">${(ev.bullets || []).map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+          ${ev.hint ? `<div class="hint-bar"><span>${esc(ev.hint)}</span><span id="card-pause-cd"></span></div>` : ''}`;
+      }
+      if (ev.card_kind === 'topic_choice') {
+        return `
+          <div class="eyebrow">${esc(ev.eyebrow)}</div>
+          <h2>${esc(ev.heading)}</h2>
+          <div class="choice-grid">${(ev.choices || []).map(ch => `
+            <div class="choice-box ${ch.selected ? 'selected' : ''}">
+              <div class="choice-tag">${esc(ch.tag)}</div>
+              <div class="choice-title">${esc(ch.title)}</div>
+              <div class="choice-desc">${esc(ch.desc)}</div>
+            </div>`).join('')}
+          </div>`;
+      }
+      return '';
+    }
+
+    function findEvent(t) {
+      for (const ev of data.events) {
+        if (t >= ev.start && t < ev.end) return ev;
+      }
+      return data.events[data.events.length - 1];
+    }
+
+    window.VIDEO_DURATION = data.duration;
+    window.VIDEO_FPS = data.fps;
+    window.VIDEO_EVENTS = data.events;
+
+    // Anime-on-twos (12fps Live2D inside 24fps stream) for smooth anime feel + 2x faster rendering
+    window.stateKey = (t) => {
+      const ev = findEvent(t);
+      const q = Math.floor(t * 12);
+      return `${ev.id}_${q}`;
+    };
+
+    window.renderAt = async (t) => {
+      const ev = findEvent(t);
+      partPill.textContent = ev.part || data.title;
+      bookDock.classList.toggle('hidden', ev.mode === 'cta');
+
+      // 3D studio / cafe background
+      bg3d.render(ev.bg || 'exam_studio', t * 0.45);
+
+      const isCard = ev.mode === 'card' || ev.mode === 'cta';
+      const isPhoto = ev.mode === 'photo';
+      const isDialogue = ev.mode === 'dialogue';
+
+      cardArea.classList.toggle('show', isCard);
+      photoStage.classList.toggle('show', isPhoto);
+
+      if (isCard) {
+        if (lastCardId !== ev.id) {
+          cardBody.innerHTML = buildCardHtml(ev);
+          // Wait for any banner/cover image inside card to decode before measuring
+          const imgs = Array.from(cardBody.querySelectorAll('img'));
+          await Promise.all(imgs.map(im => im.complete ? Promise.resolve() : new Promise(res => { im.onload = im.onerror = res; })));
+          fitCardTypography();
+          lastCardId = ev.id;
+        }
+        const cdEl = document.getElementById('card-pause-cd');
+        if (cdEl) {
+          if (ev.pause_chime && t >= ev.speech_end) {
+            const rem = Math.max(0, Math.ceil(ev.end - t));
+            cdEl.textContent = rem > 0 ? `${rem}s` : '';
+          } else {
+            cdEl.textContent = '';
+          }
+        }
+      }
+
+      if (isPhoto) {
+        if (lastPhotoSrc !== ev.photo) {
+          photoImg.src = ev.photo;
+          if (!photoImg.complete) {
+            await new Promise(res => { photoImg.onload = photoImg.onerror = res; });
+          }
+          lastPhotoSrc = ev.photo;
+        }
+        const prog = Math.max(0, Math.min(1, (t - ev.start) / Math.max(1, ev.end - ev.start)));
+        const z = 1.0 + 0.038 * prog;
+        photoImg.style.transform = `scale(${z.toFixed(4)})`;
+        const inPause = Boolean(ev.pause_chime && t >= ev.speech_end);
+        pauseBanner.classList.toggle('show', inPause);
+        if (inPause) {
+          pauseText.textContent = ev.pause_label || 'Pause';
+          pauseSec.textContent = `${Math.max(1, Math.ceil(ev.end - t))}s`;
+        }
+      }
+
+      // Floating mini-card during dialogue (with persistent scene photo for TEF!)
+      if (isDialogue && ev.mini_card) {
+        miniCard.classList.add('show');
+        miniTitle.textContent = ev.mini_card.title;
+        miniList.innerHTML = ev.mini_card.items.map(x => `<li>${esc(x)}</li>`).join('');
+        if (ev.mini_card.banner) {
+          miniBanner.classList.add('show');
+          if (miniBanner.dataset.src !== ev.mini_card.banner) {
+            miniBanner.src = ev.mini_card.banner;
+            miniBanner.dataset.src = ev.mini_card.banner;
+            if (!miniBanner.complete) {
+              await new Promise(res => { miniBanner.onload = miniBanner.onerror = res; });
+            }
+          }
+        } else {
+          miniBanner.classList.remove('show');
+        }
+      } else {
+        miniCard.classList.remove('show');
+        miniBanner.classList.remove('show');
+      }
+
+      // Subtitle bar with WhisperX word-level highlighting & automatic 1-2 line paging
+      const narrowSub = !isPortrait && isCard;
+      subWrap.classList.add('show');
+      subWrap.classList.toggle('narrow', narrowSub);
+      subBox.classList.toggle('question', Boolean(ev.is_question));
+      subBox.innerHTML = renderWordsHtml(ev, t, narrowSub);
+      fitSubtitleTypography();
+
+      // Render active Live2D character(s)
+      for (const name of ['prueferin', 'lea', 'samir']) {
+        charCanvases[name].classList.add('hidden');
+        charCanvases[name].classList.remove('active-spk', 'idle-spk');
+      }
+
+      const drawChar = (name, centerX, topY, scale, isActive) => {
+        const pl = players[name];
+        if (!pl) return;
+        const c = charCanvases[name];
+        c.classList.remove('hidden');
+        c.classList.add(isActive ? 'active-spk' : 'idle-spk');
+        const loud = isActive ? sampleLoudness(name, t) : 0;
+        const vis = isActive ? sampleVisemeWeights(name, t, loud) : { C: 1, A: 0, I: 0, U: 0, O: 0 };
+        pl.render({
+          t: t + (name === 'samir' ? 1.7 : name === 'lea' ? 0.9 : 0),
+          centerX,
+          topY,
+          scale,
+          speaking: isActive && loud > 0.03,
+          loudness: loud,
+          visemeWeights: vis,
+        });
+      };
+
+      if (isDialogue) {
+        const left = ev.left_char || 'prueferin';
+        const right = ev.right_char || 'lea';
+        if (isPortrait) {
+          const hasMini = Boolean(ev.mini_card);
+          const yBase = hasMini ? 388 : 285;
+          const sc = hasMini ? 0.272 : 0.30;
+          drawChar(left,  198, yBase, ev.speaker === left  ? sc * 1.03 : sc * 0.97, ev.speaker === left);
+          drawChar(right, 446, yBase, ev.speaker === right ? sc * 1.03 : sc * 0.97, ev.speaker === right);
+        } else {
+          // Spread characters cleanly outward when center mini-card (with enlarged text / TEF photo) is shown!
+          const hasMini = Boolean(ev.mini_card);
+          const lx = hasMini ? 220 : 325;
+          const rx = hasMini ? 1060 : 955;
+          const scAct = hasMini ? 0.365 : 0.385;
+          const scIdle = hasMini ? 0.348 : 0.365;
+          drawChar(left,  lx, 114, ev.speaker === left  ? scAct : scIdle, ev.speaker === left);
+          drawChar(right, rx, 114, ev.speaker === right ? scAct : scIdle, ev.speaker === right);
+        }
+      } else {
+        const spk = ev.speaker || 'prueferin';
+        if (isPortrait) {
+          if (isPhoto) {
+            drawChar(spk, 326, 540, 0.255, true);
+          } else {
+            // Card / CTA mode: head + mouth + shoulders 100% clear between card bottom (566) and subtitle top (806+)
+            drawChar(spk, 326, 558, 0.25, true);
+          }
+        } else {
+          drawChar(spk, 1052, 118, 0.365, true);
+        }
+      }
+    };
+
+    window.__READY = true;
+  </script>
+</body>
+</html>

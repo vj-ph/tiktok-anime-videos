@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>ÖIF B1 Hören – Komplette Prüfungssimulation</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1280px; height: 720px; overflow: hidden; background: #f2f5f0;
+      font-family: 'Segoe UI', 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif; color: #1b302e; }
+    #stage { position: relative; width: 1280px; height: 720px; overflow: hidden; }
+    canvas#bg3d { position: absolute; inset: 0; width: 1280px; height: 720px; display: block; }
+
+    #topbar {
+      position: absolute; top: 14px; left: 28px; right: 28px;
+      display: flex; align-items: center; justify-content: space-between; z-index: 20;
+    }
+    .left-pills { display: flex; align-items: center; gap: 10px; }
+    .brand-pill {
+      display: flex; align-items: center; gap: 9px;
+      background: rgba(255, 253, 249, 0.95); padding: 7px 16px 7px 10px;
+      border-radius: 999px; font-weight: 800; font-size: 18px; color: #1d3533;
+      box-shadow: 0 5px 16px rgba(0,0,0,0.09);
+    }
+    .brand-pill img { width: 30px; height: 30px; border-radius: 50%; object-fit: contain; }
+    .flag-at {
+      width: 26px; height: 17px; border-radius: 3px; display: inline-block;
+      background: linear-gradient(#e32934 0 33.3%, #fff 33.3% 66.6%, #e32934 66.6%);
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.12);
+    }
+    .part-pill {
+      background: #245c4e; color: #fff; font-weight: 800; font-size: 18px;
+      padding: 8px 20px; border-radius: 999px; box-shadow: 0 5px 14px rgba(0,0,0,0.12);
+    }
+
+    /* Compact persistent book cover + Amazon CTA badge (zero horizontal width lost!) */
+    #book-dock {
+      display: flex; align-items: center; gap: 11px;
+      background: rgba(255, 253, 248, 0.96); color: #1a312e;
+      padding: 6px 14px 6px 8px; border-radius: 14px;
+      border: 2px solid rgba(36, 92, 78, 0.28);
+      box-shadow: 0 8px 20px rgba(20, 36, 34, 0.14);
+    }
+    #book-dock.hidden { display: none; }
+    #book-dock img {
+      width: 44px; height: 64px; object-fit: cover; border-radius: 5px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+    .dock-text { display: flex; flex-direction: column; gap: 2px; line-height: 1.18; }
+    .dock-title { font-size: 14px; font-weight: 800; color: #162b2a; }
+    .dock-cta {
+      font-size: 13px; font-weight: 800; color: #fff;
+      background: #245c4e; padding: 3px 9px; border-radius: 6px;
+      display: inline-block; width: fit-content; margin-top: 2px;
+    }
+
+    /* Main content area (full width on questions, split with animated Prüfer on intro/instructions/transitions!) */
+    #content-row {
+      position: absolute; top: 96px; left: 28px; right: 28px; bottom: 22px; z-index: 10;
+      display: flex; gap: 22px; align-items: stretch;
+    }
+    .main-card {
+      flex: 1; background: rgba(255, 254, 250, 0.97);
+      border-radius: 26px; padding: 30px 40px 22px;
+      border: 2px solid #d2dfd7; box-shadow: 0 16px 44px rgba(20, 36, 34, 0.12);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .main-card.intro-float {
+      background: rgba(255, 254, 250, 0.93);
+    }
+
+    /* Animated Prüfer side panel (shown on intro, setup, instructions, part transitions & CTA!) */
+    #pruefer-panel {
+      width: 310px; border-radius: 26px; overflow: hidden; flex-shrink: 0;
+      background: linear-gradient(180deg, rgba(236, 243, 238, 0.95) 0%, rgba(215, 229, 222, 0.96) 100%);
+      border: 2px solid #c6dad0; box-shadow: 0 16px 40px rgba(20, 36, 34, 0.14);
+      position: relative; display: none;
+    }
+    #pruefer-panel.show { display: block; }
+    #pruefer-canvas { width: 310px; height: 602px; display: block; }
+    #pruefer-badge {
+      position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #26384d; color: #fff; font-weight: 800; font-size: 18px;
+      padding: 6px 20px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      white-space: nowrap;
+    }
+
+    .eyebrow {
+      color: #2c6e5c; font-size: 20px; font-weight: 800; letter-spacing: 0.5px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    h1 { font-size: 50px; line-height: 1.15; color: #142826; margin-bottom: 14px; }
+    h2 { font-size: 34px; line-height: 1.22; color: #142826; margin-bottom: 16px; }
+    p.lead { font-size: 26px; line-height: 1.4; color: #36504d; margin-bottom: 12px; }
+    p.instruction { font-size: 27px; line-height: 1.48; color: #1f3533; }
+    p.instruction.long { font-size: 23px; line-height: 1.42; }
+
+    /* Word-level highlight spans on Title & Instructions */
+    .w-tok { display: inline-block; padding: 1px 5px; border-radius: 7px; }
+    .w-tok.active {
+      background: #cbe8dc; color: #123e31;
+      box-shadow: 0 0 0 2px #7ab89f;
+    }
+
+    /* Multiple choice options */
+    .options { display: flex; flex-direction: column; gap: 12px; }
+    .option {
+      display: flex; align-items: center; gap: 18px;
+      padding: 15px 22px; border-radius: 15px;
+      border: 2px solid #c3d5cb; background: #fbfdfb;
+      font-size: 28px; line-height: 1.24; font-weight: 600; color: #182d2b;
+    }
+    .option .letter { color: #2a6a59; font-weight: 800; min-width: 28px; }
+    .option.correct {
+      background: #dff2e7; border-color: #2c7a5f; color: #154534;
+      box-shadow: 0 4px 14px rgba(44, 122, 95, 0.16);
+    }
+    .option.used-example {
+      opacity: 0.42; background: #f2f4f2; border-style: dashed; color: #5c6b68;
+    }
+    .option .tag-ex {
+      margin-left: auto; font-size: 15px; font-weight: 800; text-transform: uppercase;
+      background: #dce3df; color: #475855; padding: 4px 10px; border-radius: 8px;
+    }
+
+    .pair-wrap h2 { font-size: 25px; margin-bottom: 8px; }
+    .pair-wrap .question-group { margin-bottom: 12px; }
+    .pair-wrap .option { font-size: 22px; padding: 9px 16px; }
+    .pair-wrap .options { gap: 7px; }
+    .binary-row { display: flex; gap: 14px; }
+    .binary-row .option { flex: 1; justify-content: center; }
+
+    .matching-wrap h2 { font-size: 27px; margin-bottom: 10px; }
+    .matching-wrap .options { gap: 7px; }
+    .matching-wrap .option { font-size: 22px; padding: 9px 18px; }
+
+    .key-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 6px; }
+    .key-col {
+      background: #f5f9f6; border: 2px solid #cbe0d5; border-radius: 16px; padding: 14px 16px;
+    }
+    .key-col h3 {
+      font-size: 21px; color: #245c4e; border-bottom: 2px solid #cbe0d5;
+      padding-bottom: 7px; margin-bottom: 9px;
+    }
+    .key-row {
+      display: flex; justify-content: space-between; font-size: 20px; padding: 3px 2px;
+      font-weight: 700; color: #19312e;
+    }
+    .key-row span:last-child { color: #226b52; }
+
+    .cta-grid { display: flex; align-items: center; gap: 36px; margin: auto 0; }
+    .cta-grid img {
+      width: 215px; height: 310px; object-fit: contain; border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.18); background: #fff;
+    }
+    .cta-amazon {
+      display: inline-block; margin-top: 18px; background: #245c4e; color: #fff;
+      font-size: 22px; font-weight: 800; padding: 12px 24px; border-radius: 14px;
+    }
+
+    .phase-bar { border-top: 2px solid #d5e2da; padding-top: 12px; margin-top: 12px; }
+    .phase-row {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 22px; font-weight: 800;
+    }
+    .phase-label { color: #8c5328; }
+    .phase-label.reveal { color: #1e6b4f; }
+    .countdown { font-size: 28px; color: #245c4e; font-variant-numeric: tabular-nums; }
+    .progress-track {
+      height: 10px; background: #dce8e1; border-radius: 999px; margin-top: 9px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, #2c7a5f, #5aa68c);
+      border-radius: 999px; transform-origin: left center;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="bg3d" width="1280" height="720"></canvas>
+    <div id="topbar">
+      <div class="left-pills">
+        <div class="brand-pill">
+          <img src="assets/logo.png" alt="" />
+          <span class="flag-at"></span>
+          <span>DeutschKompass · ÖIF B1 Hören</span>
+        </div>
+        <div class="part-pill" id="part-pill">Prüfungssimulation</div>
+      </div>
+      <div id="book-dock">
+        <img src="assets/cover_hoeren.jpg" alt="" />
+        <div class="dock-text">
+          <span class="dock-title">ÖIF B1 Hören · Übungsbuch</span>
+          <span class="dock-cta">→ Amazon: Link in Beschreibung</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="content-row">
+      <div class="main-card" id="main-card"></div>
+      <div id="pruefer-panel">
+        <canvas id="pruefer-canvas" width="310" height="602"></canvas>
+        <div id="pruefer-badge">Prüfer</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { Studio3DBackground } from './shared/scenes3d.mjs';
+    import { drawCharacter } from './shared/characters2d.mjs';
+
+    const data = await fetch('build/hoeren/data.json').then(r => r.json());
+    await Promise.all(['assets/logo.png', 'assets/cover_hoeren.jpg'].map(src => new Promise(res => {
+      const img = new Image(); img.onload = res; img.onerror = res; img.src = src;
+    })));
+
+    const bg = new Studio3DBackground(document.getElementById('bg3d'), 1280, 720);
+    const prCtx = document.getElementById('pruefer-canvas').getContext('2d');
+    const prPanel = document.getElementById('pruefer-panel');
+    const mainCard = document.getElementById('main-card');
+    const partPill = document.getElementById('part-pill');
+    const bookDock = document.getElementById('book-dock');
+
+    const PRUEFER_CARDS = new Set([
+      'title', 'setup', 'instruction_1', 'instruction_2', 'instruction_3', 'instruction_4', 'end', 'cta'
+    ]);
+
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function findEvent(t) {
+      for (const ev of data.events) {
+        if (t >= ev.start && t < ev.end) return ev;
+      }
+      return data.events[data.events.length - 1];
+    }
+
+    function renderOptions(q, reveal, greyLetter = null) {
+      const entries = Object.entries(q.options || {});
+      return '<div class="options">' + entries.map(([k, v]) => {
+        const isCorrect = reveal && k === q.answer;
+        const isUsed = greyLetter && k === greyLetter;
+        const cls = isCorrect ? 'option correct' : isUsed ? 'option used-example' : 'option';
+        const badge = isUsed ? '<span class="tag-ex">Beispiel</span>' : '';
+        return `<div class="${cls}"><span class="letter">${esc(k)}.</span><span>${esc(v)}</span>${badge}</div>`;
+      }).join('') + '</div>';
+    }
+
+    function buildCardHtml(ev) {
+      const cardName = ev.card;
+      const reveal = ev.kind === 'reveal';
+      const part = ev.part;
+      let eyebrow = 'ÖIF B1 Hören';
+      let inner = '';
+
+      if (cardName === 'title') {
+        eyebrow = 'Unabhängige Prüfungssimulation';
+        const tw = data.title_words || [];
+        const titleSpans = tw.length === 5
+          ? `${tw.slice(0, 3).map((w, i) => `<span class="w-tok" id="tw-${i}">${esc(w.w)}</span>`).join(' ')}<br>` +
+            `<span style="font-size:32px;font-weight:700;color:#2c5e51;">${tw.slice(3).map((w, i) => `<span class="w-tok" id="tw-${i + 3}">${esc(w.w)}</span>`).join(' ')}</span>`
+          : 'ÖIF B1 Hören';
+        inner = `
+          <div style="margin:auto 0;">
+            <div class="eyebrow">${eyebrow}</div>
+            <h1>${titleSpans}</h1>
+            <p class="lead">4 Teile · 20 Aufgaben · Realistische Pausen &amp; Lösungen</p>
+          </div>`;
+      } else if (cardName === 'setup') {
+        eyebrow = 'Vorbereitung';
+        inner = `
+          <div style="margin:auto 0;">
+            <div class="eyebrow">${eyebrow}</div>
+            <h1>Bereit zum Hören?</h1>
+            <p class="lead">• Halten Sie Papier und Stift bereit.</p>
+            <p class="lead">• Notieren Sie Ihre Antwort zu jeder Aufgabennummer.</p>
+            <p class="lead">• Nach jeder Aufgabe sehen Sie kurz die richtige Lösung.</p>
+          </div>`;
+      } else if (cardName.startsWith('instruction_')) {
+        eyebrow = `Anleitung · Teil ${part}`;
+        const words = data.instruction_words?.[String(part)] || [];
+        const longCls = part === 4 ? 'instruction long' : 'instruction';
+        const textHtml = words.length
+          ? words.map((w, i) => `<span class="w-tok" id="iw-${part}-${i}">${esc(w.w)}</span>`).join(' ')
+          : esc(data.instructions[String(part)] || '');
+        inner = `
+          <div style="margin:auto 0;">
+            <div class="eyebrow">${eyebrow}</div>
+            <h2>Hören · Teil ${part}</h2>
+            <p class="${longCls}">${textHtml}</p>
+          </div>`;
+      } else if (data.cards[cardName]) {
+        const c = data.cards[cardName];
+        eyebrow = c.label + (part ? ` · Teil ${part}` : '');
+        const isP4Task = part === 4 && cardName.startsWith('p4_task_');
+        const greyEx = isP4Task ? data.p4_example_answer : null;
+
+        if (c.type === 'pair') {
+          const blocks = c.questions.map(q => {
+            const num = q.number ? `${q.number}. ` : '';
+            if (q.statement) {
+              const btns = ['richtig', 'falsch'].map(opt => {
+                const cls = reveal && opt === q.answer ? 'option correct' : 'option';
+                return `<div class="${cls}">${opt[0].toUpperCase() + opt.slice(1)}</div>`;
+              }).join('');
+              return `<div class="question-group"><h2>${num}${esc(q.statement)}</h2><div class="binary-row">${btns}</div></div>`;
+            }
+            return `<div class="question-group"><h2>${num}${esc(q.question)}</h2>${renderOptions(q, reveal)}</div>`;
+          }).join('');
+          inner = `<div class="pair-wrap"><div class="eyebrow">${esc(eyebrow)}</div>${blocks}</div>`;
+        } else if (c.type === 'matching') {
+          const q = c.questions[0];
+          const prefix = q.number ? `Aufgabe ${q.number}: ` : '';
+          inner = `<div class="matching-wrap"><div class="eyebrow">${esc(eyebrow)}</div><h2>${prefix}${esc(q.question)}</h2>${renderOptions(q, reveal, greyEx)}</div>`;
+        } else {
+          const q = c.questions[0];
+          inner = `<div><div class="eyebrow">${esc(eyebrow)}</div><h2>${esc(q.question)}</h2>${renderOptions(q, reveal)}</div>`;
+        }
+      } else if (cardName === 'end') {
+        eyebrow = `Teil ${part}`;
+        inner = `
+          <div style="margin:auto 0;">
+            <div class="eyebrow">${eyebrow}</div>
+            <h1>${part < 4 ? `Teil ${part} beendet` : 'Hörteil abgeschlossen'}</h1>
+            <p class="lead">${part < 4 ? 'Gleich geht es weiter mit dem nächsten Teil.' : 'Alle 20 Aufgaben sind bearbeitet. Gleich folgt der Lösungsschlüssel.'}</p>
+          </div>`;
+      } else if (cardName === 'summary') {
+        eyebrow = 'Lösungsschlüssel';
+        const cols = data.grouped_answers.map(g => `
+          <div class="key-col">
+            <h3>${esc(g.title)}</h3>
+            ${g.items.map(([n, a]) => `<div class="key-row"><span>${n}</span><span>${esc(a)}</span></div>`).join('')}
+          </div>`).join('');
+        inner = `<div><div class="eyebrow">${eyebrow}</div><h2 style="margin-bottom:10px;">Alle Lösungen im Überblick</h2><div class="key-grid">${cols}</div></div>`;
+      } else {
+        eyebrow = 'Dein nächster Schritt';
+        inner = `
+          <div class="cta-grid">
+            <img src="assets/cover_hoeren.jpg" alt="ÖIF B1 Hören Buch" />
+            <div>
+              <div class="eyebrow">${eyebrow}</div>
+              <h1>Weiter hören.<br>Sicherer antworten.</h1>
+              <p class="lead">Mehr Hörübungen, Transkripte und Erklärungen im Buch.</p>
+              <div class="cta-amazon">→ ${esc(data.amazon_label)}</div>
+            </div>
+          </div>`;
+      }
+
+      const isSilence = ev.kind === 'silence';
+      const phaseCls = reveal ? 'phase-label reveal' : 'phase-label';
+      const footer = `
+        <div class="phase-bar">
+          <div class="phase-row">
+            <span class="${phaseCls}">${esc(ev.phase)}</span>
+            ${isSilence ? `<span class="countdown" id="countdown-val">${Math.ceil(ev.duration)} s</span>` : ''}
+          </div>
+          ${isSilence ? '<div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>' : ''}
+        </div>`;
+      return inner + footer;
+    }
+
+    let lastEvId = null;
+    let bgRenderedStatic = false;
+
+    window.DUR = data.duration;
+    window.FPS = data.fps;
+
+    window.stateKey = (t) => {
+      const ev = findEvent(t);
+      if (PRUEFER_CARDS.has(ev.card)) {
+        // Animate Prüfer lip-sync + 3D background at smooth 12fps on narrator cards
+        return `pr_${ev.id}_${Math.floor(t * 12)}`;
+      }
+      if (ev.kind === 'silence') {
+        return `sil_${ev.id}_${Math.floor((t - ev.start) * 6)}`;
+      }
+      return `static_${ev.id}`;
+    };
+
+    window.render = (t) => {
+      const ev = findEvent(t);
+      const showPruefer = PRUEFER_CARDS.has(ev.card);
+      const animated3D = ev.card === 'title' || ev.card === 'end' || ev.card === 'cta';
+      if (animated3D || !bgRenderedStatic) {
+        bg.render('studio', t);
+        bgRenderedStatic = true;
+      }
+
+      bookDock.classList.toggle('hidden', ev.card === 'cta');
+      prPanel.classList.toggle('show', showPruefer);
+
+      if (ev.id !== lastEvId) {
+        lastEvId = ev.id;
+        partPill.textContent = ev.part ? `Teil ${ev.part} von 4` : 'ÖIF B1 Hören';
+        mainCard.className = ev.card === 'title' ? 'main-card intro-float' : 'main-card';
+        mainCard.innerHTML = buildCardHtml(ev);
+      }
+
+      // Word-level highlighting on title and instructions
+      if (ev.card === 'title' && data.title_words) {
+        data.title_words.forEach((w, i) => {
+          const el = document.getElementById(`tw-${i}`);
+          if (el) el.classList.toggle('active', t >= w.s && t <= w.e);
+        });
+      } else if (ev.card.startsWith('instruction_')) {
+        const words = data.instruction_words?.[String(ev.part)] || [];
+        words.forEach((w, i) => {
+          const el = document.getElementById(`iw-${ev.part}-${i}`);
+          if (el) el.classList.toggle('active', t >= w.s && t <= w.e);
+        });
+      }
+
+      // Draw animated Prüfer with real audio-driven lip-sync & visemes
+      if (showPruefer) {
+        const localT = Math.max(0, t - ev.start);
+        const frameIdx = Math.min(
+          (ev.lip_env?.length || 1) - 1,
+          Math.max(0, Math.floor(localT * data.fps))
+        );
+        const mouth = ev.lip_env ? ev.lip_env[frameIdx] : 0;
+        const vis = ev.vis_env ? ev.vis_env[frameIdx] : 'C';
+        prCtx.clearRect(0, 0, 310, 602);
+        drawCharacter(prCtx, {
+          role: 'examiner_m', cx: 155, cy: 365, scale: 1.15, facing: -1,
+          t, speaking: ev.kind === 'speech', mouthOpen: mouth, viseme: vis,
+        });
+      }
+
+      if (ev.kind === 'silence') {
+        const rem = Math.max(0, ev.end - t);
+        const frac = Math.max(0, Math.min(1, rem / Math.max(0.001, ev.duration)));
+        const cd = document.getElementById('countdown-val');
+        const fill = document.getElementById('progress-fill');
+        if (cd) cd.textContent = `${Math.ceil(rem)} s`;
+        if (fill) fill.style.transform = `scaleX(${frac.toFixed(4)})`;
+      }
+    };
+
+    window.READY = true;
+  </script>
+</body>
+</html>
